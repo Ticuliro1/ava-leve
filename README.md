@@ -11,7 +11,8 @@ Um painel mais limpo para o AVA (Moodle) do IFMG Campus Bambuí — `https://ead
 - **Próximos prazos:** tarefas e questionários com data de entrega (calendário do AVA).
 - **Disciplina:** tópicos/semanas, atividades, arquivos para baixar, pastas, links, datas de entrega e marcação de concluído; busca dentro da disciplina.
 - **Arquivos:** todos os arquivos de todas as disciplinas numa tabela, do mais novo ao mais antigo, com filtro por tipo (PDF, documentos, slides…).
-- **Notas:** nota geral por disciplina e notas de cada atividade.
+- **Notas › Boletim SUAP:** conecta ao SUAP (suap.ifmg.edu.br) e mostra o boletim de cada período ou de todos: notas por etapa (N1–N4), avaliação final, média, situação, faltas e frequência.
+- **Notas › Atividades AVA:** nota geral por disciplina no AVA e a nota de cada atividade.
 - **Demonstração:** botão “Ver demonstração” com dados de exemplo.
 
 ## Como se conecta
@@ -25,6 +26,15 @@ API oficial de Web Services do Moodle — a mesma usada pelo aplicativo **Moodle
    `core_calendar_get_action_events_by_timesort`, `gradereport_overview_get_course_grades`,
    `gradereport_user_get_grade_items`.
 3. Downloads usam `webservice/pluginfile.php?...&token=...`.
+
+### SUAP
+
+Usa a API REST oficial do SUAP, com CORS liberado para o GitHub Pages:
+
+- `POST /api/v2/autenticacao/token/` (matrícula e senha) → token JWT; renovado com `/api/v2/autenticacao/token/refresh/`.
+- `GET /api/v2/minhas-informacoes/meus-dados/`, `.../meus-periodos-letivos/` e `.../boletim/{ano}/{periodo}/`.
+
+A senha do SUAP não é guardada; só o token, apagado em **Desconectar** ou **Sair**.
 
 ### Segurança
 

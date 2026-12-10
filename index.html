@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ava Leve</title>
-<meta name="claude:search" content="Cliente não oficial para o AVA Moodle: entra com a conta do aluno e mostra disciplinas, arquivos, prazos e notas como um app de estudos. Visual de aplicativo móvel com fundo lavanda, cartões arredondados em gradiente roxo e azul, formas 3D suaves, mascote com capelo e barra de navegação flutuante; no tema escuro ganha brilho neon. Lembra apps de cursos online ou de hábitos.">
+<meta name="claude:search" content="Cliente não oficial para o AVA Moodle: entra com a conta do aluno e mostra disciplinas, arquivos, prazos e notas como um app de estudos, e conecta ao SUAP para ver o boletim de todos os períodos. Visual de aplicativo móvel com fundo lavanda, cartões arredondados em gradiente roxo e azul, formas 3D suaves, mascote com capelo e barra de navegação flutuante; no tema escuro ganha brilho neon. Lembra apps de cursos online ou de hábitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ecebfa,#0b0a12);--surf:light-dark(#ffffff,#17161f);--surf2:light-dark(#f4f3fc,#211f2c);--ink:light-dark(#1b1838,#f2f0fb);--mute:light-dark(#77739a,#a09db6);--line:light-dark(#e4e1f5,#2b2938);--v1:#8c6dff;--v2:#5a3de6;--acc:#ff6b6b;--sh:0 16px 34px -16px light-dark(rgba(76,52,200,.35),rgba(0,0,0,.8));--glow:light-dark(rgba(90,61,230,.45),rgba(140,109,255,.55))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
 body{margin:0;color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;font-weight:600;overflow-x:clip;min-height:100vh;background:radial-gradient(900px 520px at 90% -8%,light-dark(#d8d0ff,#2b1d78),transparent 62%),radial-gradient(760px 520px at -12% 105%,light-dark(#ffe1d4,#1d1446),transparent 60%),var(--bg);background-attachment:fixed}
 a{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance;font-weight:900}
 [hidden]{display:none!important}
@@ -169,6 +170,30 @@ details.gc>summary::-webkit-details-marker{display:none}
 .gi div b{white-space:nowrap}
 .skel{height:180px;border-radius:28px;background:linear-gradient(90deg,var(--surf),var(--surf2),var(--surf));background-size:200% 100%;animation:sh 1.2s infinite}
 @keyframes sh{to{background-position:-200% 0}}
+/* notas: SUAP */
+.seg{display:flex;padding:6px;border-radius:999px;background:var(--surf);box-shadow:var(--sh);margin-bottom:22px;max-width:480px}
+.seg button{flex:1;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mute);font-weight:900;font-size:15px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--v1),var(--v2));color:#fff;box-shadow:0 10px 20px -10px var(--glow)}
+.stu{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:20px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#4d8fff,#2b5ce6 70%,#3b3fd6);box-shadow:0 22px 40px -20px rgba(43,92,230,.75)}
+.stu .badge{background:rgba(255,255,255,.22);color:#fff}
+.stu .db b{font-size:19px;font-weight:900}.stu .db small{color:rgba(255,255,255,.85)}
+.stu button{border:0;background:#fff;color:#2b5ce6;border-radius:14px;min-height:40px;padding:0 14px;font-weight:800;cursor:pointer;flex:none}
+.sform{padding:22px;max-width:520px}
+.sform .mini{width:84px;height:80px;flex:none}
+.sform h2{font-size:22px}
+.sform label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px;color:var(--mute)}
+.sd{padding:16px}
+.sdh{display:flex;gap:14px;align-items:center}
+.st{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap;flex:none;background:var(--surf2);color:var(--mute)}
+.st.s-ok{background:color-mix(in srgb,#22c39a 18%,transparent);color:light-dark(#0b8a6a,#3fe0b3)}
+.st.s-bad{background:color-mix(in srgb,#ff5f6d 18%,transparent);color:light-dark(#d23848,#ff8a94)}
+.st.s-cur{background:color-mix(in srgb,var(--v1) 18%,transparent);color:light-dark(#5a3de6,#b3a2ff)}
+.et{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;margin-top:14px}
+.et div{background:var(--surf2);border-radius:14px;padding:8px 4px;text-align:center}.et small{display:block;font-size:12px}.et b{font-size:17px;font-weight:900}
+.et .naf{background:color-mix(in srgb,var(--acc) 14%,var(--surf2))}
+.fq{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}.fq .bar{flex:1;height:8px;border-radius:9px;background:var(--surf2);overflow:hidden}
+.fq .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#36d6b4,#10997f)}.fq .bar i.low{background:linear-gradient(90deg,#ff9a7a,#ff4f6d)}
+.fq b{white-space:nowrap}
 /* dock */
 .dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--surf) 90%,transparent);backdrop-filter:blur(16px);box-shadow:0 18px 40px -14px light-dark(rgba(76,52,200,.45),rgba(0,0,0,.9));z-index:7}
 .dock a{display:flex;align-items:center;gap:8px;height:50px;min-width:50px;justify-content:center;padding:0 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:900;font-size:15px}
@@ -225,7 +250,8 @@ body.incourse .dock{display:none}
 const $=s=>document.querySelector(s);
 const KEY='avaleve.session',STARS='avaleve.stars';
 const LIVE_URL='https://ticuliro1.github.io/ava-leve/';
-const S={site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[]};
+const S={site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[],suap:{bol:{}}};
+const SUAP='https://suap.ifmg.edu.br',SKEY='avaleve.suap';
 const V=$('#view');
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],DIA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -240,6 +266,9 @@ const toast=m=>{const t=document.createElement('div');t.className='toast';t.text
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null')}catch(e){return null}},
   set(v,keep){try{(keep?localStorage:sessionStorage).setItem(KEY,JSON.stringify(v))}catch(e){}},
   del(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}};
+const sstore={get(){try{return JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)||'null')}catch(e){return null}},
+  set(v,keep){try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);(keep?localStorage:sessionStorage).setItem(SKEY,JSON.stringify(v))}catch(e){}},
+  del(){try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY)}catch(e){}}};
 const stars=()=>{try{return new Set(JSON.parse(localStorage.getItem(STARS)||'[]'))}catch(e){return new Set()}};
 const saveStars=s=>{try{localStorage.setItem(STARS,JSON.stringify([...s]))}catch(e){}};
 
@@ -280,7 +309,7 @@ function loginArt(){const sh=uid();const card=(x,y,r,k,col,cls)=>`<g class="floa
 
 /* ---------- API do Moodle ---------- */
 const onPages=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
-function netErr(){const e=new Error('Não foi possível alcançar o AVA. Confira sua internet e o endereço do servidor.');if(!onPages)e.link=true;return e}
+function netErr(n='o AVA'){const e=new Error('Não foi possível alcançar '+n+'. Confira sua internet e o endereço do servidor.');if(!onPages)e.link=true;return e}
 async function ws(fn,params={}){
   if(S.demo)return DEMO.ws(fn,params);
   const body=new URLSearchParams({wstoken:S.token,wsfunction:fn,moodlewsrestformat:'json'});
@@ -311,7 +340,7 @@ async function start(site,token,keep){
 }
 function enter(){$('#login').hidden=true;$('#app').hidden=false;if(!location.hash)history.replaceState(null,'','#inicio');route()}
 function logout(msg){
-  store.del();Object.assign(S,{site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[]});
+  store.del();sstore.del();Object.assign(S,{site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[],suap:{bol:{}}});
   $('#app').hidden=true;$('#login').hidden=false;V.innerHTML='';document.body.classList.remove('incourse');
   history.replaceState(null,'',location.pathname);
   if(msg){const b=$('#lerr');b.hidden=false;b.textContent=msg}
@@ -461,13 +490,97 @@ function drawFiles(){
 /* ---------- notas ---------- */
 const gpct=g=>{if(g==null)return null;const s=String(g),n=parseFloat(s.replace(/\s/g,'').replace(',','.'));if(isNaN(n))return null;return Math.max(0,Math.min(1,s.includes('%')?n/100:n<=10?n/10:n<=100?n/100:NaN))||(n===0?0:null)};
 function ring(p,a,b){const id=uid(),C=2*Math.PI*27;return `<svg viewBox="0 0 66 66" aria-hidden="true"><defs>${lg(id,a,b)}</defs><circle cx="33" cy="33" r="27" fill="none" stroke="var(--surf2)" stroke-width="8"/>${p==null?'':`<circle cx="33" cy="33" r="27" fill="none" stroke="url(#${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p} ${C}"/>`}</svg>`}
+let gTab='suap';
 async function viewGrades(){
   V.innerHTML=skel(2);await ensureBase();
+  V.innerHTML=`<div class="page">${head('Notas')}<div class="seg" role="tablist"><button type="button" role="tab" data-gt="suap" class="${gTab==='suap'?'on':''}" aria-selected="${gTab==='suap'}">Boletim SUAP</button><button type="button" role="tab" data-gt="ava" class="${gTab==='ava'?'on':''}" aria-selected="${gTab==='ava'}">Atividades AVA</button></div><div id="gv"></div></div>`;
+  return gTab==='suap'?drawSuap():drawAvaGrades();
+}
+async function drawAvaGrades(){
+  const G=$('#gv');G.innerHTML='<div class="skel"></div>';
   if(!S.grades){try{S.grades=(await ws('gradereport_overview_get_course_grades',{userid:S.user.userid})).grades||[]}catch(e){S.grades=[];toast('O AVA não liberou o resumo de notas.')}}
   const g=new Map(S.grades.map(x=>[x.courseid,x]));
-  V.innerHTML=`<div class="page">${head('Notas')}<p class="mute" style="margin:-10px 0 18px">Toque numa disciplina para ver as notas de cada atividade.</p>
+  if(gTab!=='ava')return;
+  G.innerHTML=`<p class="mute" style="margin:-6px 0 18px">Notas lançadas no AVA. Toque numa disciplina para ver cada atividade.</p>
    <div class="gg">${S.courses.map(c=>{const x=g.get(c.id),gr=x&&x.grade&&x.grade!=='-'?x.grade:null,p=palOf(c.id);
-    return `<details class="gc card" data-g="${c.id}"><summary><div class="ring">${ring(gpct(gr),p.a,p.b)}<b>${esc(gr||'–')}</b></div><div class="db"><b>${esc(c.fullname)}</b><small>Ver atividades</small></div><span class="chev">${ic('chev')}</span></summary><div class="gi"><small>Carregando…</small></div></details>`}).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div></div>`;
+    return `<details class="gc card" data-g="${c.id}"><summary><div class="ring">${ring(gpct(gr),p.a,p.b)}<b>${esc(gr||'–')}</b></div><div class="db"><b>${esc(c.fullname)}</b><small>Ver atividades</small></div><span class="chev">${ic('chev')}</span></summary><div class="gi"><small>Carregando…</small></div></details>`}).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>`;
+}
+
+/* ---------- SUAP ---------- */
+async function suapLogin(u,pw){
+  let r;try{r=await fetch(SUAP+'/api/v2/autenticacao/token/',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({username:u,password:pw})})}catch(e){throw netErr('o SUAP')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===400||r.status===401?'Matrícula ou senha do SUAP incorretas.':(j.detail||'O SUAP respondeu com erro '+r.status+'.'));
+  if(j.access)return{access:j.access,refresh:j.refresh||'',scheme:'Bearer'};
+  if(j.token)return{access:j.token,refresh:'',scheme:'JWT'};
+  throw new Error('Resposta inesperada do SUAP.');
+}
+const saveSuap=()=>{const t=S.suap.tok;if(t&&!S.demo)sstore.set(t,S.suap.keep)};
+function suapOut(msg){sstore.del();S.suap={bol:{}};if(msg)toast(msg);if(location.hash==='#notas')drawSuap()}
+async function suapGet(path,retry=true){
+  if(S.demo)return DEMO.suap(path);
+  const t=S.suap.tok;let r;
+  try{r=await fetch(SUAP+path,{headers:{Authorization:t.scheme+' '+t.access,Accept:'application/json'}})}catch(e){throw netErr('o SUAP')}
+  if(r.status===401&&retry){
+    if(t.refresh){try{const rr=await fetch(SUAP+'/api/v2/autenticacao/token/refresh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh:t.refresh})});
+      if(rr.ok){const j=await rr.json();if(j.access){t.access=j.access;if(j.refresh)t.refresh=j.refresh;saveSuap();return suapGet(path,false)}}}catch(e){}}
+    if(t.scheme==='Bearer'){t.scheme='JWT';const x=await suapGet(path,false).catch(()=>null);if(x){saveSuap();return x}t.scheme='Bearer'}
+    suapOut('Sua sessão do SUAP expirou. Conecte de novo.');const e=new Error('Sessão do SUAP expirou.');e.code='suapexpired';throw e;
+  }
+  if(!r.ok)throw new Error('O SUAP respondeu com erro '+r.status+'.');
+  return r.json();
+}
+const pkey=p=>p.ano_letivo+'/'+p.periodo_letivo;
+async function boletim(k){if(!S.suap.bol[k])S.suap.bol[k]=await suapGet('/api/v2/minhas-informacoes/boletim/'+k+'/');return S.suap.bol[k]||[]}
+const num=v=>{if(v==null||v==='')return null;const n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const fmtN=v=>{const n=num(v);return n==null?'–':n.toLocaleString('pt-BR',{maximumFractionDigits:1})};
+const etapa=x=>x==null?null:typeof x==='object'?x.nota:x;
+const media=x=>num(x.media_final_disciplina)??num(x.media_disciplina);
+const sitCls=t=>/aprov/i.test(t)?'s-ok':/reprov|retido/i.test(t)?'s-bad':/curs|matric/i.test(t)?'s-cur':'';
+function suapForm(){return `<form id="sf" class="card sform"><div style="display:flex;gap:14px;align-items:center"><div class="mini art">${mascot()}</div><div><h2>Conecte o SUAP</h2><small>Veja o boletim de todos os períodos: notas por etapa, médias, faltas e situação.</small></div></div>
+  <label for="su">Matrícula</label><input id="su" type="text" autocomplete="username" required>
+  <label for="sp">Senha do SUAP</label><input id="sp" type="password" autocomplete="current-password" required>
+  <label class="check"><input id="sr" type="checkbox" checked> Manter conectado neste aparelho</label>
+  <button class="btn" id="sb" type="submit" style="width:100%">Conectar SUAP</button><div id="serr" class="err" hidden></div>
+  <p class="note">A matrícula e a senha vão direto para suap.ifmg.edu.br pela API oficial do SUAP. A senha não é guardada, só o token de acesso.</p></form>`}
+async function drawSuap(){
+  const G=$('#gv');if(!G||gTab!=='suap')return;
+  if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};
+  if(!S.suap.tok){G.innerHTML=suapForm();return}
+  G.innerHTML='<div class="skel"></div>';
+  try{
+    if(!S.suap.me){const[me,per]=await Promise.all([suapGet('/api/v2/minhas-informacoes/meus-dados/'),suapGet('/api/v2/minhas-informacoes/meus-periodos-letivos/')]);
+      S.suap.me=me||{};S.suap.periods=(Array.isArray(per)?per:[]).sort((a,b)=>b.ano_letivo-a.ano_letivo||b.periodo_letivo-a.periodo_letivo)}
+    const me=S.suap.me,v=me.vinculo||{},ps=S.suap.periods;
+    if(!S.suap.sel)S.suap.sel=ps[0]?pkey(ps[0]):'todos';
+    const nm=me.nome_usual||me.nome||'Estudante';
+    G.innerHTML=`<div class="stu"><div class="badge">${esc(nm.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><div class="db"><b>${esc(nm)}</b><small>${esc([me.matricula,v.curso].filter(Boolean).join(' · '))}</small></div><button type="button" data-act="suapout">Desconectar</button></div>
+     <div class="chips" style="margin-top:18px">${ps.map(p=>`<button type="button" class="chip${S.suap.sel===pkey(p)?' on':''}" data-per="${esc(pkey(p))}">${esc(p.ano_letivo)}.${esc(p.periodo_letivo)}</button>`).join('')}${ps.length>1?`<button type="button" class="chip${S.suap.sel==='todos'?' on':''}" data-per="todos">Todos os períodos</button>`:''}</div><div id="sbol"></div>`;
+    await drawBol();
+  }catch(e){if(e.code==='suapexpired')return;G.innerHTML='<div class="err" id="serr2"></div>';showErr($('#serr2'),e)}
+}
+function bolBlock(list){
+  if(!list.length)return '<div class="empty">Nenhuma disciplina neste período.</div>';
+  const ms=list.map(media).filter(n=>n!=null),scale=list.some(x=>[media(x),...[1,2,3,4].map(i=>num(etapa(x['nota_etapa_'+i])))].some(n=>n!=null&&n>10))?100:10;
+  const fr=list.map(x=>num(x.percentual_carga_horaria_frequentada)).filter(n=>n!=null);
+  const ap=list.filter(x=>sitCls(x.situacao||'')==='s-ok').length;
+  const st=(k,a,b,l,val)=>`<div class="stat card"><div class="si" style="--a:${a};--b:${b}">${ic(k)}</div><small>${l}</small><b>${val}</b></div>`;
+  return `<div class="stats" style="margin-bottom:18px">${st('prog','#9b7bff','#5a3de6','Média geral',ms.length?fmtN(ms.reduce((s,n)=>s+n,0)/ms.length):'–')}${st('assign','#36d6b4','#10997f','Aprovadas',ap+'/'+list.length)}${st('clock','#ff9a7a','#ff4f6d','Frequência',fr.length?Math.round(fr.reduce((s,n)=>s+n,0)/fr.length)+'%':'–')}</div>
+   <div class="gg">${list.map((x,i)=>{const raw=plain(x.disciplina||''),k=raw.indexOf(' - '),code=k>0?raw.slice(0,k):'',name=(k>0?raw.slice(k+3):raw).replace(/\s*\([^)]*\)\s*$/,'')||'Disciplina';
+    const m=media(x),p=PAL[i%PAL.length],sit=x.situacao||'',q=x.quantidade_avaliacoes||4;
+    const ets=[1,2,3,4].filter(n=>n<=q&&x['nota_etapa_'+n]!==undefined).map(n=>`<div><small>N${n}</small><b>${fmtN(etapa(x['nota_etapa_'+n]))}</b></div>`).join('');
+    const naf=num(etapa(x.nota_avaliacao_final));const f=num(x.percentual_carga_horaria_frequentada);
+    return `<div class="sd card"><div class="sdh"><div class="ring">${ring(m==null?null:Math.min(1,m/scale),p.a,p.b)}<b>${fmtN(m)}</b></div><div class="db"><b>${esc(name)}</b><small>${esc([code,x.carga_horaria?x.carga_horaria+' h':''].filter(Boolean).join(' · '))}</small></div>${sit?`<span class="st ${sitCls(sit)}">${esc(sit)}</span>`:''}</div>
+     ${ets||naf!=null?`<div class="et">${ets}${naf!=null?`<div class="naf"><small>Final</small><b>${fmtN(naf)}</b></div>`:''}</div>`:''}
+     <div class="fq"><small>Frequência</small><div class="bar"><i class="${f!=null&&f<75?'low':''}" style="width:${f==null?0:Math.min(100,f)}%"></i></div><b>${f==null?'–':Math.round(f)+'%'}</b><small>${esc(x.numero_faltas??0)} falta${x.numero_faltas==1?'':'s'}</small></div></div>`}).join('')}</div>`;
+}
+async function drawBol(){
+  const B=$('#sbol');if(!B)return;const sel=S.suap.sel;B.innerHTML='<div class="skel"></div>';
+  if(sel!=='todos'){const l=await boletim(sel);if(S.suap.sel===sel&&$('#sbol'))B.innerHTML=bolBlock(l);return}
+  const ps=S.suap.periods,out=[];
+  for(const [i,p] of ps.entries()){if(S.suap.sel!=='todos')return;B.innerHTML=`<div class="card" style="padding:22px"><b>Lendo boletins…</b><small style="display:block">${i} de ${ps.length} períodos</small></div>`;
+    try{out.push([p,await boletim(pkey(p))])}catch(e){if(e.code==='suapexpired')return;out.push([p,[]])}}
+  if(S.suap.sel==='todos'&&$('#sbol'))B.innerHTML=out.map(([p,l])=>`<div class="sh"><h2>${esc(p.ano_letivo)}.${esc(p.periodo_letivo)}</h2></div>${bolBlock(l)}`).join('');
 }
 async function gradeItems(d){
   const box=d.querySelector('.gi');if(d.dataset.ok)return;d.dataset.ok=1;
@@ -491,7 +604,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   else if(act==='toggle'){const ds=[...V.querySelectorAll('details.sec')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open)}
   else if(act==='more'){fileF.lim+=120;drawFiles()}
   else if(act==='out')logout();
+  else if(t.dataset.gt){gTab=t.dataset.gt;V.querySelectorAll('[data-gt]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)});(gTab==='suap'?drawSuap():drawAvaGrades()).catch(x=>toast(x.message))}
+  else if(t.dataset.per){S.suap.sel=t.dataset.per;V.querySelectorAll('[data-per]').forEach(c=>c.classList.toggle('on',c===t));drawBol().catch(x=>{if(x.code!=='suapexpired')toast(x.message)})}
+  else if(act==='suapout'){if(S.demo){toast('Na demonstração o SUAP fica sempre conectado.')}else suapOut()}
   else if(S.demo&&t.getAttribute('href')==='#'){e.preventDefault();toast('Na demonstração os arquivos e links não abrem.')}});
+V.addEventListener('submit',async e=>{if(e.target.id!=='sf')return;e.preventDefault();const b=$('#sb'),err=$('#serr');err.hidden=true;b.disabled=true;b.textContent='Conectando…';
+  try{S.suap={bol:{},keep:$('#sr').checked,tok:await suapLogin($('#su').value.trim(),$('#sp').value)};saveSuap();await drawSuap()}
+  catch(x){if($('#serr'))showErr($('#serr'),x)}finally{if(b.isConnected){b.disabled=false;b.textContent='Conectar SUAP'}}});
 V.addEventListener('toggle',e=>{if(e.target.matches('details.gc')&&e.target.open)gradeItems(e.target)},true);
 
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lb'),err=$('#lerr');err.hidden=true;b.disabled=true;b.textContent='Entrando…';
@@ -521,10 +640,19 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
     case'core_course_get_contents':return contents(+p.courseid);
     case'gradereport_overview_get_course_grades':return{grades:C.map(([id],i)=>({courseid:id,grade:['7,8','9,1','6,4','-','9,6','8,0'][i]}))};
     case'gradereport_user_get_grade_items':return{usergrades:[{gradeitems:T[+p.courseid].slice(0,2).map((t,i)=>({itemname:(i%2?'Questionário ':'Tarefa ')+(i+1)+': '+t,gradeformatted:['8,50','7,00'][i],rangeformatted:'0,00–10,00'}))}]};
-    default:return{}}}}})();
+    default:return{}}},
+   suap:async path=>{await new Promise(r=>setTimeout(r,300));
+    if(/meus-dados/.test(path))return{nome_usual:'Estudante Exemplo',matricula:'0025123456',vinculo:{curso:'Engenharia de Computação',situacao:'Matriculado'}};
+    if(/periodos/.test(path))return[{ano_letivo:2025,periodo_letivo:1},{ano_letivo:2025,periodo_letivo:2},{ano_letivo:2026,periodo_letivo:1},{ano_letivo:2026,periodo_letivo:2}];
+    const m=/boletim\/(\d+)\/(\d+)/.exec(path),k=+m[1]*2+(+m[2]),cur=k===2026*2+2;
+    const D={4051:['Cálculo Diferencial e Integral I','Algoritmos e Programação','Química Geral','Física I','Inglês Instrumental','Metodologia Científica'],4052:['Cálculo II','Estruturas de Dados','Álgebra Linear','Física II','Circuitos Elétricos'],4053:['Cálculo III','Programação Orientada a Objetos','Probabilidade e Estatística','Sistemas Digitais','Física III'],4054:['Equações Diferenciais','Banco de Dados','Arquitetura de Computadores','Cálculo Numérico','Eletrônica Analógica']}[k]||[];
+    return D.map((d,i)=>{const r=j=>Math.round(55+((k*7+i*13+j*29)%45)),n=[r(1),r(2),r(3),r(4)],md=Math.round((n[0]+n[1]+n[2]+n[3])/4);
+      return{codigo_diario:String(9000+i),disciplina:'ENG.'+(100+i)+' - '+d,carga_horaria:60+(i%2)*30,numero_faltas:(i*3+k)%11,percentual_carga_horaria_frequentada:100-((i*3+k)%11)*3,situacao:cur?'Cursando':md>=60?'Aprovado':'Reprovado',quantidade_avaliacoes:4,
+        nota_etapa_1:{nota:n[0],faltas:1},nota_etapa_2:{nota:n[1],faltas:0},nota_etapa_3:{nota:cur?null:n[2],faltas:0},nota_etapa_4:{nota:cur?null:n[3],faltas:0},media_disciplina:cur?null:md,nota_avaliacao_final:{nota:null,faltas:0},media_final_disciplina:cur?null:md}})}}})();
 
 /* ---------- início ---------- */
 const saved=store.get();
+const ss=sstore.get();if(ss&&ss.access){S.suap.tok=ss;try{S.suap.keep=!!localStorage.getItem(SKEY)}catch(e){}}
 if(saved&&saved.token){S.site=saved.site;S.token=saved.token;S.user=saved.user;$('#ls').value=saved.site;enter()}
 }
 </script>
