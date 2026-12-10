@@ -214,6 +214,8 @@ details.sec>summary .chev{transition:transform .2s}details.sec[open]>summary .ch
 .ft{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
 .fr .db small a{color:var(--mute)}
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.gg.mas{display:block;columns:300px;column-gap:14px}.gg.mas>*{break-inside:avoid;margin:0 0 14px;width:100%}
+.gc.flat{display:flex;align-items:center;gap:14px;padding:16px}
 details.gc>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer}
 details.gc>summary::-webkit-details-marker{display:none}
 .ring{width:66px;height:66px;flex:none;position:relative;display:grid;place-items:center}
@@ -492,7 +494,7 @@ async function ensureBase(){
   if(S.loaded)return;
   const[c,e]=await Promise.all([ws('core_enrol_get_users_courses',{userid:S.user.userid}),
     ws('core_calendar_get_action_events_by_timesort',{timesortfrom:Math.floor(Date.now()/1000)-86400,limitnum:30}).catch(()=>({events:[]}))]);
-  S.courses=(Array.isArray(c)?c:[]).map(x=>({...x,fullname:plain(x.fullname),shortname:plain(x.shortname)}));
+  S.courses=(Array.isArray(c)?c:[]).map(x=>({...x,fullname:plain(x.fullname).replace(/\s+[-–]\s+\d{3,}$/,'')||plain(x.fullname),shortname:plain(x.shortname)}));
   S.events=((e&&e.events)||[]).sort((a,b)=>a.timesort-b.timesort);S.loaded=true;
 }
 async function contents(id){if(!S.contents[id])S.contents[id]=await ws('core_course_get_contents',{courseid:id});return S.contents[id]}
@@ -721,6 +723,7 @@ const normN=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().rep
 const sameC=(a,b)=>{a=normN(a);b=normN(b);return!!a&&!!b&&(a===b||a.includes(b)||b.includes(a))};
 const getMeta=()=>{try{const v=+localStorage.getItem('avaleve.meta');return v>=10&&v<=100?v:60}catch(e){return 60}};
 function judge(p,m){if(!p||(p.cur==null&&p.need==null))return{k:'',l:'Sem notas ainda',s:.5};
+  if(p.cur==null)return{k:'s-mid',l:'Nada corrigido ainda',s:1+Math.min(p.need,1)};
   if(p.need==null)return p.cur>=m?{k:'s-ok',l:'Meta alcançada',s:0}:{k:'s-bad',l:'Abaixo da meta',s:3.5};
   if(p.need<=0)return{k:'s-ok',l:'Meta garantida',s:0};
   if(p.need>1)return{k:'s-bad',l:'Meta fora de alcance',s:4};
@@ -753,7 +756,9 @@ function renderSit(){
     <input type="range" id="meta" min="10" max="100" step="5" value="${M}" aria-label="Minha meta de nota, de 0 a 100">
     <small>A média para aprovação costuma ser 60. Mude a meta e veja quanto precisa tirar em cada disciplina${SIT.per?`, com base no boletim ${esc(SIT.per.ano_letivo)}.${esc(SIT.per.periodo_letivo)} do SUAP e nas notas do AVA`:' com base nas notas do AVA'}.</small></div>
    ${!S.suap.tok?`<div class="info" style="margin:-4px 0 18px">Conecte o SUAP na aba Boletim para usar as notas oficiais por etapa e a frequência.</div>`:''}
-   <div class="gg">${rows.map((r,i)=>sitCard(r,m,sc,i,ev)).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>
+   ${(()=>{const has=r=>r.p&&(r.p.cur!=null||r.p.need!=null),fu=rows.filter(has),em=rows.filter(r=>!has(r));
+     return `<div class="gg">${fu.map((r,i)=>sitCard(r,m,sc,i,ev)).join('')}</div>${!fu.length&&!em.length?'<div class="empty">Nenhuma disciplina.</div>':''}
+     ${em.length?`<div class="info" style="margin-top:14px">Ainda sem nenhuma atividade com nota: ${em.map(r=>`<b>${esc(r.name)}</b>`).join(', ')}.</div>`:''}`})()}
    <div class="sh"><h2>Você × turma</h2></div>
    ${vs.length?`<div class="vs card">${vs.map(v=>{const d=Math.round((v.you-v.tu)*100),p=palOf(v.c.id);return `<div class="vsr"><b>${esc(v.c.fullname)}<span class="dif ${d>=0?'up':'dn'}">${d>=0?'+':''}${d} pts</span></b>
       <div class="vsl"><small>Você</small><div class="bar"><i style="--c:${p.b};width:${v.you*100}%"></i></div><b>${Math.round(v.you*100)}%</b></div>
@@ -773,7 +778,7 @@ function sitCard(r,m,sc,i,ev){const p=r.p,isS=!!(p&&p.su),pal=palOf(r.c?r.c.id:i
   const av=r.av,pend=av&&av.need!=null&&av.pend.length?`<ul class="pend">${av.pend.slice(0,4).map(x=>`<li><span>${esc(x.name)}</span><b>${av.need<=0?'qualquer nota':av.need>1?'máx. '+fmtN(x.max):'mire em '+fmtN(Math.ceil(av.need*(x.max-x.min)*10)/10+x.min)+' / '+fmtN(x.max)}</b></li>`).join('')}</ul>`:'';
   const up=r.c?ev.filter(e=>e.course&&e.course.id===r.c.id).slice(0,3):[];
   const src=isS?`SUAP · ${p.kn} de ${p.q} etapas com nota`:p&&p.acts?`AVA · ${p.done.length} de ${p.acts.length} atividades com nota`:'';
-  return `<div class="sit card"><div class="sdh"><div class="ring">${ring(p&&p.cur!=null?Math.min(1,p.cur):null,pal.a,pal.b)}<b>${p&&p.cur!=null?pv(p.cur):'–'}</b></div><div class="db"><b>${esc(r.name)}</b><small>${esc(src)}</small></div><span class="st ${r.j.k}">${r.j.l}</span></div>
+  return `<div class="sit card"><div class="sdh"><div class="ring">${ring(p&&p.cur!=null?Math.min(1,p.cur):null,pal.a,pal.b)}<b>${p&&p.cur!=null?pv(p.cur):'–'}</b></div><div class="db"><b>${esc(r.name)}</b><small>${esc(src)}</small><span class="st ${r.j.k}" style="display:inline-block;margin-top:6px">${r.j.l}</span></div></div>
    <p class="need">${need}</p>
    ${p&&p.cur!=null?`<div class="mbar"><i class="${p.cur<m?'low':''}" style="width:${Math.min(100,p.cur*100)}%"></i><u style="left:${m*100}%" title="Meta"></u></div><div class="mlab"><span>Média atual ${pv(p.cur)}</span><span>Meta ${pv(m)}</span></div>`:''}
    ${pend?`<small style="display:block;margin-top:12px;font-weight:800">No AVA, para manter a meta:</small>${pend}`:''}
@@ -784,18 +789,19 @@ async function drawAvaGrades(){
   const its=await Promise.all(S.courses.map(c=>gItems(c.id)));
   if(gTab!=='ava'||!$('#gv'))return;
   G.innerHTML=`<p class="mute" style="margin:-6px 0 18px">A nota de cada atividade do AVA. A marca laranja é a média da turma, quando o professor libera.</p>
-   <div class="gg">${S.courses.map((c,i)=>avaCard(c,its[i])).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>`;
+   <div class="gg mas">${S.courses.map((c,i)=>{const a=(its[i]||[]).filter(x=>x.type!=='course'&&x.type!=='category');return{c,it:its[i],k:a.some(x=>x.pct!=null)?0:a.length?1:2,i}}).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>avaCard(o.c,o.it)).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>`;
 }
 function avaCard(c,its){const p=palOf(c.id),st=cStat(its,getMeta()/100),tot=st&&st.tot;
-  const acts=its?its.filter(x=>x.type!=='course'):[];
+  const acts=its?its.filter(x=>x.type!=='course'&&x.type!=='category'):[],ng=acts.filter(x=>x.pct!=null).length;
   const big=tot&&tot.raw!=null?fmtN(Math.round(tot.raw*10)/10):st&&st.cur!=null?Math.round(st.cur*100)+'%':'–';
-  const sub=!its?'Não foi possível ler as notas':st&&st.avg!=null&&st.cur!=null?`Você ${Math.round(st.cur*100)}% · turma ${Math.round(st.avg*100)}%`:`${acts.length} ite${acts.length===1?'m':'ns'} de nota`;
+  const sub=!its?'Não foi possível ler as notas':st&&st.avg!=null&&st.cur!=null?`Você ${Math.round(st.cur*100)}% · turma ${Math.round(st.avg*100)}%`:!acts.length?'Nenhuma atividade com nota no AVA ainda':ng?`${ng} de ${acts.length} atividades com nota`:`${acts.length} atividade${acts.length>1?'s':''}, nenhuma corrigida ainda`;
   const row=x=>{const sc=x.max!=null?x.max-x.min:null;return `<div class="it"><div class="ih"><span>${esc(x.name)}${x.w?` <small class="mute">· peso ${Math.round(x.w*100)}%</small>`:''}</span><b>${x.pct==null?'<small class="mute">sem nota</small>':esc(x.gf)+(x.max!=null?` <small class="mute">/ ${fmtN(x.max)}</small>`:'')}</b></div>
     ${x.pct!=null||x.avg!=null?`<div class="cmp">${x.pct!=null?`<i style="width:${x.pct*100}%"></i>`:''}${x.avg!=null?`<u style="left:${x.avg*100}%" title="Média da turma"></u>`:''}</div>`:''}
     ${x.avg!=null||x.rank?`<small class="ims">${x.avg!=null?`Turma: ${fmtN(Math.round((x.avg*sc+x.min)*10)/10)}`+(x.pct!=null?`<span class="dif ${x.pct>=x.avg?'up':'dn'}">${x.pct>=x.avg?'+':'−'}${fmtN(Math.round(Math.abs(x.pct-x.avg)*sc*10)/10)}</span>`:''):''}${x.rank&&x.nu?`${x.avg!=null?' · ':''}${x.rank}º de ${x.nu}`:''}</small>`:''}
     ${x.fb?`<small class="ims">Comentário: ${esc(x.fb.length>200?x.fb.slice(0,200)+'…':x.fb)}</small>`:''}</div>`};
-  return `<details class="gc card" open><summary><div class="ring">${ring(st?st.cur:null,p.a,p.b)}<b>${esc(big)}</b></div><div class="db"><b>${esc(c.fullname)}</b><small>${esc(sub)}</small></div><span class="chev">${ic('chev')}</span></summary>
-   <div class="gi">${acts.length?acts.map(row).join(''):'<small>Ainda não há notas lançadas.</small>'}</div></details>`}
+  if(!acts.length)return `<div class="gc card flat"><div class="ring">${ring(null,p.a,p.b)}<b>–</b></div><div class="db"><b>${esc(c.fullname)}</b><small>${esc(sub)}</small></div></div>`;
+  return `<details class="gc card"${ng?' open':''}><summary><div class="ring">${ring(st?st.cur:null,p.a,p.b)}<b>${esc(big)}</b></div><div class="db"><b>${esc(c.fullname)}</b><small>${esc(sub)}</small></div><span class="chev">${ic('chev')}</span></summary>
+   <div class="gi">${acts.map(row).join('')}</div></details>`}
 
 /* ---------- SUAP ---------- */
 async function suapLogin(u,pw){
