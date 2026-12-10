@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ava Leve</title>
+<meta name="claude:search" content="Cliente não oficial para o AVA Moodle: entra com a conta do aluno e mostra disciplinas, arquivos, prazos e notas num painel limpo. As disciplinas aparecem como capas de caderno coloridas, os prazos numa lista com datas grandes e os arquivos numa tabela pesquisável. Lembra um painel de estudante ou um app de ambiente virtual de aprendizagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm student tool, friendly, uncluttered
+   IDEA: a shelf of coloured notebooks, one per disciplina
+   PICTURE: bookshelf of spines on login; notebook covers as the course grid
+   COLOUR and TYPE: white/ink ground, indigo dominant, coral accent; Plus Jakarta Sans
+   LAYOUT: top bar, hello line, courses grid + deadlines column, stack under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111119);--ink:light-dark(#17172b,#ecebf5);--mute:light-dark(#5b5b73,#a5a4ba);--line:light-dark(#e7e6f0,#2a2a3b);--card:light-dark(#f6f5fb,#1a1a26);--brand:light-dark(#3d35d1,#8f89ff);--band:light-dark(#3d35d1,#221d86);--acc:#ff5a36;--ok:light-dark(#0e8f7e,#3fd1bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand)}h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,input,select{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--brand);color:light-dark(#fff,#111119);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.6;cursor:progress}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=password],input[type=url],input[type=search],select{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+label{font-weight:600;font-size:14px;display:block;margin:14px 0 6px}
+small,.mute{color:var(--mute)}
+.err{background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+/* login */
+#login .hero{background:var(--band);color:#fff;position:relative;min-height:min(46vh,420px);padding-bottom:0;display:flex;flex-direction:column;overflow:hidden}
+#login .hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+#login .hero p{max-width:34em;opacity:.9;margin:10px 0 0;font-size:17px}
+#shelf{margin-top:auto;height:clamp(150px,24vh,240px);margin-inline:calc(-1*max(5vw,16px))}
+#shelf svg{display:block;width:100%;height:100%}
+.lform{max-width:440px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin:16px 0}
+.check input{width:20px;height:20px;accent-color:var(--brand)}
+details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.more summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{font-size:14px;color:var(--mute);max-width:40em}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px 20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.brand i{width:14px;height:22px;border-radius:3px;background:var(--brand);box-shadow:6px 0 0 var(--acc)}
+nav.tabs{display:flex;gap:4px;margin-right:auto;margin-left:14px}
+nav.tabs a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600}
+nav.tabs a.on{background:var(--card);color:var(--ink)}
+.me{display:flex;align-items:center;gap:10px;font-weight:600}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:800;font-size:14px}
+.demo{background:var(--acc);color:#fff;padding:10px max(5vw,16px);font-weight:600;font-size:15px}
+.demo button{background:#fff;color:#17172b;border:0;border-radius:8px;padding:6px 12px;margin-left:8px;cursor:pointer;font-weight:600}
+/* home */
+.hello h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.02em}
+.hello p{margin:8px 0 0;color:var(--mute);font-size:17px}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 190px}
+.chips{display:flex;gap:6px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.nb{position:relative;border-radius:16px;background:var(--card);overflow:hidden;transition:transform .2s}
+.nb:hover{transform:translateY(-3px)}
+.nb .cover{background:var(--c);color:var(--t);height:112px;padding:14px 16px;position:relative;display:flex;align-items:flex-end;background-image:linear-gradient(90deg,rgba(0,0,0,.16) 0 10px,rgba(255,255,255,.18) 10px 12px,transparent 12px),linear-gradient(160deg,rgba(255,255,255,.14),transparent 60%)}
+.nb .code{font-weight:800;font-size:24px;letter-spacing:-.01em;padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb .star{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--t);font-size:20px;cursor:pointer;opacity:.7}
+.nb .star.on{opacity:1}
+.nb .body{padding:14px 16px 16px}
+.nb h3{font-size:16px;font-weight:600;line-height:1.3}
+.nb a.go{color:inherit;text-decoration:none}.nb a.go::after{content:"";position:absolute;inset:0;z-index:1}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--brand))}
+.meta{font-size:13px;color:var(--mute);margin-top:6px}
+aside h2,.h2{font-size:20px;font-weight:800;margin-bottom:12px}
+ol.due{list-style:none;margin:0;padding:0}
+ol.due li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dd{text-align:center;line-height:1}.dd b{display:block;font-size:30px;font-weight:800}.dd span{font-size:13px;color:var(--mute);text-transform:lowercase}
+.due a{font-weight:600;text-decoration:none;color:var(--ink)}.due a:hover{text-decoration:underline}
+.due .soon b{color:var(--acc)}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center}
+/* course */
+.chead{background:var(--c);color:var(--t)}
+.chead a.back{color:inherit;opacity:.85;text-decoration:none;font-weight:600;display:inline-block;min-height:32px}
+.chead h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.chead .row{margin-top:18px}
+.chead .btn{background:#fff;color:#17172b}
+.chead .bar{background:rgba(255,255,255,.3);max-width:420px}.chead .bar i{background:currentColor}
+details.sec{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--bg)}
+details.sec>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;font-weight:800;font-size:17px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";width:9px;height:9px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(-45deg);transition:transform .2s;flex:none}
+details.sec[open]>summary::before{transform:rotate(45deg)}
+details.sec>summary small{margin-left:auto;font-weight:600;white-space:nowrap}
+.sum{margin:0 18px 10px;color:var(--mute);font-size:15px}
+ul.mods{list-style:none;margin:0;padding:0 8px 8px}
+.mod{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:12px}
+.mod:hover{background:var(--card)}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
+.ic svg{width:20px;height:20px}
+.mn{font-weight:600}.mod small{display:block;font-size:13px}
+.ma{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ok{color:var(--ok);font-weight:800;margin-left:6px}
+.lbl{padding:8px 12px 12px 62px;color:var(--mute);font-size:15px}
+.files{list-style:none;margin:8px 0 0;padding:0}
+.files li{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:14px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--line);color:var(--ink);letter-spacing:.02em}
+/* tables */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+th.n,td.n{text-align:right;white-space:nowrap}
+details.gr{border-bottom:1px solid var(--line)}
+details.gr summary{display:flex;gap:12px;align-items:center;padding:16px 4px;cursor:pointer;font-weight:600}
+details.gr summary b{margin-left:auto;font-size:20px;font-weight:800;white-space:nowrap}
+.gi{padding:0 4px 16px}
+.skel{height:120px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}.nb{transition:none}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;max-width:min(92vw,520px);font-size:15px}
+@media(max-width:900px){.home{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.tabs{order:3;margin:0;width:100%}nav.tabs a{flex:1;text-align:center}.me{margin-left:auto}.me span{display:none}
+ .mod{grid-template-columns:40px minmax(0,1fr)}.ma{grid-column:2;justify-content:flex-start}.lbl{padding-left:12px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section id="login">
+  <div class="hero band">
+    <div class="wrap" style="width:100%">
+      <h1>Ava Leve</h1>
+      <p>Suas disciplinas, arquivos, prazos e notas do AVA num painel limpo. Entre com o mesmo usuário e senha do AVA.</p>
+    </div>
+    <div id="shelf" aria-hidden="true"></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <form id="lf" class="lform" autocomplete="on">
+      <h2 class="h2">Entrar</h2>
+      <label for="lu">Usuário (geralmente o CPF ou a matrícula)</label>
+      <input id="lu" type="text" autocomplete="username" required>
+      <label for="lp">Senha</label>
+      <input id="lp" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="lr" type="checkbox" checked> Manter conectado neste aparelho</label>
+      <div class="row">
+        <button class="btn" id="lb" type="submit">Entrar</button>
+        <button class="btn ghost" id="demo" type="button">Ver demonstração</button>
+      </div>
+      <div id="lerr" class="err" hidden></div>
+      <details class="more">
+        <summary>Servidor e entrada por token</summary>
+        <label for="ls">Endereço do AVA</label>
+        <input id="ls" type="url" value="https://ead5.ifmg.edu.br/bambui">
+        <label for="lt">Token (opcional, substitui usuário e senha)</label>
+        <input id="lt" type="text" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave do serviço móvel">
+        <p class="note">O token fica no AVA em Preferências › Chaves de segurança (“Moodle mobile web service”). Use-o se o login por senha não funcionar, por exemplo quando o AVA usa login único (gov.br, Google).</p>
+      </details>
+      <p class="note">Aplicativo não oficial. Seu usuário e senha vão direto para o servidor do AVA pela API do aplicativo móvel do Moodle; nada passa por outro servidor. O token recebido fica guardado só neste navegador.</p>
+    </form>
+  </div></div>
+</section>
+
+<div id="app" hidden>
+  <div id="demobar" class="demo" hidden>Modo demonstração: disciplinas e arquivos de exemplo.<button id="demoexit" type="button">Entrar com minha conta</button></div>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="#inicio"><i></i>Ava Leve</a>
+    <nav class="tabs"><a href="#inicio" data-t="inicio">Início</a><a href="#arquivos" data-t="arquivos">Arquivos</a><a href="#notas" data-t="notas">Notas</a></nav>
+    <div class="me"><div class="av" id="av"></div><span id="uname"></span><button class="btn sm ghost" id="out" type="button">Sair</button></div>
+  </div></header>
+  <main id="view"></main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='avaleve.session',STARS='avaleve.stars';
+const LIVE_URL='https://ticuliro1.github.io/ava-leve/';
+const PAL=['#3d35d1','#ff5a36','#0e8f7e','#e5a800','#c7337a','#1d6fd6','#8a4b2b','#3a3a52','#6b3fd1','#d4582a'];
+const S={site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false};
+const V=$('#view');
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>{if(!h)return'';try{return(new DOMParser().parseFromString(String(h),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const fmtD=t=>{const d=new Date(t*1000);return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()};
+const fmtT=t=>new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const fmtSize=b=>!b?'':b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';
+const rel=t=>{const s=t-Date.now()/1000;if(Math.abs(s)<86400){const h=Math.round(s/3600);return h===0?'agora':h>0?'em '+h+' h':'há '+(-h)+' h'}const d=Math.round(s/86400),a=Math.abs(d);return(d>0?'em ':'há ')+a+(a===1?' dia':' dias')};
+const ext=n=>{const m=/\.([a-z0-9]{1,5})$/i.exec(n||'');return m?m[1].toUpperCase():'ARQ'};
+const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(r*299+g*587+b*114)/1000>160?'#17172b':'#ffffff'};
+const colorOf=id=>PAL[Math.abs(id)%PAL.length];
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),4200)};
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null')}catch(e){return null}},
+  set(v,keep){try{(keep?localStorage:sessionStorage).setItem(KEY,JSON.stringify(v))}catch(e){}},
+  del(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}};
+const stars=()=>{try{return new Set(JSON.parse(localStorage.getItem(STARS)||'[]'))}catch(e){return new Set()}};
+const saveStars=s=>{try{localStorage.setItem(STARS,JSON.stringify([...s]))}catch(e){}};
+
+/* ---------- API do Moodle ---------- */
+const onPages=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
+function netErr(){const e=new Error('Não foi possível alcançar o AVA. Confira sua internet e o endereço do servidor.');if(!onPages)e.link=true;return e}
+async function ws(fn,params={}){
+  if(S.demo)return DEMO.ws(fn,params);
+  const body=new URLSearchParams({wstoken:S.token,wsfunction:fn,moodlewsrestformat:'json'});
+  for(const[k,v]of Object.entries(params))body.append(k,v);
+  let r;try{r=await fetch(S.site+'/webservice/rest/server.php',{method:'POST',body})}catch(e){throw netErr()}
+  let j;try{j=await r.json()}catch(e){throw new Error('Resposta inesperada do AVA ('+r.status+').')}
+  if(j&&j.exception){if(j.errorcode==='invalidtoken'){logout('Sua sessão expirou. Entre de novo.');}const e=new Error(j.message||j.errorcode);e.code=j.errorcode;throw e}
+  return j;
+}
+async function getToken(site,user,pass){
+  const body=new URLSearchParams({username:user,password:pass,service:'moodle_mobile_app'});
+  let r;try{r=await fetch(site+'/login/token.php',{method:'POST',body})}catch(e){throw netErr()}
+  let j;try{j=await r.json()}catch(e){throw new Error('Resposta inesperada do AVA ('+r.status+').')}
+  if(j.token)return j.token;
+  const map={invalidlogin:'Usuário ou senha incorretos.',enablewsdescription:'Este AVA não libera acesso por aplicativo. Fale com a coordenação de TI.',sitemaintenance:'O AVA está em manutenção agora.',usernamenotfound:'Usuário não encontrado.'};
+  throw new Error(map[j.errorcode]||j.error||'Não foi possível entrar.');
+}
+const fileUrl=u=>{if(S.demo)return'#';u=safeUrl(u);if(u!=='#'&&u.startsWith(S.site)&&/pluginfile\.php/.test(u))u+=(u.includes('?')?'&':'?')+'token='+encodeURIComponent(S.token);return u};
+const avaUrl=u=>S.demo?'#':safeUrl(u);
+
+/* ---------- sessão ---------- */
+function showErr(box,e){box.hidden=false;box.textContent=e.message||String(e);if(e.link){box.append(' Dentro do Claude a conexão externa é bloqueada; use a versão publicada: ');const a=document.createElement('a');a.href=LIVE_URL;a.target='_blank';a.rel='noopener';a.textContent=LIVE_URL;box.append(a)}}
+async function start(site,token,keep){
+  S.site=site.replace(/\/+$/,'');S.token=token;S.demo=false;
+  const info=await ws('core_webservice_get_site_info');
+  S.user={userid:info.userid,fullname:info.fullname,firstname:info.firstname,sitename:info.sitename};
+  store.set({site:S.site,token,user:S.user},keep);
+  enter();
+}
+function enter(){
+  $('#login').hidden=true;$('#app').hidden=false;$('#demobar').hidden=!S.demo;
+  const n=S.user.fullname||'';$('#uname').textContent=S.user.firstname||n;
+  $('#av').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  if(!location.hash)history.replaceState(null,'','#inicio');
+  route();
+}
+function logout(msg){
+  store.del();Object.assign(S,{site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false});
+  $('#app').hidden=true;$('#login').hidden=false;V.innerHTML='';
+  history.replaceState(null,'',location.pathname);
+  if(msg){const b=$('#lerr');b.hidden=false;b.textContent=msg}
+}
+async function ensureBase(){
+  if(S.loaded)return;
+  const[c,e]=await Promise.all([
+    ws('core_enrol_get_users_courses',{userid:S.user.userid}),
+    ws('core_calendar_get_action_events_by_timesort',{timesortfrom:Math.floor(Date.now()/1000)-86400,limitnum:25}).catch(()=>({events:[]}))
+  ]);
+  S.courses=(Array.isArray(c)?c:[]).map(x=>({...x,fullname:plain(x.fullname),shortname:plain(x.shortname)}));
+  S.events=(e&&e.events)||[];S.loaded=true;
+}
+async function contents(id){if(!S.contents[id])S.contents[id]=await ws('core_course_get_contents',{courseid:id});return S.contents[id]}
+
+/* ---------- roteamento ---------- */
+function route(){
+  if(!S.token&&!S.demo)return;
+  const h=location.hash.slice(1)||'inicio';
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===h||(h.startsWith('curso-')&&a.dataset.t==='inicio')));
+  scrollTo(0,0);
+  const run=h.startsWith('curso-')?viewCourse(+h.slice(6)):h==='arquivos'?viewFiles():h==='notas'?viewGrades():viewHome();
+  run.catch(e=>{if(e.code==='invalidtoken')return;V.innerHTML='<div class="band"><div class="wrap"><div class="err" id="verr"></div></div></div>';showErr($('#verr'),e)});
+}
+addEventListener('hashchange',route);
+const skel=n=>'<div class="band"><div class="wrap grid">'+'<div class="skel"></div>'.repeat(n)+'</div></div>';
+
+/* ---------- início ---------- */
+let homeF={q:'',sort:'recentes',fav:false};
+async function viewHome(){
+  V.innerHTML=skel(6);await ensureBase();
+  const now=Date.now()/1000,ev=S.events.filter(e=>e.timesort>now-86400).sort((a,b)=>a.timesort-b.timesort);
+  const wk=ev.filter(e=>e.timesort<now+14*86400).length;
+  V.innerHTML=`<div class="band hello"><div class="wrap"><h1>Olá, ${esc(S.user.firstname||S.user.fullname)}</h1>
+   <p>${S.courses.length} disciplina${S.courses.length===1?'':'s'} · ${wk?wk+' prazo'+(wk===1?'':'s')+' nas próximas duas semanas':'nenhum prazo nas próximas duas semanas'}</p></div></div>
+   <div class="band" style="padding-top:0"><div class="wrap home">
+    <section><div class="tools"><input type="search" id="q" placeholder="Buscar disciplina" value="${esc(homeF.q)}" aria-label="Buscar disciplina">
+     <select id="sort" aria-label="Ordenar"><option value="recentes">Acessadas recentemente</option><option value="az">Nome (A–Z)</option><option value="prog">Menor progresso</option></select>
+     <div class="chips"><button type="button" class="chip${homeF.fav?'':' on'}" data-fav="0">Todas</button><button type="button" class="chip${homeF.fav?' on':''}" data-fav="1">Favoritas</button></div></div>
+     <div class="grid" id="cg"></div></section>
+    <aside><h2>Próximos prazos</h2>${ev.length?'<ol class="due">'+ev.map(dueItem).join('')+'</ol>':'<div class="empty">Nenhuma atividade com prazo à vista.</div>'}</aside>
+   </div></div>`;
+  $('#sort').value=homeF.sort;drawCourses();
+}
+function dueItem(e){const d=new Date(e.timesort*1000),soon=e.timesort-Date.now()/1000<3*86400;
+  return `<li><div class="dd${soon?' soon':''}"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div><div><a href="${esc(avaUrl(e.url))}" target="_blank" rel="noopener">${esc(plain(e.activityname||e.name))}</a>
+  <small style="display:block">${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)}</small></div></li>`}
+function drawCourses(){
+  const st=stars(),q=homeF.q.toLowerCase();
+  let c=S.courses.filter(x=>(!q||(x.fullname+' '+x.shortname).toLowerCase().includes(q))&&(!homeF.fav||st.has(x.id)));
+  const by={recentes:(a,b)=>(b.lastaccess||0)-(a.lastaccess||0),az:(a,b)=>a.fullname.localeCompare(b.fullname,'pt'),prog:(a,b)=>(a.progress??101)-(b.progress??101)}[homeF.sort];
+  c.sort((a,b)=>(st.has(b.id)-st.has(a.id))||by(a,b));
+  $('#cg').innerHTML=c.length?c.map(x=>{const col=colorOf(x.id),p=x.progress==null?null:Math.round(x.progress),on=st.has(x.id);
+   return `<div class="nb" style="--c:${col};--t:${ink(col)}"><div class="cover"><span class="code">${esc(x.shortname)}</span>
+   <button type="button" class="star${on?' on':''}" data-star="${x.id}" aria-label="${on?'Remover dos favoritos':'Favoritar'}" aria-pressed="${on}">${on?'★':'☆'}</button></div>
+   <div class="body"><h3><a class="go" href="#curso-${x.id}">${esc(x.fullname)}</a></h3>
+   <div class="meta">${x.lastaccess?'Último acesso '+rel(x.lastaccess):'Ainda não acessada'}</div>
+   ${p==null?'':`<div class="bar"><i style="width:${p}%"></i></div><div class="meta">${p}% concluído</div>`}</div></div>`}).join('')
+   :`<div class="empty">${homeF.fav?'Toque na estrela de uma disciplina para guardá-la aqui.':'Nenhuma disciplina encontrada.'}</div>`;
+}
+
+/* ---------- disciplina ---------- */
+const TYPES={resource:'Arquivo',folder:'Pasta',assign:'Tarefa',quiz:'Questionário',forum:'Fórum',url:'Link',page:'Página',book:'Livro',choice:'Enquete',feedback:'Pesquisa',lesson:'Lição',glossary:'Glossário',wiki:'Wiki',data:'Base de dados',scorm:'Pacote SCORM',h5pactivity:'H5P',hvp:'H5P',chat:'Chat',workshop:'Laboratório',bigbluebuttonbn:'Webconferência',attendance:'Presença',label:'Rótulo'};
+const KC={resource:'#1d6fd6',folder:'#e5a800',assign:'#ff5a36',quiz:'#c7337a',forum:'#0e8f7e',url:'#6b3fd1',page:'#3d35d1',bigbluebuttonbn:'#0e8f7e'};
+const P={resource:'M6 3h8l5 5v13H6z M14 3v5h5',folder:'M3 6h7l2 2h9v11H3z',assign:'M7 3h10v18H7z M10 12l2 2 4-4',quiz:'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14 M12 17.5v.5',forum:'M4 5h16v10H9l-5 4z',url:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',page:'M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4'};
+const icon=m=>`<div class="ic" style="--k:${KC[m]||'#5b5b73'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[m]||'M12 12h.01 M5 5h14v14H5z'}"/></svg></div>`;
+const dl=(f,label='Baixar')=>`<a class="btn sm" href="${esc(fileUrl(f.fileurl))}" target="_blank" rel="noopener">${label}</a>`;
+function modRow(m){
+  if(m.modname==='label'){const t=plain(m.description);return t?`<li class="lbl" data-s="${esc(t.toLowerCase())}">${esc(t.length>400?t.slice(0,400)+'…':t)}</li>`:''}
+  const files=(m.contents||[]).filter(f=>f.type==='file'),name=plain(m.name);
+  const done=m.completiondata&&m.completiondata.state>=1;
+  const info=[TYPES[m.modname]||m.modname];
+  if(m.modname==='resource'&&files[0])info.push(ext(files[0].filename)+' '+fmtSize(files[0].filesize));
+  (m.dates||[]).forEach(d=>info.push(plain(d.label)+' '+fmtD(d.timestamp)+' '+fmtT(d.timestamp)));
+  let act='';
+  if(m.modname==='url'&&m.contents&&m.contents[0])act+=`<a class="btn sm" href="${esc(safeUrl(m.contents[0].fileurl))}" target="_blank" rel="noopener">Abrir link</a>`;
+  if(m.modname==='resource'&&files.length===1)act+=dl(files[0]);
+  if(m.url)act+=`<a class="btn sm ghost" href="${esc(avaUrl(m.url))}" target="_blank" rel="noopener">Ver no AVA</a>`;
+  const list=(m.modname==='folder'||files.length>1)&&files.length?'<ul class="files">'+files.map(f=>`<li><span class="tag">${ext(f.filename)}</span><span>${esc(f.filepath&&f.filepath!=='/'?f.filepath.slice(1):'')}${esc(f.filename)}</span><small>${fmtSize(f.filesize)}</small>${dl(f)}</li>`).join('')+'</ul>':'';
+  const s=(name+' '+files.map(f=>f.filename).join(' ')).toLowerCase();
+  return `<li class="mod" data-s="${esc(s)}">${icon(m.modname)}<div><div class="mn">${esc(name)}${done?'<span class="ok" title="Concluído">✓</span>':''}</div><small>${esc(info.join(' · '))}</small>${list}</div><div class="ma">${act}</div></li>`;
+}
+async function viewCourse(id){
+  V.innerHTML=skel(3);await ensureBase();
+  const c=S.courses.find(x=>x.id===id)||{id,fullname:'Disciplina',shortname:''};
+  const secs=await contents(id),col=colorOf(id),p=c.progress==null?null:Math.round(c.progress);
+  const body=secs.map((s,i)=>{const mods=(s.modules||[]).filter(m=>m.uservisible!==false).map(modRow).join(''),sum=plain(s.summary);
+    if(!mods&&!sum)return'';const n=(s.modules||[]).filter(m=>m.modname!=='label').length;
+    return `<details class="sec"${i<3?' open':''}><summary><span>${esc(plain(s.name)||'Tópico '+i)}</span><small>${n} ite${n===1?'m':'ns'}</small></summary>${sum?`<p class="sum">${esc(sum.length>300?sum.slice(0,300)+'…':sum)}</p>`:''}<ul class="mods">${mods}</ul></details>`}).join('');
+  V.innerHTML=`<div class="band chead" style="--c:${col};--t:${ink(col)};color:var(--t)"><div class="wrap">
+    <a class="back" href="#inicio">← Início</a><h1>${esc(c.fullname)}</h1>
+    ${p==null?'':`<div class="bar" style="margin-top:16px"><i style="width:${p}%"></i></div><div style="font-size:14px;margin-top:6px">${p}% concluído</div>`}
+    <div class="row"><a class="btn sm" href="${esc(avaUrl(S.site+'/course/view.php?id='+id))}" target="_blank" rel="noopener">Abrir no AVA</a></div></div></div>
+   <div class="band"><div class="wrap"><div class="tools"><input type="search" id="cq" placeholder="Buscar nesta disciplina" aria-label="Buscar nesta disciplina">
+    <button type="button" class="btn ghost" id="xall">Expandir tudo</button><button type="button" class="btn ghost" id="call">Recolher tudo</button></div>
+    ${body||'<div class="empty">Esta disciplina ainda não tem conteúdo visível.</div>'}</div></div>`;
+}
+
+/* ---------- arquivos ---------- */
+let fileF={q:'',t:'',lim:150};
+const KIND=e=>e==='PDF'?'pdf':/^(DOCX?|ODT|RTF|TXT)$/.test(e)?'doc':/^(PPTX?|ODP)$/.test(e)?'ppt':/^(XLSX?|ODS|CSV)$/.test(e)?'xls':/^(PNG|JPE?G|GIF|WEBP|SVG)$/.test(e)?'img':'out';
+async function viewFiles(){
+  V.innerHTML=skel(3);await ensureBase();
+  const ids=S.courses.map(c=>c.id),todo=ids.filter(i=>!S.contents[i]);let done=ids.length-todo.length;
+  const prog=()=>{V.innerHTML=`<div class="band"><div class="wrap"><h1 class="h2">Reunindo arquivos</h1><p class="mute">${done} de ${ids.length} disciplinas lidas</p><div class="bar"><i style="width:${ids.length?done/ids.length*100:100}%"></i></div></div></div>`};
+  if(todo.length){prog();const q=[...todo];await Promise.all([0,1,2].map(async()=>{while(q.length){const i=q.shift();try{await contents(i)}catch(e){S.contents[i]=[]}done++;prog()}}))}
+  const all=[];
+  for(const c of S.courses)for(const s of S.contents[c.id]||[])for(const m of s.modules||[])for(const f of m.contents||[])if(f.type==='file')all.push({n:f.filename,c:c.fullname,cid:c.id,m:plain(m.name),sz:f.filesize,t:f.timemodified||0,u:f.fileurl,e:ext(f.filename)});
+  all.sort((a,b)=>b.t-a.t);S.files=all;
+  V.innerHTML=`<div class="band hello"><div class="wrap"><h1>Arquivos</h1><p>${all.length} arquivo${all.length===1?'':'s'} em ${S.courses.length} disciplinas, do mais novo ao mais antigo.</p></div></div>
+   <div class="band" style="padding-top:0"><div class="wrap"><div class="tools"><input type="search" id="fq" placeholder="Buscar por nome, disciplina ou atividade" value="${esc(fileF.q)}" aria-label="Buscar arquivos">
+   <select id="ft" aria-label="Tipo"><option value="">Todos os tipos</option><option value="pdf">PDF</option><option value="doc">Documentos</option><option value="ppt">Apresentações</option><option value="xls">Planilhas</option><option value="img">Imagens</option><option value="out">Outros</option></select></div>
+   <div id="fl"></div></div></div>`;
+  $('#ft').value=fileF.t;drawFiles();
+}
+function drawFiles(){
+  const q=fileF.q.toLowerCase(),r=S.files.filter(f=>(!fileF.t||KIND(f.e)===fileF.t)&&(!q||(f.n+' '+f.c+' '+f.m).toLowerCase().includes(q)));
+  $('#fl').innerHTML=r.length?`<table class="stack"><thead><tr><th>Arquivo</th><th>Disciplina</th><th class="n">Tamanho</th><th class="n">Data</th><th></th></tr></thead><tbody>${r.slice(0,fileF.lim).map(f=>`<tr><td><span class="tag">${esc(f.e)}</span> ${esc(f.n)}<small style="display:block">${esc(f.m)}</small></td><td><a href="#curso-${f.cid}">${esc(f.c)}</a></td><td class="n">${fmtSize(f.sz)}</td><td class="n">${f.t?fmtD(f.t):''}</td><td class="n">${dl({fileurl:f.u})}</td></tr>`).join('')}</tbody></table>
+   ${r.length>fileF.lim?`<p><button type="button" class="btn ghost" id="fmore">Mostrar mais (${r.length-fileF.lim})</button></p>`:''}`:'<div class="empty">Nenhum arquivo encontrado.</div>';
+}
+
+/* ---------- notas ---------- */
+async function viewGrades(){
+  V.innerHTML=skel(3);await ensureBase();
+  if(!S.grades){try{S.grades=(await ws('gradereport_overview_get_course_grades',{userid:S.user.userid})).grades||[]}catch(e){S.grades=[];toast('O AVA não liberou o resumo de notas.')}}
+  const g=new Map(S.grades.map(x=>[x.courseid,x]));
+  V.innerHTML=`<div class="band hello"><div class="wrap"><h1>Notas</h1><p>Toque numa disciplina para ver as notas de cada atividade.</p></div></div>
+   <div class="band" style="padding-top:0"><div class="wrap" style="max-width:860px;margin:0">${S.courses.map(c=>{const x=g.get(c.id);
+   return `<details class="gr" data-g="${c.id}"><summary><span class="tag" style="background:${colorOf(c.id)};color:${ink(colorOf(c.id))}">${esc(c.shortname)}</span><span>${esc(c.fullname)}</span><b>${esc(x&&x.grade&&x.grade!=='-'?x.grade:'–')}</b></summary><div class="gi">Carregando…</div></details>`}).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div></div>`;
+}
+async function gradeItems(d){
+  const box=d.querySelector('.gi');if(d.dataset.ok)return;d.dataset.ok=1;
+  try{const r=await ws('gradereport_user_get_grade_items',{courseid:d.dataset.g,userid:S.user.userid});
+    const it=((r.usergrades&&r.usergrades[0]&&r.usergrades[0].gradeitems)||[]).filter(i=>i.itemtype!=='course');
+    box.innerHTML=it.length?`<table class="stack"><thead><tr><th>Atividade</th><th class="n">Nota</th><th class="n">Intervalo</th><th class="n">%</th></tr></thead><tbody>${it.map(i=>`<tr><td>${esc(plain(i.itemname)||'Total da categoria')}</td><td class="n">${esc(i.gradeformatted||'–')}</td><td class="n">${esc(i.rangeformatted||'')}</td><td class="n">${esc(i.percentageformatted||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Ainda não há notas lançadas.</p>';
+  }catch(e){box.textContent='Não foi possível carregar: '+e.message;delete d.dataset.ok}
+}
+
+/* ---------- eventos ---------- */
+V.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q'){homeF.q=t.value;drawCourses()}
+  if(t.id==='fq'){fileF.q=t.value;fileF.lim=150;drawFiles()}
+  if(t.id==='cq'){const q=t.value.trim().toLowerCase();V.querySelectorAll('details.sec').forEach(d=>{let any=false;d.querySelectorAll('[data-s]').forEach(li=>{const ok=!q||li.dataset.s.includes(q);li.hidden=!ok;any=any||ok});d.hidden=!!q&&!any;if(q&&any)d.open=true})}});
+V.addEventListener('change',e=>{const t=e.target;if(t.id==='sort'){homeF.sort=t.value;drawCourses()}if(t.id==='ft'){fileF.t=t.value;fileF.lim=150;drawFiles()}});
+V.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.star){const s=stars(),id=+t.dataset.star;s.has(id)?s.delete(id):s.add(id);saveStars(s);drawCourses()}
+  else if(t.dataset.fav){homeF.fav=t.dataset.fav==='1';V.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===t));drawCourses()}
+  else if(t.id==='xall'||t.id==='call')V.querySelectorAll('details.sec').forEach(d=>d.open=t.id==='xall');
+  else if(t.id==='fmore'){fileF.lim+=150;drawFiles()}
+  else if(S.demo&&t.getAttribute('href')==='#'){e.preventDefault();toast('Na demonstração os arquivos e links não abrem.')}});
+V.addEventListener('toggle',e=>{if(e.target.matches('details.gr')&&e.target.open)gradeItems(e.target)},true);
+
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lb'),err=$('#lerr');err.hidden=true;b.disabled=true;b.textContent='Entrando…';
+  const site=$('#ls').value.trim().replace(/\/+$/,'')||'https://ead5.ifmg.edu.br/bambui',tok=$('#lt').value.trim();
+  try{await start(site,tok||await getToken(site,$('#lu').value.trim(),$('#lp').value),$('#lr').checked);$('#lp').value=''}
+  catch(x){showErr(err,x)}finally{b.disabled=false;b.textContent='Entrar'}});
+$('#lt').addEventListener('input',()=>{const t=!!$('#lt').value.trim();$('#lu').required=!t;$('#lp').required=!t});
+$('#demo').addEventListener('click',()=>{Object.assign(S,{demo:true,site:'https://ava.exemplo',token:'demo',user:DEMO.user,loaded:false,contents:{},grades:null});$('#lerr').hidden=true;enter()});
+$('#demoexit').addEventListener('click',()=>logout());
+$('#out').addEventListener('click',()=>logout());
+
+/* ---------- estante do login ---------- */
+(()=>{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const W=1400,H=240;let x=0,i=0,o='';
+  while(x<W){const w=24+r()*34,h=120+r()*110,c=PAL[(i*7)%PAL.length],y=H-h;
+    o+=`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+w-7}" y="${y}" width="7" height="${h}" fill="#000" opacity=".2"/><rect x="${x}" y="${y}" width="3" height="${h}" fill="#fff" opacity=".28"/><rect x="${x+6}" y="${y+16}" width="${w-16}" height="7" rx="2" fill="#fff" opacity=".6"/><rect x="${x+6}" y="${y+28}" width="${(w-16)*.6}" height="4" rx="2" fill="#fff" opacity=".4"/></g>`;
+    x+=w+(r()<.15?14:3);i++}
+  $('#shelf').innerHTML=`<svg viewBox="0 0 ${W} ${H+18}" preserveAspectRatio="xMidYMax slice"><rect x="0" y="${H}" width="${W}" height="18" fill="#000" opacity=".28"/><rect x="0" y="${H}" width="${W}" height="3" fill="#fff" opacity=".2"/>${o}</svg>`})();
+
+/* ---------- dados de demonstração ---------- */
+const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
+  const C=[[101,'Cálculo Diferencial e Integral I','CAL1',62,5],[102,'Algoritmos e Programação','ALG',78,1],[103,'Química Geral','QGE',40,3],[104,'Física I','FIS1',35,9],[105,'Inglês Instrumental','ING',90,2],[106,'Metodologia Científica','MET',15,20]];
+  const T={101:['Limites','Derivadas','Regras de derivação','Aplicações da derivada'],102:['Lógica e fluxogramas','Variáveis e tipos','Estruturas de repetição','Vetores e matrizes'],103:['Estrutura atômica','Tabela periódica','Ligações químicas','Estequiometria'],104:['Cinemática','Leis de Newton','Trabalho e energia','Momento linear'],105:['Estratégias de leitura','Cognatos e falsos cognatos','Grupos nominais','Leitura de artigos'],106:['O que é ciência','Projeto de pesquisa','Normas ABNT','Revisão bibliográfica']};
+  const f=(n,s,t)=>({type:'file',filename:n,filepath:'/',filesize:s,timemodified:t,fileurl:'#'});
+  const contents=id=>{const tp=T[id];return[{name:'Geral',summary:'Avisos, plano de ensino e cronograma da disciplina.',modules:[{modname:'forum',name:'Avisos',url:'#'},{modname:'resource',name:'Plano de ensino',url:'#',contents:[f('Plano de ensino.pdf',184320,now-60*D)]},{modname:'url',name:'Sala de webconferência',url:'#',contents:[{type:'url',fileurl:'#'}]}]},
+   ...tp.map((t,i)=>({name:'Semana '+(i+1)+': '+t,summary:'',modules:[{modname:'label',description:'Leia o material antes do encontro síncrono e anote suas dúvidas para o fórum.'},
+    {modname:'resource',name:'Slides: '+t,url:'#',completiondata:{state:i<2?1:0},contents:[f('Aula '+(i+1)+' - '+t+'.pdf',900000+i*310000,now-(40-i*9)*D)]},
+    {modname:'folder',name:'Material complementar',url:'#',contents:[f('Lista de exercícios '+(i+1)+'.pdf',240000,now-(38-i*9)*D),f('Resumo '+t+'.docx',61000,now-(37-i*9)*D)]},
+    {modname:i%2?'quiz':'assign',name:(i%2?'Questionário ':'Tarefa ')+(i+1),url:'#',completiondata:{state:i<1?1:0},dates:[{label:'Entrega:',timestamp:now+(i*7-6)*D}]}]}))]};
+  const ev=[[102,'Tarefa 3: Estruturas de repetição','assign',1.2],[101,'Questionário 2: Derivadas','quiz',2.5],[103,'Tarefa 3: Ligações químicas','assign',5],[104,'Questionário 4: Momento linear','quiz',8],[106,'Entrega do projeto de pesquisa','assign',12]];
+  return{user:{userid:1,fullname:'Estudante Exemplo',firstname:'Estudante'},
+   ws:async(fn,p)=>{await new Promise(r=>setTimeout(r,250));switch(fn){
+    case'core_enrol_get_users_courses':return C.map(([id,fullname,shortname,progress,d])=>({id,fullname,shortname,progress,lastaccess:now-d*D/2}));
+    case'core_calendar_get_action_events_by_timesort':return{events:ev.map(([cid,name,m,d],i)=>({id:i,name,activityname:name,modulename:m,timesort:Math.round(now+d*D),url:'#',course:{id:cid,fullname:C.find(c=>c[0]===cid)[1]}}))};
+    case'core_course_get_contents':return contents(+p.courseid);
+    case'gradereport_overview_get_course_grades':return{grades:C.map(([id],i)=>({courseid:id,grade:['7,8','9,1','6,4','–','9,6','8,0'][i]}))};
+    case'gradereport_user_get_grade_items':return{usergrades:[{gradeitems:T[+p.courseid].slice(0,2).map((t,i)=>({itemname:(i%2?'Questionário ':'Tarefa ')+(i+1),gradeformatted:['8,50','7,00'][i],rangeformatted:'0,00–10,00',percentageformatted:['85,00 %','70,00 %'][i]}))}]};
+    default:return{}}}}})();
+
+/* ---------- início ---------- */
+const saved=store.get();
+if(saved&&saved.token){S.site=saved.site;S.token=saved.token;S.user=saved.user;$('#ls').value=saved.site;enter()}
+}
+</script>
+</body>
+</html>
