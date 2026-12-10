@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ava Leve</title>
-<meta name="claude:search" content="Cliente não oficial para o AVA Moodle: entra com a conta do aluno e mostra disciplinas, arquivos, prazos e notas como um app de estudos, e conecta ao SUAP para ver o boletim de todos os períodos. Visual de aplicativo móvel com fundo lavanda, cartões arredondados em gradiente roxo e azul, formas 3D suaves, mascote com capelo e barra de navegação flutuante; no tema escuro ganha brilho neon. Lembra apps de cursos online ou de hábitos.">
+<meta name="claude:search" content="Cliente não oficial para o AVA Moodle: entra com a conta do aluno e mostra disciplinas, arquivos, prazos e notas como um app de estudos, e conecta ao SUAP para ver o boletim de todos os períodos. Visual de aplicativo móvel com fundo lavanda, cartões arredondados em gradiente roxo e azul, formas 3D suaves, um jacaré mascote de capelo e barra de navegação flutuante; no tema escuro ganha brilho neon. Lembra apps de cursos online ou de hábitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly study app, playful but tidy, like a polished course app
-   IDEA: a pocket study companion: soft toy-like 3D shapes, candy cards, a capped blob mascot
-   PICTURE: login mascot with floating cards; gradient hero with 3D calendar; course tiles with 3D shapes bleeding off
+   IDEA: a pocket study companion: soft toy-like 3D shapes, candy cards, a capped cartoon alligator mascot
+   PICTURE: login alligator mascot in a mortarboard with floating cards; gradient hero with 3D calendar; course tiles with 3D shapes bleeding off
    COLOUR and TYPE: lavender ground, violet dominant, coral accent, candy tile gradients; dark = near-black with violet glow; Nunito 600-900
    LAYOUT: phone-first column, floating pill dock, two columns of tiles; widens to hero+stats grid on desktop */
 :root{color-scheme:light dark;--bg:light-dark(#ecebfa,#0b0a12);--surf:light-dark(#ffffff,#17161f);--surf2:light-dark(#f4f3fc,#211f2c);--ink:light-dark(#1b1838,#f2f0fb);--mute:light-dark(#77739a,#a09db6);--line:light-dark(#e4e1f5,#2b2938);--v1:#8c6dff;--v2:#5a3de6;--acc:#ff6b6b;--sh:0 16px 34px -16px light-dark(rgba(76,52,200,.35),rgba(0,0,0,.8));--glow:light-dark(rgba(90,61,230,.45),rgba(140,109,255,.55))}
@@ -287,15 +287,35 @@ function shape(k,c1,c2){const a=uid(),b=uid();
   if(k===0)return `<svg viewBox="0 0 120 170" aria-hidden="true"><defs>${lg(a,c1,c2,1,0)}</defs><g transform="rotate(-20 60 85)"><rect x="30" y="6" width="64" height="158" rx="32" fill="url(#${a})"/><rect x="40" y="20" width="12" height="112" rx="6" fill="#fff" opacity=".5"/></g></svg>`;
   if(k===1)return `<svg viewBox="0 0 140 170" aria-hidden="true"><defs>${lg(a,c1,c2)}</defs><circle cx="82" cy="88" r="44" fill="none" stroke="url(#${a})" stroke-width="32"/><path d="M50 62a44 44 0 0 1 52-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></svg>`;
   return `<svg viewBox="0 0 140 170" aria-hidden="true"><defs>${rg(a,c1,c2)}${rg(b,c1,c2)}</defs><circle cx="80" cy="96" r="54" fill="url(#${a})"/><circle cx="24" cy="30" r="17" fill="url(#${b})"/></svg>`}
-function mascot(){const a=uid(),b=uid(),c=uid();return `<svg viewBox="0 0 200 190" aria-hidden="true"><defs>${rg(a,'#a88dff','#5a3de6')}<radialGradient id="${b}"><stop offset="0" stop-color="#1b1060" stop-opacity=".3"/><stop offset="1" stop-color="#1b1060" stop-opacity="0"/></radialGradient>${lg(c,'#3a3270','#17123a')}</defs>
-  <ellipse cx="100" cy="178" rx="64" ry="10" fill="url(#${b})"/>
-  <path d="M100 36c44 0 70 32 70 72 0 40-30 62-70 62s-70-22-70-62c0-40 26-72 70-72z" fill="url(#${a})"/>
-  <ellipse cx="78" cy="104" rx="9" ry="12" fill="#1b1838"/><ellipse cx="122" cy="104" rx="9" ry="12" fill="#1b1838"/>
-  <circle cx="81" cy="99" r="3.4" fill="#fff"/><circle cx="125" cy="99" r="3.4" fill="#fff"/>
-  <ellipse cx="60" cy="124" rx="11" ry="6.5" fill="#ff8fb1" opacity=".75"/><ellipse cx="140" cy="124" rx="11" ry="6.5" fill="#ff8fb1" opacity=".75"/>
-  <path d="M89 126q11 10 22 0" stroke="#1b1838" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <path d="M72 54v12c0 9 56 9 56 0V54l-28 12z" fill="#17123a"/><path d="M100 24l50 21-50 21-50-21z" fill="url(#${c})"/>
-  <path d="M150 45v28" stroke="#ffb547" stroke-width="3.5" stroke-linecap="round"/><circle cx="150" cy="77" r="7" fill="#ffb547"/></svg>`}
+/* mascote: jacaré estudante */
+const rgS=(id,c1,c2)=>`<radialGradient id="${id}" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".22" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
+function mascot(){const g=uid(),h=uid(),b=uid(),s=uid(),c=uid(),sh=uid(),O='#1f5a2c';
+ const spike=(x,y,r,w=11,l=13)=>`<path d="M${-w/2} 0L0 ${-l}L${w/2} 0z" transform="translate(${x} ${y}) rotate(${r})" fill="url(#${s})" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`;
+ return `<svg viewBox="0 0 200 190" aria-hidden="true"><defs>${rgS(g,'#5fd06b','#2a9440')}${rgS(h,'#66d873','#2e9a43')}${lg(b,'#d4f5a3','#9fd66e',0,1)}${lg(s,'#ffe36e','#f0b21c',0,1)}${lg(c,'#3a3270','#17123a')}<radialGradient id="${sh}"><stop offset="0" stop-color="#0d3a18" stop-opacity=".3"/><stop offset="1" stop-color="#0d3a18" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="112" cy="180" rx="72" ry="9" fill="url(#${sh})"/>
+ ${spike(160,146,60,10,11)}${spike(172,144,78,9,10)}${spike(182,140,95,8,9)}
+ <path d="M126 138C152 152 176 152 192 134C190 160 160 176 120 170Z" fill="url(#${g})" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ ${spike(146,92,70)}${spike(149,108,80)}${spike(149,124,92)}${spike(146,139,104)}${spike(150,64,58)}${spike(154,78,72)}
+ <path d="M122 160c4 10 14 14 24 12c2-6-4-12-10-12" fill="url(#${g})" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M72 92C66 128 70 166 104 172C138 176 150 140 144 102C140 78 78 70 72 92Z" fill="url(#${g})" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M80 98C74 128 80 160 102 166C116 150 116 112 106 96C98 90 86 90 80 98Z" fill="url(#${b})" stroke="${O}" stroke-width="2.4"/>
+ ${[108,122,136,150].map(y=>`<path d="M${78+(y-100)*.02} ${y}Q95 ${y+5} ${112-(y>140?4:0)} ${y-2}" fill="none" stroke="${O}" stroke-width="1.8" opacity=".55"/>`).join('')}
+ <circle cx="126" cy="128" r="2.6" fill="${O}" opacity=".35"/><circle cx="132" cy="140" r="2.6" fill="${O}" opacity=".35"/><circle cx="122" cy="146" r="2.2" fill="${O}" opacity=".35"/>
+ <path d="M82 168c-12 0-20 4-20 9h34c0-5-6-9-14-9z" fill="url(#${g})" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M70 172l-4 6M78 171l-2 7" stroke="${O}" stroke-width="2" stroke-linecap="round"/>
+ <rect x="-7" y="0" width="14" height="26" rx="7" transform="translate(86 108) rotate(28)" fill="url(#${g})" stroke="${O}" stroke-width="3"/>
+ <rect x="-7" y="0" width="14" height="24" rx="7" transform="translate(126 110) rotate(-18)" fill="url(#${g})" stroke="${O}" stroke-width="3"/>
+ <path d="M38 58C26 60 22 76 34 84C58 94 112 96 138 86C156 78 158 50 142 36C126 22 98 24 90 38C72 42 52 50 38 58Z" fill="url(#${h})" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ ${[[48,83.5],[64,86.6],[82,88.4],[100,88]].map(([x,y])=>`<path d="M${x-4} ${y-.5}l4 7l4-7" fill="#fff" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}
+ <path d="M36 80Q70 94 112 86Q126 83 132 72" fill="none" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/>
+ <path d="M128 70q6 2 6 8" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>
+ <ellipse cx="38" cy="62" rx="4" ry="3" fill="${O}"/><ellipse cx="52" cy="57" rx="4" ry="3" fill="${O}"/>
+ <g transform="rotate(-8 120 14)"><path d="M100 20v8c0 7 40 7 40 0v-8l-20 8z" fill="#17123a"/><path d="M120 0l38 14-38 14-38-14z" fill="url(#${c})"/><path d="M156 14v20" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/><circle cx="156" cy="37" r="5.5" fill="#ffb547"/></g>
+ <circle cx="96" cy="38" r="19" fill="url(#${h})" stroke="${O}" stroke-width="3"/><circle cx="130" cy="36" r="19" fill="url(#${h})" stroke="${O}" stroke-width="3"/>
+ <circle cx="96" cy="38" r="14" fill="#fff"/><circle cx="130" cy="36" r="14" fill="#fff"/>
+ <circle cx="92" cy="40" r="7.5" fill="#141414"/><circle cx="126" cy="38" r="7.5" fill="#141414"/>
+ <circle cx="89.5" cy="37" r="2.6" fill="#fff"/><circle cx="123.5" cy="35" r="2.6" fill="#fff"/>
+ </svg>`}
 function calendar3d(){const a=uid(),b=uid(),c=uid(),d=uid();return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${lg(a,'#ffffff','#e4ddff')}${lg(b,'#ff9a7a','#ff4f6d')}${rg(c,'#ffe680','#f5a623')}${rg(d,'#ffc2ec','#ff6fcf')}</defs>
   <circle cx="170" cy="150" r="34" fill="url(#${d})"/>
   <g transform="rotate(-10 100 110)"><rect x="34" y="52" width="128" height="122" rx="26" fill="url(#${a})"/><path d="M34 78a26 26 0 0 1 26-26h76a26 26 0 0 1 26 26v8H34z" fill="url(#${b})"/>
@@ -304,8 +324,8 @@ function calendar3d(){const a=uid(),b=uid(),c=uid(),d=uid();return `<svg viewBox
   <circle cx="40" cy="44" r="18" fill="url(#${c})"/></svg>`}
 function loginArt(){const sh=uid();const card=(x,y,r,k,col,cls)=>`<g class="float ${cls}" style="transform-box:fill-box"><g transform="translate(${x} ${y}) rotate(${r})"><rect x="-30" y="-30" width="60" height="60" rx="18" fill="#fff" filter="url(#${sh})"/><g transform="translate(-13 -13) scale(1.08)" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]}"/></g></g></g>`;
   return `<svg viewBox="0 0 340 260" width="100%" height="100%" aria-hidden="true"><defs><filter id="${sh}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#4c34c8" flood-opacity=".22"/></filter></defs>
-  ${card(70,70,-12,'book','#5a3de6','')}${card(170,40,6,'cal','#ff5f6d','d2')}${card(272,82,14,'assign','#10997f','d3')}
-  <g transform="translate(90 70) scale(.82)">${mascot()}</g></svg>`}
+  ${card(48,92,-12,'book','#5a3de6','')}${card(150,34,6,'cal','#ff5f6d','d2')}${card(292,104,14,'assign','#10997f','d3')}
+  <g transform="translate(62 62)">${mascot().replace('<svg ','<svg width="200" height="190" ')}</g></svg>`}
 
 /* ---------- API do Moodle ---------- */
 const onPages=/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost';
