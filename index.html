@@ -220,8 +220,51 @@ details.gc>summary::-webkit-details-marker{display:none}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring b{font-size:17px;font-weight:900}
 .gi{padding:0 16px 16px;display:grid;gap:8px}
-.gi div{display:flex;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--surf2);font-size:14px}
-.gi div b{white-space:nowrap}
+.it{padding:10px 12px;border-radius:14px;background:var(--surf2);font-size:14px}
+.it .ih{display:flex;gap:10px;justify-content:space-between;align-items:baseline}.it .ih b{white-space:nowrap}.it .ih small{font-weight:700}
+.cmp{position:relative;height:8px;border-radius:9px;background:var(--surf);margin:8px 0 4px}
+.cmp i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,var(--v1),var(--v2))}
+.cmp u{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:3px;background:#ff9f2e;box-shadow:0 0 0 2px var(--surf2)}
+.ims{display:block;font-size:12px;margin-top:2px}
+/* situação */
+.metac{padding:20px;margin-bottom:18px;display:grid;gap:10px}
+.mh{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.mv{font-size:44px;font-weight:900;line-height:1}.mv span{font-size:18px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--v2);height:30px;margin:0}
+.cnts{display:flex;gap:8px;flex-wrap:wrap}
+.cnt{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surf2);font-weight:800;font-size:14px}.cnt i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sit{padding:16px}
+.need{margin-top:12px;font-size:15px;line-height:1.45}.need b{font-size:19px;font-weight:900}
+.mbar{position:relative;height:10px;border-radius:9px;background:var(--surf2);margin:16px 0 6px}
+.mbar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#36d6b4,#10997f)}.mbar i.low{background:linear-gradient(90deg,#ff9a7a,#ff4f6d)}
+.mbar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.mlab{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute)}
+.pend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.pend li{display:flex;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--surf2);font-size:13px}.pend li b{white-space:nowrap}
+.nxt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nxt span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,var(--surf2))}
+.st.s-warn{background:color-mix(in srgb,#ff9f2e 20%,transparent);color:light-dark(#b35d00,#ffc070)}
+.st.s-mid{background:color-mix(in srgb,#4d8fff 18%,transparent);color:light-dark(#2b5ce6,#8fb6ff)}
+.vs{padding:18px;display:grid;gap:16px}
+.vsr b{display:block;font-size:15px;font-weight:800;margin-bottom:6px}
+.vsl{display:grid;grid-template-columns:52px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin-top:4px}
+.vsl .bar{height:9px;border-radius:9px;background:var(--surf2);overflow:hidden}.vsl .bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.vsl b{display:inline;margin:0;font-size:13px;text-align:right}
+.dif{font-size:12px;font-weight:900;margin-left:6px}.dif.up{color:light-dark(#0b8a6a,#3fe0b3)}.dif.dn{color:light-dark(#d23848,#ff8a94)}
+/* envio de tarefas */
+button.due{border:0;font:inherit;text-align:left;width:100%;cursor:pointer}
+.sheet-in{padding:22px}
+.intro{margin-top:14px;background:var(--surf2);border-radius:16px;padding:12px 14px;font-size:14px}
+.intro summary{cursor:pointer;font-weight:800;min-height:28px}
+.intro div{white-space:pre-line;color:var(--mute);margin-top:6px;max-height:220px;overflow:auto}
+.files li .tag{flex:none}
+.sheet .fpick,.fpick{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px dashed light-dark(#c9c0f7,#3a3550);border-radius:18px;font-weight:800;color:light-dark(#5a3de6,#b3a2ff);cursor:pointer;margin-top:8px}
+.fpick svg{width:20px;height:20px}
+.fpick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.fpick:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.files li.new{background:color-mix(in srgb,var(--v1) 16%,var(--surf2))}
+.info{padding:12px 14px;border-radius:16px;background:var(--surf2);font-size:14px;margin-top:14px}
+.sheet .note a{color:inherit}
 .skel{height:180px;border-radius:28px;background:linear-gradient(90deg,var(--surf),var(--surf2),var(--surf));background-size:200% 100%;animation:sh 1.2s infinite}
 @keyframes sh{to{background-position:-200% 0}}
 /* notas: SUAP */
@@ -314,6 +357,7 @@ body.incourse .dock{display:none}
       <div class="sha"><button type="button" class="btn ghost danger" id="ef-del" data-act="evdel">Excluir</button><button class="btn" type="submit">Salvar</button></div>
     </form>
   </dialog>
+  <dialog id="subd" class="sheet" aria-labelledby="subh"><div id="subb"></div></dialog>
 </div>
 
 <script>
@@ -321,7 +365,7 @@ body.incourse .dock{display:none}
 const $=s=>document.querySelector(s);
 const KEY='avaleve.session',STARS='avaleve.stars';
 const LIVE_URL='https://ticuliro1.github.io/ava-leve/';
-const S={site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[],suap:{bol:{}}};
+const S={site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[],suap:{bol:{}},gi:{},assigns:{}};
 const SUAP='https://suap.ifmg.edu.br',SKEY='avaleve.suap';
 const V=$('#view');
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],DIA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -349,7 +393,7 @@ const PAL=[{a:'#9b7bff',b:'#5a3de6',s1:'#ffd3f1',s2:'#ff6fcf'},{a:'#ff7a6b',b:'#
 const palOf=id=>PAL[Math.abs(id)%PAL.length];
 const cv=p=>`--a:${p.a};--b:${p.b};--s:${p.s1}`;
 const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4',out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',back:'M15 5l-7 7 7 7',chev:'M9 5l7 7-7 7',dl:'M12 4v11 M7 10l5 5 5-5 M5 20h14',ext:'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',list:'M4 6h16 M4 12h16 M4 18h10',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2',prog:'M4 18l5-6 4 3 7-9 M15 6h5v5',cal:'M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5',
-  resource:'M6 3h8l5 5v13H6z M14 3v5h5',folder:'M3 6h7l2 2h9v11H3z',assign:'M7 3h10v18H7z M10 12l2 2 4-4',quiz:'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14 M12 17.5v.5',forum:'M4 5h16v10H9l-5 4z',url:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',page:'M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4',play:'M8 5l11 7-11 7z',dot:'M5 5h14v14H5z',plus:'M12 5v14 M5 12h14',trash:'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6',move:'M12 3v18 M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3'};
+  resource:'M6 3h8l5 5v13H6z M14 3v5h5',folder:'M3 6h7l2 2h9v11H3z',assign:'M7 3h10v18H7z M10 12l2 2 4-4',quiz:'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14 M12 17.5v.5',forum:'M4 5h16v10H9l-5 4z',url:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',page:'M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4',play:'M8 5l11 7-11 7z',dot:'M5 5h14v14H5z',plus:'M12 5v14 M5 12h14',trash:'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6',up:'M12 16V4 M7 9l5-5 5 5 M5 20h14',move:'M12 3v18 M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]||P.dot}"/></svg>`;
 const starIc=on=>`<svg viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
 let gid=0;const uid=()=>'g'+(++gid);
@@ -439,7 +483,7 @@ async function start(site,token,keep){
 }
 function enter(){$('#login').hidden=true;$('#app').hidden=false;if(!location.hash)history.replaceState(null,'','#inicio');route()}
 function logout(msg){
-  store.del();sstore.del();Object.assign(S,{site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[],suap:{bol:{}},agDemo:null});Object.assign(due,{sel:null,m:null,moving:null});const dlg=$('#evd');if(dlg.open)dlg.close();
+  store.del();sstore.del();Object.assign(S,{site:'',token:'',user:null,courses:[],loaded:false,events:[],contents:{},grades:null,demo:false,files:[],suap:{bol:{}},agDemo:null,gi:{},assigns:{}});Object.assign(due,{sel:null,m:null,moving:null});const dlg=$('#evd');if(dlg.open)dlg.close();if($('#subd').open)$('#subd').close();
   $('#app').hidden=true;$('#login').hidden=false;V.innerHTML='';document.body.classList.remove('incourse');
   history.replaceState(null,'',location.pathname);
   if(msg){const b=$('#lerr');b.hidden=false;b.textContent=msg}
@@ -494,6 +538,8 @@ function dueCard(e,tools){const d=new Date(e.timesort*1000),soon=e.timesort-Date
     return `<div class="due card own" style="--c:${t.c}"><button type="button" class="dmain" data-ev="${esc(e.id)}" title="Editar"><span class="dt ty"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></span>
     <span class="db"><b>${esc(e.name)}</b><small><span class="tp1">${t.l}</span>${e.course?esc(e.course.fullname)+' · ':''}${e.time||'dia todo'} · ${relE(e)}</small></span></button>
     ${tools?`<div class="acts"><button type="button" class="ib sm" data-mv="${esc(e.id)}" aria-label="Mover “${esc(e.name)}” para outro dia" title="Mover">${ic('move')}</button><button type="button" class="ib sm" data-del="${esc(e.id)}" aria-label="Excluir “${esc(e.name)}”" title="Excluir">${ic('trash')}</button></div>`:''}</div>`}
+  if(e.modulename==='assign'&&e.instance&&e.course)return `<button type="button" class="due card" data-subi="${+e.instance}" data-subc="${+e.course.id}"><div class="dt${soon?' soon':''}"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></div>
+  <div class="db"><b>${esc(plain(e.activityname||e.name))}</b><small>${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)} · <span style="color:light-dark(#5a3de6,#b3a2ff);font-weight:800">enviar</span></small></div><span class="chev">${ic('up')}</span></button>`;
   return `<a class="due card" href="${esc(avaUrl(e.url))}" target="_blank" rel="noopener"><div class="dt${soon?' soon':''}"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></div>
   <div class="db"><b>${esc(plain(e.activityname||e.name))}</b><small>${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)}</small></div><span class="chev">${ic('chev')}</span></a>`}
 async function viewHome(){
@@ -593,6 +639,7 @@ function modCard(m){
   if(m.modname==='resource'&&files[0])info.push(ext(files[0].filename)+' · '+fmtSize(files[0].filesize));
   (m.dates||[]).forEach(d=>info.push(plain(d.label)+' '+fmtD(d.timestamp)+', '+fmtT(d.timestamp)));
   let act='';
+  if(m.modname==='assign'&&m.id)act+=`<button type="button" class="ib pri" data-sub="${+m.id}" data-subc="${curC}" aria-label="Enviar ${esc(name)}" title="Enviar">${ic('up')}</button>`;
   if(m.modname==='url'&&m.contents&&m.contents[0])act+=`<a class="ib pri" href="${esc(S.demo?'#':safeUrl(m.contents[0].fileurl))}" target="_blank" rel="noopener" aria-label="Abrir link" title="Abrir link">${ic('url')}</a>`;
   if(m.modname==='resource'&&files.length===1)act+=dlBtn(files[0].fileurl,files[0].filename);
   if(m.url)act+=`<a class="ib sm" href="${esc(avaUrl(m.url))}" target="_blank" rel="noopener" aria-label="Ver no AVA" title="Ver no AVA">${ic('ext')}</a>`;
@@ -600,8 +647,9 @@ function modCard(m){
   return `<div class="mod card" data-s="${esc((name+' '+files.map(f=>f.filename).join(' ')).toLowerCase())}"><div class="mi" style="${kv(MK[m.modname]||['#a88dff','#5a3de6'])}">${ic(MI[m.modname]||m.modname)}</div>
    <div class="mb"><b>${esc(name)}${done?'<span class="ok" title="Concluído">✓</span>':''}</b><small>${esc(info.join(' · '))}</small>${list}</div><div class="ma">${act}</div></div>`;
 }
+let curC=0;
 async function viewCourse(id){
-  V.innerHTML=skel(2);await ensureBase();
+  V.innerHTML=skel(2);await ensureBase();curC=id;
   const c=S.courses.find(x=>x.id===id)||{id,fullname:'Disciplina',shortname:''},p=palOf(id);
   const secs=await contents(id),pg=c.progress==null?null:Math.round(c.progress);
   const nAct=secs.reduce((s,x)=>s+(x.modules||[]).filter(m=>m.modname!=='label').length,0);
@@ -642,21 +690,112 @@ function drawFiles(){
 /* ---------- notas ---------- */
 const gpct=g=>{if(g==null)return null;const s=String(g),n=parseFloat(s.replace(/\s/g,'').replace(',','.'));if(isNaN(n))return null;return Math.max(0,Math.min(1,s.includes('%')?n/100:n<=10?n/10:n<=100?n/100:NaN))||(n===0?0:null)};
 function ring(p,a,b){const id=uid(),C=2*Math.PI*27;return `<svg viewBox="0 0 66 66" aria-hidden="true"><defs>${lg(id,a,b)}</defs><circle cx="33" cy="33" r="27" fill="none" stroke="var(--surf2)" stroke-width="8"/>${p==null?'':`<circle cx="33" cy="33" r="27" fill="none" stroke="url(#${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p} ${C}"/>`}</svg>`}
-let gTab='suap';
+let gTab='sit';
 async function viewGrades(){
   V.innerHTML=skel(2);await ensureBase();
-  V.innerHTML=`<div class="page">${head('Notas')}<div class="seg" role="tablist"><button type="button" role="tab" data-gt="suap" class="${gTab==='suap'?'on':''}" aria-selected="${gTab==='suap'}">Boletim SUAP</button><button type="button" role="tab" data-gt="ava" class="${gTab==='ava'?'on':''}" aria-selected="${gTab==='ava'}">Atividades AVA</button></div><div id="gv"></div></div>`;
-  return gTab==='suap'?drawSuap():drawAvaGrades();
+  const tb=(k,l)=>`<button type="button" role="tab" data-gt="${k}" class="${gTab===k?'on':''}" aria-selected="${gTab===k}">${l}</button>`;
+  V.innerHTML=`<div class="page">${head('Notas')}<div class="seg" role="tablist">${tb('sit','Situação')}${tb('suap','Boletim')}${tb('ava','Atividades')}</div><div id="gv"></div></div>`;
+  return drawG();
 }
+const drawG=()=>gTab==='sit'?drawSit():gTab==='suap'?drawSuap():drawAvaGrades();
+/* notas de cada atividade do AVA */
+const pAvg=(v,min,max)=>{if(v==null)return null;const t=String(v).trim();if(!t||t==='-')return null;const n=num(t.replace(/\s|%/g,''));if(n==null)return null;return t.includes('%')?n/100:max>min?(n-min)/(max-min):null};
+function parseItem(i){const max=num(i.grademax),min=num(i.grademin)||0,raw=num(i.graderaw),ok=max!=null&&max>min;
+  return{name:plain(i.itemname)||(i.itemtype==='course'?'Total':'Categoria'),type:i.itemtype,mod:i.itemmodule,cmid:i.cmid,raw,max,min,pct:raw!=null&&ok?Math.max(0,Math.min(1,(raw-min)/(max-min))):null,
+    avg:ok?pAvg(i.averageformatted,min,max):null,w:num(i.weightraw),gf:i.gradeformatted,rank:i.rank,nu:i.numusers,hidden:!!i.gradeishidden,fb:plain(i.feedback)}}
+function gItems(cid){if(!(cid in S.gi))S.gi[cid]=ws('gradereport_user_get_grade_items',{courseid:cid,userid:S.user.userid}).then(r=>((r.usergrades&&r.usergrades[0]&&r.usergrades[0].gradeitems)||[]).map(parseItem)).catch(()=>null);return S.gi[cid]}
+/* média atual e quanto falta para a meta (m e notas em fração de 0 a 1) */
+function cStat(its,m){if(!its)return null;const tot=its.find(x=>x.type==='course'),acts=its.filter(x=>x.type!=='course'&&x.type!=='category'&&x.max>x.min&&!x.hidden);
+  if(!acts.length)return tot&&tot.pct!=null?{tot,acts,done:[],pend:[],cur:tot.pct,need:null,rem:0,avg:tot.avg}:null;
+  const done=acts.filter(x=>x.pct!=null),pend=acts.filter(x=>x.pct==null);
+  const sw=acts.reduce((a,x)=>a+(x.w||0),0),eq=!(sw>0)||(pend.length&&!pend.some(x=>x.w>0)),w=x=>eq?1/acts.length:(x.w||0)/sw;
+  const wd=done.reduce((a,x)=>a+w(x),0),got=done.reduce((a,x)=>a+w(x)*x.pct,0),pd2=pend.filter(x=>w(x)>0),wp=pd2.reduce((a,x)=>a+w(x),0);
+  return{tot,acts,done,pend:pd2,cur:tot&&tot.pct!=null?tot.pct:wd>0?got/wd:null,need:wp>0?(m-got)/wp:null,rem:pd2.length,avg:tot&&tot.avg!=null?tot.avg:null}}
+const bscale=list=>list.some(x=>[media(x),...[1,2,3,4].map(i=>num(etapa(x['nota_etapa_'+i])))].some(n=>n!=null&&n>10))||!list.some(x=>media(x)!=null)?100:10;
+function sStat(x,m,sc){const q=Math.min(4,+x.quantidade_avaliacoes||4),ns=[1,2,3,4].filter(n=>n<=q).map(n=>num(etapa(x['nota_etapa_'+n]))),kn=ns.filter(n=>n!=null),rem=ns.length-kn.length,sum=kn.reduce((a,n)=>a+n,0);
+  const md=media(x),cur=md!=null?md/sc:kn.length?sum/kn.length/sc:null;
+  return{su:1,cur,rem,q:ns.length,kn:kn.length,need:rem?(m*sc*ns.length-sum)/rem/sc:null,f:num(x.percentual_carga_horaria_frequentada),
+    fin:!rem&&cur!=null&&cur<m&&!/aprov|reprov/i.test(x.situacao||'')?2*m-cur:null}}
+const dName=x=>{const raw=plain(x.disciplina||''),k=raw.indexOf(' - ');return{code:k>0?raw.slice(0,k):'',name:(k>0?raw.slice(k+3):raw).replace(/\s*\([^)]*\)\s*$/,'')||'Disciplina'}};
+const normN=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const sameC=(a,b)=>{a=normN(a);b=normN(b);return!!a&&!!b&&(a===b||a.includes(b)||b.includes(a))};
+const getMeta=()=>{try{const v=+localStorage.getItem('avaleve.meta');return v>=10&&v<=100?v:60}catch(e){return 60}};
+function judge(p,m){if(!p||(p.cur==null&&p.need==null))return{k:'',l:'Sem notas ainda',s:.5};
+  if(p.need==null)return p.cur>=m?{k:'s-ok',l:'Meta alcançada',s:0}:{k:'s-bad',l:'Abaixo da meta',s:3.5};
+  if(p.need<=0)return{k:'s-ok',l:'Meta garantida',s:0};
+  if(p.need>1)return{k:'s-bad',l:'Meta fora de alcance',s:4};
+  if(p.need>=.8||(p.cur!=null&&p.cur<m))return{k:'s-warn',l:'Foque aqui',s:2+p.need};
+  return{k:'s-mid',l:'No caminho',s:1+p.need}}
+const SIT={};
+async function drawSit(){
+  const G=$('#gv');if(!G||gTab!=='sit')return;G.innerHTML='<div class="skel"></div>';
+  if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};
+  SIT.bl=null;SIT.per=null;
+  if(S.suap.tok){try{await suapBase();SIT.per=S.suap.periods[0]||null;if(SIT.per)SIT.bl=await boletim(pkey(SIT.per))}catch(e){SIT.bl=null}}
+  SIT.its=await Promise.all(S.courses.map(c=>gItems(c.id)));
+  renderSit();
+}
+function renderSit(){
+  const G=$('#gv');if(!G||gTab!=='sit')return;
+  const M=getMeta(),m=M/100,bl=SIT.bl||[],sc=bl.length?bscale(bl):100,used=new Set(),rows=[];
+  const ct=new Map(S.courses.map((c,i)=>[c.id,cStat(SIT.its[i],m)]));
+  bl.forEach(x=>{const n=dName(x),c=S.courses.find(c=>!used.has(c.id)&&sameC(c.fullname,n.name));if(c)used.add(c.id);rows.push({name:n.name,su:sStat(x,m,sc),av:c?ct.get(c.id):null,c})});
+  S.courses.filter(c=>!used.has(c.id)).forEach(c=>rows.push({name:c.fullname,av:ct.get(c.id),c}));
+  rows.forEach(r=>{r.p=r.su&&(r.su.kn||!r.av)?r.su:r.av||r.su;r.j=judge(r.p,m);if(r.su&&r.su.f!=null&&r.su.f<75){r.lowf=true;r.j.s+=2;if(r.j.k!=='s-bad')r.j={k:'s-warn',l:'Frequência baixa',s:r.j.s}}});
+  rows.sort((a,b)=>b.j.s-a.j.s);
+  const nk=k=>rows.filter(r=>r.j.k===k).length,ev=upcoming();
+  const cnt=(c,l,n)=>n?`<span class="cnt" style="--c:${c}"><i></i>${n} ${l}</span>`:'';
+  const vs=S.courses.map(c=>{const st=ct.get(c.id);if(!st)return null;let you=st.cur,tu=st.avg;
+    if(tu==null){const g=st.done.filter(x=>x.avg!=null);if(g.length){tu=g.reduce((a,x)=>a+x.avg,0)/g.length;you=g.reduce((a,x)=>a+x.pct,0)/g.length}}
+    return tu==null||you==null?null:{c,you,tu}}).filter(Boolean);
+  G.innerHTML=`<div class="metac card"><div class="mh"><div><small>Minha meta</small><div class="mv"><output id="mo" for="meta">${M}</output><span> /100</span></div></div>
+    <div class="cnts">${cnt('#ff5f6d','em risco',nk('s-bad'))}${cnt('#ff9f2e','para focar',nk('s-warn'))}${cnt('#4d8fff','no caminho',nk('s-mid'))}${cnt('#22c39a','garantidas',nk('s-ok'))}</div></div>
+    <input type="range" id="meta" min="10" max="100" step="5" value="${M}" aria-label="Minha meta de nota, de 0 a 100">
+    <small>A média para aprovação costuma ser 60. Mude a meta e veja quanto precisa tirar em cada disciplina${SIT.per?`, com base no boletim ${esc(SIT.per.ano_letivo)}.${esc(SIT.per.periodo_letivo)} do SUAP e nas notas do AVA`:' com base nas notas do AVA'}.</small></div>
+   ${!S.suap.tok?`<div class="info" style="margin:-4px 0 18px">Conecte o SUAP na aba Boletim para usar as notas oficiais por etapa e a frequência.</div>`:''}
+   <div class="gg">${rows.map((r,i)=>sitCard(r,m,sc,i,ev)).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>
+   <div class="sh"><h2>Você × turma</h2></div>
+   ${vs.length?`<div class="vs card">${vs.map(v=>{const d=Math.round((v.you-v.tu)*100),p=palOf(v.c.id);return `<div class="vsr"><b>${esc(v.c.fullname)}<span class="dif ${d>=0?'up':'dn'}">${d>=0?'+':''}${d} pts</span></b>
+      <div class="vsl"><small>Você</small><div class="bar"><i style="--c:${p.b};width:${v.you*100}%"></i></div><b>${Math.round(v.you*100)}%</b></div>
+      <div class="vsl"><small>Turma</small><div class="bar"><i style="--c:#ff9f2e;width:${v.tu*100}%"></i></div><b>${Math.round(v.tu*100)}%</b></div></div>`}).join('')}</div>
+      <p class="note">Média da turma no AVA, nas atividades que já têm nota. Ela só aparece quando o professor libera a média no relatório de notas.</p>`
+   :'<div class="empty">Os professores ainda não liberaram a média da turma no AVA. Quando liberarem, a comparação aparece aqui e em cada atividade.</div>'}`;
+}
+function sitCard(r,m,sc,i,ev){const p=r.p,isS=!!(p&&p.su),pal=palOf(r.c?r.c.id:i);
+  const pv=f=>f==null?'–':isS?fmtN(Math.round(f*sc*10)/10):Math.round(f*100)+'%';
+  let need;
+  if(p&&p.need!=null&&p.need>0&&p.need<=1)need=`Precisa de <b>${pv(p.need)}</b> em média ${isS?`na${p.rem>1?'s':''} próxima${p.rem>1?'s':''} ${p.rem} etapa${p.rem>1?'s':''}`:`na${p.rem>1?'s':''} ${p.rem} atividade${p.rem>1?'s':''} ainda sem nota`} para fechar com ${pv(m)}.`;
+  else if(p&&p.need!=null&&p.need<=0)need=`Mesmo com zero no que falta, você fecha acima de ${pv(m)}.`;
+  else if(p&&p.need>1)need=`Nem com nota máxima no que falta dá para chegar a ${pv(m)}. Vale conversar com o professor sobre recuperação.`;
+  else if(p&&p.fin!=null)need=`Na avaliação final, mire em pelo menos <b>${pv(Math.min(1,p.fin))}</b> (estimativa pela média entre a sua média e a final).`;
+  else if(p&&p.cur!=null)need=p.cur>=m?'Meta alcançada.':'Abaixo da meta e sem avaliações restantes.';
+  else need='Ainda não há notas lançadas.';
+  const av=r.av,pend=av&&av.need!=null&&av.pend.length?`<ul class="pend">${av.pend.slice(0,4).map(x=>`<li><span>${esc(x.name)}</span><b>${av.need<=0?'qualquer nota':av.need>1?'máx. '+fmtN(x.max):'mire em '+fmtN(Math.ceil(av.need*(x.max-x.min)*10)/10+x.min)+' / '+fmtN(x.max)}</b></li>`).join('')}</ul>`:'';
+  const up=r.c?ev.filter(e=>e.course&&e.course.id===r.c.id).slice(0,3):[];
+  const src=isS?`SUAP · ${p.kn} de ${p.q} etapas com nota`:p&&p.acts?`AVA · ${p.done.length} de ${p.acts.length} atividades com nota`:'';
+  return `<div class="sit card"><div class="sdh"><div class="ring">${ring(p&&p.cur!=null?Math.min(1,p.cur):null,pal.a,pal.b)}<b>${p&&p.cur!=null?pv(p.cur):'–'}</b></div><div class="db"><b>${esc(r.name)}</b><small>${esc(src)}</small></div><span class="st ${r.j.k}">${r.j.l}</span></div>
+   <p class="need">${need}</p>
+   ${p&&p.cur!=null?`<div class="mbar"><i class="${p.cur<m?'low':''}" style="width:${Math.min(100,p.cur*100)}%"></i><u style="left:${m*100}%" title="Meta"></u></div><div class="mlab"><span>Média atual ${pv(p.cur)}</span><span>Meta ${pv(m)}</span></div>`:''}
+   ${pend?`<small style="display:block;margin-top:12px;font-weight:800">No AVA, para manter a meta:</small>${pend}`:''}
+   ${r.su&&r.su.f!=null?`<div class="fq"><small>Frequência</small><div class="bar"><i class="${r.su.f<75?'low':''}" style="width:${Math.min(100,r.su.f)}%"></i></div><b>${Math.round(r.su.f)}%</b>${r.lowf?'<small style="color:var(--acc)">abaixo de 75%</small>':''}</div>`:''}
+   ${up.length?`<div class="nxt">${up.map(e=>`<span style="--c:${colOf(e)}">${esc(nm(e))} · ${new Date(e.timesort*1000).getDate()} ${MES[new Date(e.timesort*1000).getMonth()]}</span>`).join('')}</div>`:''}</div>`}
 async function drawAvaGrades(){
   const G=$('#gv');G.innerHTML='<div class="skel"></div>';
-  if(!S.grades){try{S.grades=(await ws('gradereport_overview_get_course_grades',{userid:S.user.userid})).grades||[]}catch(e){S.grades=[];toast('O AVA não liberou o resumo de notas.')}}
-  const g=new Map(S.grades.map(x=>[x.courseid,x]));
-  if(gTab!=='ava')return;
-  G.innerHTML=`<p class="mute" style="margin:-6px 0 18px">Notas lançadas no AVA. Toque numa disciplina para ver cada atividade.</p>
-   <div class="gg">${S.courses.map(c=>{const x=g.get(c.id),gr=x&&x.grade&&x.grade!=='-'?x.grade:null,p=palOf(c.id);
-    return `<details class="gc card" data-g="${c.id}"><summary><div class="ring">${ring(gpct(gr),p.a,p.b)}<b>${esc(gr||'–')}</b></div><div class="db"><b>${esc(c.fullname)}</b><small>Ver atividades</small></div><span class="chev">${ic('chev')}</span></summary><div class="gi"><small>Carregando…</small></div></details>`}).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>`;
+  const its=await Promise.all(S.courses.map(c=>gItems(c.id)));
+  if(gTab!=='ava'||!$('#gv'))return;
+  G.innerHTML=`<p class="mute" style="margin:-6px 0 18px">A nota de cada atividade do AVA. A marca laranja é a média da turma, quando o professor libera.</p>
+   <div class="gg">${S.courses.map((c,i)=>avaCard(c,its[i])).join('')||'<div class="empty">Nenhuma disciplina.</div>'}</div>`;
 }
+function avaCard(c,its){const p=palOf(c.id),st=cStat(its,getMeta()/100),tot=st&&st.tot;
+  const acts=its?its.filter(x=>x.type!=='course'):[];
+  const big=tot&&tot.raw!=null?fmtN(Math.round(tot.raw*10)/10):st&&st.cur!=null?Math.round(st.cur*100)+'%':'–';
+  const sub=!its?'Não foi possível ler as notas':st&&st.avg!=null&&st.cur!=null?`Você ${Math.round(st.cur*100)}% · turma ${Math.round(st.avg*100)}%`:`${acts.length} ite${acts.length===1?'m':'ns'} de nota`;
+  const row=x=>{const sc=x.max!=null?x.max-x.min:null;return `<div class="it"><div class="ih"><span>${esc(x.name)}${x.w?` <small class="mute">· peso ${Math.round(x.w*100)}%</small>`:''}</span><b>${x.pct==null?'<small class="mute">sem nota</small>':esc(x.gf)+(x.max!=null?` <small class="mute">/ ${fmtN(x.max)}</small>`:'')}</b></div>
+    ${x.pct!=null||x.avg!=null?`<div class="cmp">${x.pct!=null?`<i style="width:${x.pct*100}%"></i>`:''}${x.avg!=null?`<u style="left:${x.avg*100}%" title="Média da turma"></u>`:''}</div>`:''}
+    ${x.avg!=null||x.rank?`<small class="ims">${x.avg!=null?`Turma: ${fmtN(Math.round((x.avg*sc+x.min)*10)/10)}`+(x.pct!=null?`<span class="dif ${x.pct>=x.avg?'up':'dn'}">${x.pct>=x.avg?'+':'−'}${fmtN(Math.round(Math.abs(x.pct-x.avg)*sc*10)/10)}</span>`:''):''}${x.rank&&x.nu?`${x.avg!=null?' · ':''}${x.rank}º de ${x.nu}`:''}</small>`:''}
+    ${x.fb?`<small class="ims">Comentário: ${esc(x.fb.length>200?x.fb.slice(0,200)+'…':x.fb)}</small>`:''}</div>`};
+  return `<details class="gc card" open><summary><div class="ring">${ring(st?st.cur:null,p.a,p.b)}<b>${esc(big)}</b></div><div class="db"><b>${esc(c.fullname)}</b><small>${esc(sub)}</small></div><span class="chev">${ic('chev')}</span></summary>
+   <div class="gi">${acts.length?acts.map(row).join(''):'<small>Ainda não há notas lançadas.</small>'}</div></details>`}
 
 /* ---------- SUAP ---------- */
 async function suapLogin(u,pw){
@@ -695,14 +834,15 @@ function suapForm(){return `<form id="sf" class="card sform"><div style="display
   <label class="check"><input id="sr" type="checkbox" checked> Manter conectado neste aparelho</label>
   <button class="btn" id="sb" type="submit" style="width:100%">Conectar SUAP</button><div id="serr" class="err" hidden></div>
   <p class="note">A matrícula e a senha vão direto para suap.ifmg.edu.br pela API oficial do SUAP. A senha não é guardada, só o token de acesso.</p></form>`}
+async function suapBase(){if(S.suap.me)return;const[me,per]=await Promise.all([suapGet('/api/v2/minhas-informacoes/meus-dados/'),suapGet('/api/v2/minhas-informacoes/meus-periodos-letivos/')]);
+  S.suap.me=me||{};S.suap.periods=(Array.isArray(per)?per:[]).sort((a,b)=>b.ano_letivo-a.ano_letivo||b.periodo_letivo-a.periodo_letivo)}
 async function drawSuap(){
   const G=$('#gv');if(!G||gTab!=='suap')return;
   if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};
   if(!S.suap.tok){G.innerHTML=suapForm();return}
   G.innerHTML='<div class="skel"></div>';
   try{
-    if(!S.suap.me){const[me,per]=await Promise.all([suapGet('/api/v2/minhas-informacoes/meus-dados/'),suapGet('/api/v2/minhas-informacoes/meus-periodos-letivos/')]);
-      S.suap.me=me||{};S.suap.periods=(Array.isArray(per)?per:[]).sort((a,b)=>b.ano_letivo-a.ano_letivo||b.periodo_letivo-a.periodo_letivo)}
+    await suapBase();
     const me=S.suap.me,v=me.vinculo||{},ps=S.suap.periods;
     if(!S.suap.sel)S.suap.sel=ps[0]?pkey(ps[0]):'todos';
     const nm=me.nome_usual||me.nome||'Estudante';
@@ -713,7 +853,7 @@ async function drawSuap(){
 }
 function bolBlock(list){
   if(!list.length)return '<div class="empty">Nenhuma disciplina neste período.</div>';
-  const ms=list.map(media).filter(n=>n!=null),scale=list.some(x=>[media(x),...[1,2,3,4].map(i=>num(etapa(x['nota_etapa_'+i])))].some(n=>n!=null&&n>10))?100:10;
+  const ms=list.map(media).filter(n=>n!=null),scale=bscale(list);
   const fr=list.map(x=>num(x.percentual_carga_horaria_frequentada)).filter(n=>n!=null);
   const ap=list.filter(x=>sitCls(x.situacao||'')==='s-ok').length;
   const st=(k,a,b,l,val)=>`<div class="stat card"><div class="si" style="--a:${a};--b:${b}">${ic(k)}</div><small>${l}</small><b>${val}</b></div>`;
@@ -734,23 +874,106 @@ async function drawBol(){
     try{out.push([p,await boletim(pkey(p))])}catch(e){if(e.code==='suapexpired')return;out.push([p,[]])}}
   if(S.suap.sel==='todos'&&$('#sbol'))B.innerHTML=out.map(([p,l])=>`<div class="sh"><h2>${esc(p.ano_letivo)}.${esc(p.periodo_letivo)}</h2></div>${bolBlock(l)}`).join('');
 }
-async function gradeItems(d){
-  const box=d.querySelector('.gi');if(d.dataset.ok)return;d.dataset.ok=1;
-  try{const r=await ws('gradereport_user_get_grade_items',{courseid:d.dataset.g,userid:S.user.userid});
-    const it=((r.usergrades&&r.usergrades[0]&&r.usergrades[0].gradeitems)||[]).filter(i=>i.itemtype!=='course');
-    box.innerHTML=it.length?it.map(i=>`<div><span>${esc(plain(i.itemname)||'Total da categoria')}<small style="display:block">${esc(i.rangeformatted||'')}</small></span><b>${esc(i.gradeformatted||'–')}</b></div>`).join(''):'<small>Ainda não há notas lançadas.</small>';
-  }catch(e){box.textContent='Não foi possível carregar: '+e.message;delete d.dataset.ok}
+/* ---------- envio de tarefas do AVA ---------- */
+const SUB={};
+const acfg=(a,pl,n)=>{const c=(a.configs||[]).find(x=>x.subtype==='assignsubmission'&&x.plugin===pl&&x.name===n);return c?c.value:null};
+const h2t=h=>{if(!h)return'';try{const d=new DOMParser().parseFromString(String(h).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|h\d|tr)>/gi,'\n'),'text/html');return(d.body.textContent||'').replace(/[ \t]+/g,' ').replace(/\n\s*\n\s*\n+/g,'\n\n').trim()}catch(e){return''}};
+const t2h=t=>t.trim().split(/\n{2,}/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
+const xBtn=`<button type="button" class="ib sm" data-act="subclose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+async function openSub(o){
+  const d=$('#subd');for(const k in SUB)delete SUB[k];Object.assign(SUB,{o,keep:[],add:[],text:'',stm:false,busy:false});
+  $('#subb').innerHTML=`<div class="sheet-in"><div class="shh"><h2 id="subh">Enviar atividade</h2>${xBtn}</div><div class="skel" style="height:140px"></div></div>`;if(!d.open)d.showModal();
+  try{const cid=o.courseid;
+    if(!S.assigns[cid])S.assigns[cid]=ws('mod_assign_get_assignments',{'courseids[0]':cid}).then(r=>((r.courses||[])[0]||{}).assignments||[]).catch(e=>{delete S.assigns[cid];throw e});
+    const a=(await S.assigns[cid]).find(x=>o.cmid?x.cmid==o.cmid:x.id==o.instance);
+    if(!a)throw new Error('Não encontrei esta tarefa no AVA. Ela pode estar oculta ou fechada.');
+    const st=await ws('mod_assign_get_submission_status',{assignid:a.id}),la=st.lastattempt||{},sub=(a.teamsubmission?la.teamsubmission:la.submission)||null;
+    const files=[];((sub&&sub.plugins)||[]).forEach(p=>{if(p.type==='file')(p.fileareas||[]).forEach(fa=>(fa.files||[]).forEach(f=>files.push(f)))});
+    const ot=((sub&&sub.plugins)||[]).find(p=>p.type==='onlinetext'),ef=ot&&ot.editorfields&&ot.editorfields[0];
+    if(SUB.o!==o)return;Object.assign(SUB,{a,st,la,sub,keep:files,text:ef?h2t(ef.text):''});drawSub();
+  }catch(e){if(SUB.o!==o||e.code==='invalidtoken')return;$('#subb').innerHTML=`<div class="sheet-in"><div class="shh"><h2 id="subh">Enviar atividade</h2>${xBtn}</div><div class="err" id="suberr"></div></div>`;showErr($('#suberr'),e)}
 }
+function subOpts(){const a=SUB.a,types=(acfg(a,'file','filetypeslist')||'').split(/[,;\s]+/).filter(Boolean);
+  return{fileOn:acfg(a,'file','enabled')==='1',textOn:acfg(a,'onlinetext','enabled')==='1',maxF:+acfg(a,'file','maxfilesubmissions')||20,maxB:+acfg(a,'file','maxsubmissionsizebytes')||0,
+    accept:types.length&&types.every(t=>/^\.?[a-z0-9]+$/i.test(t))?types.map(t=>t[0]==='.'?t:'.'+t).join(','):''}}
+function drawSub(){
+  const{a,st,la,sub}=SUB,o=subOpts(),status=(sub&&sub.status)||'new',can=!!la.canedit&&!la.locked&&!a.nosubmissions&&(o.fileOn||o.textOn);
+  const SL={new:['Ainda não enviada',''],draft:['Rascunho: falta enviar para avaliação','s-warn'],submitted:['Enviada para avaliação','s-ok'],reopened:['Reaberta para novo envio','s-warn']}[status]||[status,''];
+  const due=a.duedate?`Entrega até ${fmtD(a.duedate)}, ${fmtT(a.duedate)} (${rel(a.duedate)})`:'Sem data de entrega';
+  const fb=st.feedback,grade=fb&&fb.gradefordisplay?plain(fb.gradefordisplay):'',intro=h2t(a.intro);
+  const course=S.courses.find(c=>c.id==a.course),fl=(f,i,nw)=>`<li class="${nw?'new':''}"><span class="tag" style="${kv(FK[KIND(ext(f.filename||f.name))])}">${ext(f.filename||f.name)}</span><span>${esc(f.filename||f.name)}${nw?' <small>(novo)</small>':''}</span><small>${fmtSize(f.filesize||f.size)}</small>${can?`<button type="button" class="ib sm" data-${nw?'subrn':'subrm'}="${i}" aria-label="Remover ${esc(f.filename||f.name)}">${ic('trash')}</button>`:''}</li>`;
+  const files=[...SUB.keep.map((f,i)=>fl(f,i,0)),...SUB.add.map((f,i)=>fl(f,i,1))].join('');
+  let lock='';if(!can)lock=a.nosubmissions?'Esta tarefa não recebe envios pelo AVA.':la.locked?'O professor bloqueou novos envios nesta tarefa.':status==='submitted'?'Já enviada. Para mudar, o professor precisa reabrir o envio.':'O AVA não permite enviar esta tarefa agora (prazo encerrado ou envio fechado).';
+  $('#subb').innerHTML=`<form id="subf" class="sheet-in" novalidate><div class="shh"><h2 id="subh">${esc(plain(a.name))}</h2>${xBtn}</div>
+   <small style="display:block">${esc(course?course.fullname:'')}${course?' · ':''}${esc(due)}</small>
+   <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="st ${SL[1]}">${SL[0]}</span>${grade?`<span class="st s-ok">Nota: ${esc(grade)}</span>`:''}</div>
+   ${intro?`<details class="intro"${status==='submitted'?'':' open'}><summary>Instruções do professor</summary><div>${esc(intro)}</div></details>`:''}
+   ${lock?`<div class="info">${lock}</div>`:''}
+   ${o.fileOn&&(can||files)?`<span class="lab">Arquivos</span>${files?`<ul class="files">${files}</ul>`:''}
+     ${can?`<label class="fpick">${ic('up')} Escolher arquivos<input type="file" id="subfile" multiple${o.accept?` accept="${esc(o.accept)}"`:''}></label><small style="display:block;margin-top:6px">Até ${o.maxF} arquivo${o.maxF>1?'s':''}${o.maxB?`, ${fmtSize(o.maxB)} cada`:''}${o.accept?` · ${esc(o.accept.replace(/,/g,', '))}`:''}</small>`:''}`:''}
+   ${o.textOn&&(can||SUB.text)?`<label for="subtxt">Texto online</label><textarea id="subtxt" rows="6"${can?'':' readonly'} placeholder="Escreva sua resposta aqui">${esc(SUB.text)}</textarea>`:''}
+   ${can&&a.requiresubmissionstatement?`<label class="check"><input type="checkbox" id="substm"${SUB.stm?' checked':''}> <span>${esc(plain(a.submissionstatement)||'Declaro que este trabalho é de minha autoria, exceto onde indiquei o contrário.')}</span></label>`:''}
+   <div id="suberr" class="err" hidden></div>
+   ${can?`<div class="sha">${a.submissiondrafts?'<button type="button" class="btn ghost" data-subgo="draft">Salvar rascunho</button>':''}<button type="button" class="btn" data-subgo="final">${status==='submitted'?'Reenviar':'Enviar'}</button></div>`:''}
+   <p class="note">${S.demo?'Na demonstração nada é enviado de verdade.':'O envio vai direto para o AVA, como no app oficial do Moodle.'}</p></form>`;
+}
+const subErr=m=>{const e=$('#suberr');if(e){e.hidden=false;e.textContent=m;e.scrollIntoView({block:'nearest'})}};
+async function uploadDraft(files){
+  if(S.demo){await new Promise(r=>setTimeout(r,400));DEMO.up=files.map(f=>f.name);return 777}
+  const fd=new FormData();fd.append('token',S.token);fd.append('filearea','draft');fd.append('itemid','0');files.forEach((f,i)=>fd.append('file_'+(i+1),f.blob,f.name));
+  let r;try{r=await fetch(S.site+'/webservice/upload.php',{method:'POST',body:fd})}catch(e){throw netErr()}
+  const j=await r.json().catch(()=>null);
+  if(!Array.isArray(j)||!j[0]||!j[0].itemid)throw new Error((j&&(j.error||j.message))||'O AVA não aceitou o arquivo ('+r.status+').');
+  return j[0].itemid;
+}
+async function doSub(final){
+  if(SUB.busy||!SUB.a)return;const a=SUB.a,o=subOpts(),txt=o.textOn&&$('#subtxt')?$('#subtxt').value:'';SUB.text=txt;
+  const nf=SUB.keep.length+SUB.add.length;
+  if(!nf&&!txt.trim())return subErr(o.fileOn&&o.textOn?'Escolha um arquivo ou escreva o texto.':o.fileOn?'Escolha pelo menos um arquivo.':'Escreva o texto da resposta.');
+  if(o.fileOn&&nf>o.maxF)return subErr(`Esta tarefa aceita no máximo ${o.maxF} arquivo${o.maxF>1?'s':''}.`);
+  const big=o.maxB&&SUB.add.find(f=>f.size>o.maxB);if(big)return subErr(`“${big.name}” passa do limite de ${fmtSize(o.maxB)}.`);
+  if(final&&a.requiresubmissionstatement&&!SUB.stm)return subErr('Marque a declaração para enviar.');
+  SUB.busy=true;const bs=[...document.querySelectorAll('#subf button')],fb=$('#subf [data-subgo="'+(final?'final':'draft')+'"]'),lbl=fb.textContent;bs.forEach(b=>b.disabled=true);
+  const step=t=>{fb.textContent=t};
+  try{
+    const p={assignmentid:a.id};
+    if(o.fileOn){
+      if(nf){step('Enviando arquivos…');
+        const kept=S.demo?SUB.keep.map(f=>({name:f.filename})):await Promise.all(SUB.keep.map(async f=>{let r;try{r=await fetch(fileUrl(f.fileurl))}catch(e){r=null}if(!r||!r.ok)throw new Error(`Não consegui manter o arquivo já enviado “${f.filename}”. Remova-o da lista ou envie de novo.`);return{blob:await r.blob(),name:f.filename}}));
+        p['plugindata[files_filemanager]']=await uploadDraft([...kept,...SUB.add.map(f=>({blob:f,name:f.name}))]);
+      }else if(SUB.sub&&SUB.keep.length===0){const r=await ws('core_files_get_unused_draft_itemid').catch(()=>null);if(r&&r.itemid)p['plugindata[files_filemanager]']=r.itemid;else if(S.demo){DEMO.up=[];p['plugindata[files_filemanager]']=777}}
+    }
+    if(o.textOn){p['plugindata[onlinetext_editor][text]']=t2h(txt);p['plugindata[onlinetext_editor][format]']=1;p['plugindata[onlinetext_editor][itemid]']=0}
+    step('Salvando no AVA…');
+    const w=await ws('mod_assign_save_submission',p);if(Array.isArray(w)&&w.length)throw new Error(plain(w[0].message)||'O AVA recusou o envio.');
+    if(final&&a.submissiondrafts){step('Enviando para avaliação…');const w2=await ws('mod_assign_submit_for_grading',{assignmentid:a.id,acceptsubmissionstatement:SUB.stm?1:0});
+      if(Array.isArray(w2)&&w2.length)throw new Error(plain(w2[0].message)||'O AVA salvou, mas não enviou para avaliação.')}
+    toast(final?'Atividade enviada!':'Rascunho salvo no AVA.');delete S.contents[a.course];SUB.busy=false;openSub(SUB.o);
+  }catch(e){SUB.busy=false;if(e.code==='invalidtoken')return;bs.forEach(b=>b.disabled=false);fb.textContent=lbl;subErr(e.message||String(e))}
+}
+$('#subd').addEventListener('click',e=>{if(e.target===e.currentTarget&&!SUB.busy)e.currentTarget.close()});
+$('#subd').addEventListener('cancel',e=>{if(SUB.busy)e.preventDefault()});
+$('#subd').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='subfile'){SUB.text=$('#subtxt')?$('#subtxt').value:SUB.text;SUB.add.push(...t.files);drawSub()}
+  if(t.id==='substm'){SUB.stm=t.checked;if(t.checked&&$('#suberr'))$('#suberr').hidden=true}});
+$('#subd').addEventListener('input',e=>{if(e.target.id==='subtxt')SUB.text=e.target.value});
 
 /* ---------- eventos ---------- */
 V.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q'){homeF.q=t.value;drawCourses()}
+  if(t.id==='meta'){$('#mo').textContent=t.value;try{localStorage.setItem('avaleve.meta',t.value)}catch(x){}clearTimeout(SIT.t);SIT.t=setTimeout(()=>{const y=scrollY;renderSit();scrollTo(0,y);const r=$('#meta');if(r)r.focus()},180)}
   if(t.id==='fq'){fileF.q=t.value;fileF.lim=120;drawFiles()}
   if(t.id==='cq'){const q=t.value.trim().toLowerCase();V.querySelectorAll('details.sec').forEach(d=>{let any=false;d.querySelectorAll('[data-s]').forEach(li=>{const ok=!q||li.dataset.s.includes(q);li.hidden=!ok;any=any||ok});d.hidden=!!q&&!any;if(q&&any)d.open=true})}});
 V.addEventListener('change',e=>{if(e.target.id==='sort'){homeF.sort=e.target.value;drawCourses()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-day],[data-ev]');if(!t||!$('#login').hidden)return;const act=t.dataset.act;
   if(due.moving&&!t.closest('dialog')&&e.target.closest('.cd[data-day],.wd[data-day]')){moveTo(due.moving,e.target.closest('[data-day]').dataset.day);return}
-  if(t.dataset.ev){openEv(t.dataset.ev)}
+  if(t.dataset.sub){openSub({cmid:+t.dataset.sub,courseid:+t.dataset.subc})}
+  else if(t.dataset.subi){openSub({instance:+t.dataset.subi,courseid:+t.dataset.subc})}
+  else if(t.dataset.subgo){doSub(t.dataset.subgo==='final')}
+  else if(t.dataset.subrm!=null){SUB.text=$('#subtxt')?$('#subtxt').value:SUB.text;SUB.keep.splice(+t.dataset.subrm,1);drawSub()}
+  else if(t.dataset.subrn!=null){SUB.text=$('#subtxt')?$('#subtxt').value:SUB.text;SUB.add.splice(+t.dataset.subrn,1);drawSub()}
+  else if(act==='subclose'){if(!SUB.busy)$('#subd').close()}
+  else if(t.dataset.ev){openEv(t.dataset.ev)}
   else if(t.dataset.add!=null){openEv(null,t.dataset.add)}
   else if(t.dataset.mv){due.moving=t.dataset.mv;drawDue();const c=V.querySelector('.calc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(t.dataset.del){delEv(t.dataset.del)}
@@ -767,7 +990,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-d
   else if(act==='toggle'){const ds=[...V.querySelectorAll('details.sec')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open)}
   else if(act==='more'){fileF.lim+=120;drawFiles()}
   else if(act==='out')logout();
-  else if(t.dataset.gt){gTab=t.dataset.gt;V.querySelectorAll('[data-gt]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)});(gTab==='suap'?drawSuap():drawAvaGrades()).catch(x=>toast(x.message))}
+  else if(t.dataset.gt){gTab=t.dataset.gt;V.querySelectorAll('[data-gt]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)});drawG().catch(x=>toast(x.message))}
   else if(t.dataset.per){S.suap.sel=t.dataset.per;V.querySelectorAll('[data-per]').forEach(c=>c.classList.toggle('on',c===t));drawBol().catch(x=>{if(x.code!=='suapexpired')toast(x.message)})}
   else if(act==='suapout'){if(S.demo){toast('Na demonstração o SUAP fica sempre conectado.')}else suapOut()}
   else if(S.demo&&t.getAttribute('href')==='#'){e.preventDefault();toast('Na demonstração os arquivos e links não abrem.')}});
@@ -784,14 +1007,13 @@ V.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.
 V.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.cd');if(!c)return;e.preventDefault();V.querySelectorAll('.cd.drop').forEach(x=>x!==c&&x.classList.remove('drop'));c.classList.add('drop')});
 V.addEventListener('dragend',()=>V.querySelectorAll('.cd.drop').forEach(x=>x.classList.remove('drop')));
 V.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.cd');if(!c)return;e.preventDefault();const id=e.dataTransfer.getData('text/plain');if(id)moveTo(id,c.dataset.day)});
-V.addEventListener('toggle',e=>{if(e.target.matches('details.gc')&&e.target.open)gradeItems(e.target)},true);
 
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lb'),err=$('#lerr');err.hidden=true;b.disabled=true;b.textContent='Entrando…';
   const site=$('#ls').value.trim().replace(/\/+$/,'')||'https://ead5.ifmg.edu.br/bambui',tok=$('#lt').value.trim();
   try{await start(site,tok||await getToken(site,$('#lu').value.trim(),$('#lp').value),$('#lr').checked);$('#lp').value=''}
   catch(x){showErr(err,x)}finally{b.disabled=false;b.textContent='Entrar'}});
 $('#lt').addEventListener('input',()=>{const t=!!$('#lt').value.trim();$('#lu').required=!t;$('#lp').required=!t});
-$('#demo').addEventListener('click',()=>{Object.assign(S,{demo:true,site:'https://ava.exemplo',token:'demo',user:DEMO.user,loaded:false,contents:{},grades:null,agDemo:null});$('#lerr').hidden=true;enter()});
+$('#demo').addEventListener('click',()=>{Object.assign(S,{demo:true,site:'https://ava.exemplo',token:'demo',user:DEMO.user,loaded:false,contents:{},grades:null,agDemo:null,gi:{},assigns:{},suap:{bol:{}}});$('#lerr').hidden=true;enter()});
 $('#lart').innerHTML=loginArt();
 
 /* ---------- dados de demonstração ---------- */
@@ -804,23 +1026,38 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
     {modname:'resource',name:'Slides: '+t,url:'#',completiondata:{state:i<2?1:0},contents:[f('Aula '+(i+1)+' - '+t+'.pdf',900000+i*310000,now-(40-i*9)*D)]},
     {modname:'folder',name:'Material complementar',url:'#',contents:[f('Lista de exercícios '+(i+1)+'.pdf',240000,now-(38-i*9)*D),f('Resumo '+t+'.docx',61000,now-(37-i*9)*D)]},
     {modname:'url',name:'Videoaula: '+t,url:'#',contents:[{type:'url',fileurl:'#'}]},
-    {modname:i%2?'quiz':'assign',name:(i%2?'Questionário ':'Tarefa ')+(i+1),url:'#',completiondata:{state:i<1?1:0},dates:[{label:'Entrega:',timestamp:now+(i*7-6)*D}]}]}))];
-  const ev=[[102,'Tarefa 3: Estruturas de repetição','assign',1.2],[101,'Questionário 2: Derivadas','quiz',2.5],[103,'Tarefa 3: Ligações químicas','assign',4],[104,'Questionário 4: Momento linear','quiz',8],[106,'Entrega do projeto de pesquisa','assign',12]];
+    {id:id*100+i,instance:id*100+i,modname:i%2?'quiz':'assign',name:(i%2?'Questionário ':'Tarefa ')+(i+1)+(i%2?'':': '+t),url:'#',completiondata:{state:i<1?1:0},dates:[{label:'Entrega:',timestamp:now+(i*7-6)*D}]}]}))];
+  const ev=[[102,'Tarefa 3: Estruturas de repetição','assign',1.2],[101,'Questionário 2: Derivadas','quiz',2.5],[103,'Tarefa 3: Ligações químicas','assign',4],[104,'Questionário 4: Momento linear','quiz',8],[106,'Tarefa 3: Normas ABNT','assign',12]];
+  const SUBS={},f2=n=>n.toFixed(2).replace('.',','),cf=(pl,n,v)=>({plugin:pl,subtype:'assignsubmission',name:n,value:v});
   return{user:{userid:1,fullname:'Estudante Exemplo',firstname:'Estudante'},
    agenda:()=>{const k=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};return[{id:'d1',title:'Prova 2 de Cálculo',type:'prova',date:k(3),time:'10:00',course:101,notes:'Derivadas e regras de derivação. Levar calculadora.'},{id:'d2',title:'Seminário de Química',type:'trabalho',date:k(6),time:'',course:103,notes:'Grupo: ligações químicas.'},{id:'d3',title:'Prova de Física I',type:'prova',date:k(15),time:'08:00',course:104,notes:''},{id:'d4',title:'Grupo de estudos',type:'outro',date:k(-1),time:'19:00',course:null,notes:'Biblioteca'}]},
    ws:async(fn,p)=>{await new Promise(r=>setTimeout(r,250));switch(fn){
     case'core_enrol_get_users_courses':return C.map(([id,fullname,shortname,progress,d])=>({id,fullname,shortname,progress,lastaccess:now-d*D/2}));
-    case'core_calendar_get_action_events_by_timesort':return{events:ev.map(([cid,name,m,d],i)=>({id:i,name,activityname:name,modulename:m,timesort:Math.round(now+d*D),url:'#',course:{id:cid,fullname:C.find(c=>c[0]===cid)[1]}}))};
+    case'core_calendar_get_action_events_by_timesort':return{events:ev.map(([cid,name,m,d],i)=>({id:i,name,activityname:name,modulename:m,instance:cid*100+(m==='assign'?2:1),timesort:Math.round(now+d*D),url:'#',course:{id:cid,fullname:C.find(c=>c[0]===cid)[1]}}))};
     case'core_course_get_contents':return contents(+p.courseid);
     case'gradereport_overview_get_course_grades':return{grades:C.map(([id],i)=>({courseid:id,grade:['7,8','9,1','6,4','-','9,6','8,0'][i]}))};
-    case'gradereport_user_get_grade_items':return{usergrades:[{gradeitems:T[+p.courseid].slice(0,2).map((t,i)=>({itemname:(i%2?'Questionário ':'Tarefa ')+(i+1)+': '+t,gradeformatted:['8,50','7,00'][i],rangeformatted:'0,00–10,00'}))}]};
+    case'gradereport_user_get_grade_items':{const cid=+p.courseid,base={101:6.6,102:8.3,103:4.7,104:6.2,105:9.2,106:7.4}[cid],done={101:3,102:4,103:3,104:2,105:4,106:1}[cid];
+      const IT=[['Tarefa 1','assign',.15],['Questionário 1','quiz',.15],['Prova 1','quiz',.3],['Tarefa 2','assign',.1],['Prova 2','quiz',.3]];let got=0,wd=0,ag=0;
+      const items=IT.map(([n,mod,w],j)=>{const g=j<done?Math.max(0,Math.min(10,Math.round((base+((cid*3+j*7)%5-2)*.6)*10)/10)):null,av=Math.round((6.7+((cid+j*5)%7-3)*.3)*10)/10;if(g!=null){got+=w*g;wd+=w;ag+=w*av}
+        return{itemname:n+': '+T[cid][Math.min(j,3)],itemtype:'mod',itemmodule:mod,grademin:0,grademax:10,graderaw:g,gradeformatted:g==null?'-':f2(g),weightraw:w,averageformatted:f2(av),rank:g==null?null:1+((cid+j*3)%24),numusers:32,feedback:g!=null&&g>=9?'Ótimo trabalho!':''}});
+      items.push({itemname:null,itemtype:'course',grademin:0,grademax:100,graderaw:wd?got/wd*10:null,gradeformatted:wd?f2(got/wd*10):'-',averageformatted:wd?f2(ag/wd*10):'-'});
+      return{usergrades:[{gradeitems:items}]}}
+    case'mod_assign_get_assignments':{const cid=+p['courseids[0]'];return{courses:[{id:cid,assignments:[0,2].map(i=>({id:cid*100+i,cmid:cid*100+i,course:cid,name:'Tarefa '+(i+1)+': '+T[cid][i],
+      intro:'<p>Resolva a lista de exercícios '+(i+1)+' e envie a resolução em PDF ou foto legível.</p><p>Se preferir, digite a resposta no texto online.</p>',duedate:now+(i?1.2:-6)*D,submissiondrafts:1,requiresubmissionstatement:1,submissionstatement:'Declaro que este trabalho é de minha autoria.',
+      configs:[cf('file','enabled','1'),cf('file','maxfilesubmissions','3'),cf('file','maxsubmissionsizebytes','10485760'),cf('file','filetypeslist','.pdf,.docx,.jpg,.png'),cf('onlinetext','enabled','1')]}))}]}}
+    case'mod_assign_get_submission_status':{const x=SUBS[p.assignid]||(String(p.assignid).endsWith('00')?{status:'submitted',files:['Lista 1 resolvida.pdf'],text:''}:{status:'new',files:[],text:''});
+      return{lastattempt:{submission:{id:1,status:x.status,plugins:[{type:'file',fileareas:[{area:'submission_files',files:x.files.map(n=>({filename:n,filesize:182000,fileurl:'#'}))}]},{type:'onlinetext',editorfields:[{name:'onlinetext',text:x.text,format:1}]}]},submissionsenabled:true,canedit:x.status!=='submitted',cansubmit:x.status!=='submitted',locked:false},
+        feedback:String(p.assignid).endsWith('00')&&!SUBS[p.assignid]?{gradefordisplay:'9,00 / 10,00'}:null}}
+    case'mod_assign_save_submission':{const id=p.assignmentid,old=SUBS[id]||{files:[]};SUBS[id]={status:'draft',files:'plugindata[files_filemanager]' in p?DEMO.up||[]:old.files,text:p['plugindata[onlinetext_editor][text]']||''};return[]}
+    case'mod_assign_submit_for_grading':{if(SUBS[p.assignmentid])SUBS[p.assignmentid].status='submitted';return[]}
+    case'core_files_get_unused_draft_itemid':return{itemid:777};
     default:return{}}},
    suap:async path=>{await new Promise(r=>setTimeout(r,300));
     if(/meus-dados/.test(path))return{nome_usual:'Estudante Exemplo',matricula:'0025123456',vinculo:{curso:'Engenharia de Computação',situacao:'Matriculado'}};
     if(/periodos/.test(path))return[{ano_letivo:2025,periodo_letivo:1},{ano_letivo:2025,periodo_letivo:2},{ano_letivo:2026,periodo_letivo:1},{ano_letivo:2026,periodo_letivo:2}];
     const m=/boletim\/(\d+)\/(\d+)/.exec(path),k=+m[1]*2+(+m[2]),cur=k===2026*2+2;
-    const D={4051:['Cálculo Diferencial e Integral I','Algoritmos e Programação','Química Geral','Física I','Inglês Instrumental','Metodologia Científica'],4052:['Cálculo II','Estruturas de Dados','Álgebra Linear','Física II','Circuitos Elétricos'],4053:['Cálculo III','Programação Orientada a Objetos','Probabilidade e Estatística','Sistemas Digitais','Física III'],4054:['Equações Diferenciais','Banco de Dados','Arquitetura de Computadores','Cálculo Numérico','Eletrônica Analógica']}[k]||[];
-    return D.map((d,i)=>{const r=j=>Math.round(55+((k*7+i*13+j*29)%45)),n=[r(1),r(2),r(3),r(4)],md=Math.round((n[0]+n[1]+n[2]+n[3])/4);
+    const D={4054:['Cálculo Diferencial e Integral I','Algoritmos e Programação','Química Geral','Física I','Inglês Instrumental','Metodologia Científica'],4052:['Cálculo II','Estruturas de Dados','Álgebra Linear','Física II','Circuitos Elétricos'],4053:['Cálculo III','Programação Orientada a Objetos','Probabilidade e Estatística','Sistemas Digitais','Física III'],4051:['Fundamentos de Matemática','Introdução à Engenharia','Desenho Técnico','Português Instrumental','Ética e Cidadania']}[k]||[];
+    return D.map((d,i)=>{const r=j=>Math.round(55+((k*7+i*13+j*29)%45))-(cur&&i===2?30:0),n=[r(1),r(2),r(3),r(4)],md=Math.round((n[0]+n[1]+n[2]+n[3])/4);
       return{codigo_diario:String(9000+i),disciplina:'ENG.'+(100+i)+' - '+d,carga_horaria:60+(i%2)*30,numero_faltas:(i*3+k)%11,percentual_carga_horaria_frequentada:100-((i*3+k)%11)*3,situacao:cur?'Cursando':md>=60?'Aprovado':'Reprovado',quantidade_avaliacoes:4,
         nota_etapa_1:{nota:n[0],faltas:1},nota_etapa_2:{nota:n[1],faltas:0},nota_etapa_3:{nota:cur?null:n[2],faltas:0},nota_etapa_4:{nota:cur?null:n[3],faltas:0},media_disciplina:cur?null:md,nota_avaliacao_final:{nota:null,faltas:0},media_final_disciplina:cur?null:md}})}}})();
 

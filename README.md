@@ -8,11 +8,13 @@ Um painel mais limpo para o AVA (Moodle) do IFMG Campus Bambuí — `https://ead
 ## O que faz
 
 - **Início:** suas disciplinas como capas coloridas, com progresso, último acesso, busca, ordenação e favoritas.
-- **Próximos prazos:** tarefas e questionários com data de entrega (calendário do AVA).
+- **Prazos e agenda:** semana, calendário do mês e painel do dia. Junta os prazos do AVA com provas, trabalhos e lembretes que você mesmo cria, edita, move (botão ou arrastando no calendário) e exclui. A agenda pessoal fica só neste navegador.
 - **Disciplina:** tópicos/semanas, atividades, arquivos para baixar, pastas, links, datas de entrega e marcação de concluído; busca dentro da disciplina.
 - **Arquivos:** todos os arquivos de todas as disciplinas numa tabela, do mais novo ao mais antigo, com filtro por tipo (PDF, documentos, slides…).
-- **Notas › Boletim SUAP:** conecta ao SUAP (suap.ifmg.edu.br) e mostra o boletim de cada período ou de todos: notas por etapa (N1–N4), avaliação final, média, situação, faltas e frequência.
-- **Notas › Atividades AVA:** nota geral por disciplina no AVA e a nota de cada atividade.
+- **Enviar tarefas:** o botão de envio nas tarefas da disciplina e nos prazos abre a tarefa com as instruções, o status, os arquivos já enviados e o texto online; dá para anexar arquivos, escrever o texto, salvar rascunho e enviar para avaliação sem abrir o AVA.
+- **Notas › Situação:** você define uma meta (padrão 60/100) e o app mostra, por disciplina, a média atual, quanto precisa tirar nas próximas etapas (SUAP) ou atividades sem nota (AVA), quais disciplinas pedem mais foco, alerta de frequência abaixo de 75% e a comparação da sua média com a da turma.
+- **Notas › Boletim (SUAP):** conecta ao SUAP (suap.ifmg.edu.br) e mostra o boletim de cada período ou de todos: notas por etapa (N1–N4), avaliação final, média, situação, faltas e frequência.
+- **Notas › Atividades (AVA):** a nota de cada atividade, com peso, posição na turma, comentário do professor e a média da turma (quando o professor libera a média no relatório de notas).
 - **Demonstração:** botão “Ver demonstração” com dados de exemplo.
 
 ## Como se conecta
@@ -24,8 +26,14 @@ API oficial de Web Services do Moodle — a mesma usada pelo aplicativo **Moodle
 2. `POST /webservice/rest/server.php` com o token, chamando:
    `core_webservice_get_site_info`, `core_enrol_get_users_courses`, `core_course_get_contents`,
    `core_calendar_get_action_events_by_timesort`, `gradereport_overview_get_course_grades`,
-   `gradereport_user_get_grade_items`.
+   `gradereport_user_get_grade_items`, `mod_assign_get_assignments`, `mod_assign_get_submission_status`,
+   `mod_assign_save_submission`, `mod_assign_submit_for_grading`, `core_files_get_unused_draft_itemid`.
 3. Downloads usam `webservice/pluginfile.php?...&token=...`.
+4. Envios de arquivo vão para a área de rascunho por `POST /webservice/upload.php` (multipart, com o token)
+   e depois são ligados à tarefa por `mod_assign_save_submission`.
+
+A API do SUAP não informa a média da turma nem a nota de cada avaliação dentro da etapa; por isso a
+comparação com a turma e as notas por atividade vêm do AVA.
 
 ### SUAP
 
