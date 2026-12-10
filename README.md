@@ -8,11 +8,11 @@ Um painel mais limpo para o AVA (Moodle) do IFMG Campus Bambuí — `https://ead
 ## O que faz
 
 - **Início:** suas disciplinas como capas coloridas, com progresso, último acesso, busca, ordenação e favoritas.
-- **Prazos e agenda:** semana, calendário do mês e painel do dia. Junta os prazos do AVA com provas, trabalhos e lembretes que você mesmo cria, edita, move (botão ou arrastando no calendário) e exclui. A agenda pessoal fica só neste navegador.
+- **Prazos e agenda:** semana, calendário do mês e painel do dia. Junta os prazos do AVA com provas, trabalhos e lembretes que você mesmo cria, edita, move (botão ou arrastando no calendário) e exclui. Cada prova ou trabalho pode ter quanto vale e a nota que você tirou. Com o SUAP conectado, as avaliações cadastradas lá (data e valor) aparecem no calendário. A agenda pessoal fica só neste navegador.
 - **Disciplina:** tópicos/semanas, atividades, arquivos para baixar, pastas, links, datas de entrega e marcação de concluído; busca dentro da disciplina.
 - **Arquivos:** todos os arquivos de todas as disciplinas numa tabela, do mais novo ao mais antigo, com filtro por tipo (PDF, documentos, slides…).
 - **Enviar tarefas:** o botão de envio nas tarefas da disciplina e nos prazos abre a tarefa com as instruções, o status, os arquivos já enviados e o texto online; dá para anexar arquivos, escrever o texto, salvar rascunho e enviar para avaliação sem abrir o AVA.
-- **Notas › Situação:** você define uma meta (padrão 60/100) e o app mostra, por disciplina, a média atual, quanto precisa tirar nas próximas etapas (SUAP) ou atividades sem nota (AVA), quais disciplinas pedem mais foco, alerta de frequência abaixo de 75% e a comparação da sua média com a da turma.
+- **Notas › Situação:** você define uma meta (padrão 60/100) e o app mostra, por disciplina, a média atual, quanto precisa tirar nas próximas etapas (SUAP) ou atividades sem nota (AVA), quais disciplinas pedem mais foco, alerta de frequência abaixo de 75% e a comparação da sua média com a da turma. Com o valor de cada avaliação (lançado por você ou vindo do SUAP), calcula quantos pontos faltam e quanto mirar em cada prova.
 - **Notas › Boletim (SUAP):** conecta ao SUAP (suap.ifmg.edu.br) e mostra o boletim de cada período ou de todos: notas por etapa (N1–N4), avaliação final, média, situação, faltas e frequência.
 - **Notas › Atividades (AVA):** a nota de cada atividade, com peso, posição na turma, comentário do professor e a média da turma (quando o professor libera a média no relatório de notas).
 - **Demonstração:** botão “Ver demonstração” com dados de exemplo.
@@ -41,6 +41,7 @@ Usa a API REST oficial do SUAP, com CORS liberado para o GitHub Pages:
 
 - `POST /api/v2/autenticacao/token/` (matrícula e senha) → token JWT; renovado com `/api/v2/autenticacao/token/refresh/`.
 - `GET /api/v2/minhas-informacoes/meus-dados/`, `.../meus-periodos-letivos/` e `.../boletim/{ano}/{periodo}/`.
+- Avaliações cadastradas: `GET /api/v2/minhas-informacoes/proximas-avaliacoes/` (ou `/api/ensino/minhas-proximas-avaliacoes/` em versões mais novas). O formato varia entre versões, então o app procura data, disciplina, descrição e valor de forma flexível.
 
 A senha do SUAP não é guardada; só o token, apagado em **Desconectar** ou **Sair**.
 

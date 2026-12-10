@@ -244,6 +244,11 @@ input[type=range]{width:100%;accent-color:var(--v2);height:30px;margin:0}
 .pend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 .pend li{display:flex;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--surf2);font-size:13px}.pend li b{white-space:nowrap}
 .nxt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pend li.pl{padding:0}.pend .plb{flex:1;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px;min-height:40px}
+.pend li>span small,.pend .plb small{color:var(--mute);font-weight:700}.pend li.gd b{color:light-dark(#0b7d5c,#4fe0b3)}
+.sut{display:inline-block;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;color:#fff;background:#d94fa3;margin-left:6px;vertical-align:1px}
+.plh{display:flex;align-items:center;gap:8px;margin-top:14px}.plh small{flex:1;font-weight:800;color:var(--ink)}
+.due.ro .dmain{cursor:default}
 .nxt span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,var(--surf2))}
 .st.s-warn{background:color-mix(in srgb,#ff9f2e 20%,transparent);color:light-dark(#b35d00,#ffc070)}
 .st.s-mid{background:color-mix(in srgb,#4d8fff 18%,transparent);color:light-dark(#2b5ce6,#8fb6ff)}
@@ -353,6 +358,8 @@ body.incourse .dock{display:none}
       <div class="two"><div><label for="ef-d">Data</label><input id="ef-d" type="date" required></div><div><label for="ef-h">Horário (opcional)</label><input id="ef-h" type="time"></div></div>
       <label for="ef-c">Disciplina</label>
       <select id="ef-c" class="sel"></select>
+      <div class="two"><div><label for="ef-v">Vale (pontos)</label><input id="ef-v" type="text" inputmode="decimal" maxlength="6" placeholder="Ex.: 30"></div><div><label for="ef-g">Sua nota</label><input id="ef-g" type="text" inputmode="decimal" maxlength="6" placeholder="Quando sair"></div></div>
+      <small class="fh" style="display:block;margin-top:6px">Com o valor de cada prova e trabalho, a aba Notas calcula quanto você precisa tirar nas próximas.</small>
       <label for="ef-n">Anotações</label>
       <textarea id="ef-n" rows="3" maxlength="600" placeholder="Conteúdo, sala, material para levar…"></textarea>
       <div id="eferr" class="err" hidden></div>
@@ -501,7 +508,7 @@ async function contents(id){if(!S.contents[id])S.contents[id]=await ws('core_cou
 const SW=new Set(['de','da','do','das','dos','e','a','o','em','para','ao','à','i','ii','iii','iv','v']);
 const abbr=n=>{const w=(n||'?').split(/\s+/).filter(x=>x&&!SW.has(x.toLowerCase())&&!/^[IVX]+$/.test(x)&&!/^\d/.test(x));const i2=w.length>1?(w[0][0]+w[1][0]).toUpperCase():'';return i2&&i2[0]!==i2[1]?i2:(w[0]||'?').slice(0,2).replace(/^./,c=>c.toUpperCase())};
 /* ---------- agenda pessoal (fica só neste navegador) ---------- */
-const TY={prova:{l:'Prova',c:'#ff5f6d'},trabalho:{l:'Trabalho',c:'#ff9f2e'},tarefa:{l:'Tarefa',c:'#8c6dff'},outro:{l:'Outro',c:'#1fbf95'}},AVAC='#4d8fff';
+const TY={prova:{l:'Prova',c:'#ff5f6d'},trabalho:{l:'Trabalho',c:'#ff9f2e'},tarefa:{l:'Tarefa',c:'#8c6dff'},outro:{l:'Outro',c:'#1fbf95'}},AVAC='#4d8fff',SUAPC='#d94fa3';
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const monthOf=k=>{const d=pd(k);return new Date(d.getFullYear(),d.getMonth(),1)};
@@ -510,13 +517,15 @@ const AG={key:()=>'avaleve.agenda.'+(S.user&&S.user.userid)+'@'+S.site,
   list(){if(S.demo)return S.agDemo||(S.agDemo=DEMO.agenda());try{const v=JSON.parse(localStorage.getItem(this.key())||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}},
   save(l){if(S.demo){S.agDemo=l;return}try{localStorage.setItem(this.key(),JSON.stringify(l))}catch(e){toast('Não foi possível salvar neste navegador.')}}};
 const ownItem=o=>{const d=pd(o.date),[h,mi]=(o.time||'23:59').split(':').map(Number);d.setHours(h,mi,0,0);const c=o.course&&S.courses.find(x=>x.id===o.course);
-  return{own:true,id:o.id,type:TY[o.type]?o.type:'outro',date:o.date,time:o.time,name:o.title,timesort:Math.floor(d/1000),course:c?{id:c.id,fullname:c.fullname}:null}};
-const allItems=()=>[...S.events,...AG.list().map(ownItem)].sort((a,b)=>a.timesort-b.timesort);
+  return{own:true,id:o.id,type:TY[o.type]?o.type:'outro',date:o.date,time:o.time,name:o.title,timesort:Math.floor(d/1000),course:c?{id:c.id,fullname:c.fullname}:null,vale:num(o.vale),nota:num(o.nota)}};
+const suapItems=()=>(S.suap.av||[]).filter(a=>a.date).map(a=>{const d=pd(a.date),[h,mi]=(a.time||'23:59').split(':').map(Number);d.setHours(h,mi,0,0);const c=S.courses.find(x=>sameC(x.fullname,a.disc));
+  return{suap:true,id:a.id,type:a.type,date:a.date,time:a.time,name:a.title,disc:a.disc,timesort:Math.floor(d/1000),course:c?{id:c.id,fullname:c.fullname}:null,vale:a.vale,nota:a.nota}});
+const allItems=()=>[...S.events,...AG.list().map(ownItem),...suapItems()].sort((a,b)=>a.timesort-b.timesort);
 const upcoming=()=>{const now=Date.now()/1000;return allItems().filter(e=>e.timesort>now-3600)};
-const dayOf=e=>e.own?e.date:ymd(new Date(e.timesort*1000));
-const colOf=e=>e.own?TY[e.type].c:AVAC;
-const nm=e=>e.own?e.name:plain(e.activityname||e.name);
-const relE=e=>{if(!e.own||e.time)return rel(e.timesort);const n=Math.round((pd(e.date)-pd(ymd(new Date())))/864e5);return n===0?'hoje':n===1?'amanhã':n===-1?'ontem':n>0?'em '+n+' dias':'há '+(-n)+' dias'};
+const dayOf=e=>e.own||e.suap?e.date:ymd(new Date(e.timesort*1000));
+const colOf=e=>e.suap?SUAPC:e.own?TY[e.type].c:AVAC;
+const nm=e=>e.own||e.suap?e.name:plain(e.activityname||e.name);
+const relE=e=>{if(!(e.own||e.suap)||e.time)return rel(e.timesort);const n=Math.round((pd(e.date)-pd(ymd(new Date())))/864e5);return n===0?'hoje':n===1?'amanhã':n===-1?'ontem':n>0?'em '+n+' dias':'há '+(-n)+' dias'};
 
 /* ---------- roteamento ---------- */
 function route(){
@@ -535,22 +544,25 @@ const head=t=>`${demoBar()}<header class="hd"><h1>${t}</h1><button type="button"
 
 /* ---------- início ---------- */
 let homeF={q:'',sort:'recentes',fav:false,sbox:false};
+const valeTxt=e=>e.vale>0?(e.nota!=null?' · nota '+fmtN(e.nota)+' / '+fmtN(e.vale):' · vale '+fmtN(e.vale)):'';
 function dueCard(e,tools){const d=new Date(e.timesort*1000),soon=e.timesort-Date.now()/1000<3*86400;
+  if(e.suap)return `<div class="due card own ro" style="--c:${SUAPC}"><div class="dmain"><span class="dt ty"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></span>
+    <span class="db"><b>${esc(e.name)}</b><small><span class="tp1">SUAP</span>${esc(e.course?e.course.fullname:e.disc||'')}${e.course||e.disc?' · ':''}${e.time||'dia todo'} · ${relE(e)}${valeTxt(e)}</small></span></div></div>`;
   if(e.own){const t=TY[e.type];
     return `<div class="due card own" style="--c:${t.c}"><button type="button" class="dmain" data-ev="${esc(e.id)}" title="Editar"><span class="dt ty"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></span>
-    <span class="db"><b>${esc(e.name)}</b><small><span class="tp1">${t.l}</span>${e.course?esc(e.course.fullname)+' · ':''}${e.time||'dia todo'} · ${relE(e)}</small></span></button>
+    <span class="db"><b>${esc(e.name)}</b><small><span class="tp1">${t.l}</span>${e.course?esc(e.course.fullname)+' · ':''}${e.time||'dia todo'} · ${relE(e)}${valeTxt(e)}</small></span></button>
     ${tools?`<div class="acts"><button type="button" class="ib sm" data-mv="${esc(e.id)}" aria-label="Mover “${esc(e.name)}” para outro dia" title="Mover">${ic('move')}</button><button type="button" class="ib sm" data-del="${esc(e.id)}" aria-label="Excluir “${esc(e.name)}”" title="Excluir">${ic('trash')}</button></div>`:''}</div>`}
   if(e.modulename==='assign'&&e.instance&&e.course)return `<button type="button" class="due card" data-subi="${+e.instance}" data-subc="${+e.course.id}"><div class="dt${soon?' soon':''}"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></div>
   <div class="db"><b>${esc(plain(e.activityname||e.name))}</b><small>${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)} · <span style="color:light-dark(#5a3de6,#b3a2ff);font-weight:800">enviar</span></small></div><span class="chev">${ic('up')}</span></button>`;
   return `<a class="due card" href="${esc(avaUrl(e.url))}" target="_blank" rel="noopener"><div class="dt${soon?' soon':''}"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></div>
   <div class="db"><b>${esc(plain(e.activityname||e.name))}</b><small>${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)}</small></div><span class="chev">${ic('chev')}</span></a>`}
 async function viewHome(){
-  V.innerHTML=skel(4);await ensureBase();
+  V.innerHTML=skel(4);await ensureBase();loadSuapAv();
   const ev=upcoming(),now=Date.now()/1000,wk=ev.filter(e=>e.timesort<now+7*86400).length;
   const pr=S.courses.filter(c=>c.progress!=null),avg=pr.length?Math.round(pr.reduce((s,c)=>s+c.progress,0)/pr.length):null;
   const last=[...S.courses].sort((a,b)=>(b.lastaccess||0)-(a.lastaccess||0))[0];
   const nx=ev[0],n=S.user.fullname||'';
-  const hero=nx?`<a class="hero" ${nx.own?`href="#prazos" data-day="${nx.date}"`:`href="${esc(avaUrl(nx.url))}" target="_blank" rel="noopener"`}><div class="ht"><span class="pill">${ic('clock').replace('<svg','<svg width="15" height="15"')} ${nx.own&&nx.type==='prova'?'Próxima prova':'Próximo prazo'}</span><h2>${esc(nm(nx))}</h2><p>${esc(nx.course?plain(nx.course.fullname):'')}</p><span class="pill when">${relE(nx)}${nx.own&&!nx.time?'':' · '+fmtT(nx.timesort)}</span></div><div class="art float">${calendar3d()}</div></a>`
+  const hero=nx?`<a class="hero" ${nx.own||nx.suap?`href="#prazos" data-day="${nx.date}"`:`href="${esc(avaUrl(nx.url))}" target="_blank" rel="noopener"`}><div class="ht"><span class="pill">${ic('clock').replace('<svg','<svg width="15" height="15"')} ${(nx.own||nx.suap)&&nx.type==='prova'?'Próxima prova':'Próximo prazo'}</span><h2>${esc(nm(nx))}</h2><p>${esc(nx.course?plain(nx.course.fullname):'')}</p><span class="pill when">${relE(nx)}${(nx.own||nx.suap)&&!nx.time?'':' · '+fmtT(nx.timesort)}</span></div><div class="art float">${calendar3d()}</div></a>`
     :`<div class="hero"><div class="ht"><span class="pill">Tudo em dia</span><h2>Nenhum prazo à vista</h2><p>Aproveite para revisar o conteúdo das disciplinas.</p></div><div class="art float">${mascot()}</div></div>`;
   const lp=last&&last.progress!=null?Math.round(last.progress):null,lpal=last?palOf(last.id):PAL[0];
   const cont=last?`<a class="cont" href="#curso-${last.id}" style="${cv(lpal)}"><div class="badge">${esc(abbr(last.fullname))}</div><div class="cb"><small>Continuar estudando</small><b>${esc(last.fullname)}</b>${lp==null?'':`<div class="slider"><i style="width:${lp}%"></i><u style="left:${lp}%"></u></div>`}<small>${lp==null?'':lp+'% concluído · '}${last.lastaccess?'acesso '+rel(last.lastaccess):'ainda não acessada'}</small></div></a>`:'';
@@ -581,7 +593,7 @@ function drawCourses(){
 
 /* ---------- prazos e agenda ---------- */
 const due={sel:null,m:null,moving:null};
-async function viewDue(){V.innerHTML=skel(2);await ensureBase();if(!due.sel){due.sel=ymd(new Date());due.m=monthOf(due.sel)}drawDue()}
+async function viewDue(){V.innerHTML=skel(2);await ensureBase();if(!due.sel){due.sel=ymd(new Date());due.m=monthOf(due.sel)}drawDue();loadSuapAv()}
 function drawDue(){
   if(location.hash!=='#prazos')return;
   const by={};allItems().forEach(e=>{const k=dayOf(e);(by[k]=by[k]||[]).push(e)});
@@ -607,19 +619,19 @@ function drawDue(){
     <small style="display:block">${nW?nW+' evento'+(nW>1?'s':'')+' nesta semana':'Nada marcado nesta semana'}</small><div class="wr">${strip}</div></div>
    <section class="calc card${mv?' moving':''}" aria-label="Calendário do mês"><div class="calh"><b>${ml[0].toUpperCase()+ml.slice(1)}</b><button type="button" class="chip" data-cal="0">Hoje</button><button type="button" class="ib sm" data-cal="-1" aria-label="Mês anterior">${ic('back')}</button><button type="button" class="ib sm" data-cal="1" aria-label="Próximo mês">${ic('chev')}</button></div>
     <div class="calg">${DIA.map(d=>`<span class="dn" aria-hidden="true">${d[0]}</span>`).join('')}${grid}</div>
-    <div class="leg">${Object.values(TY).map(t=>`<span style="--c:${t.c}"><i></i>${t.l}</span>`).join('')}<span style="--c:${AVAC}"><i></i>Atividade do AVA</span></div></section>
+    <div class="leg">${Object.values(TY).map(t=>`<span style="--c:${t.c}"><i></i>${t.l}</span>`).join('')}<span style="--c:${AVAC}"><i></i>Atividade do AVA</span>${S.suap.av&&S.suap.av.length?`<span style="--c:${SUAPC}"><i></i>Avaliação do SUAP</span>`:''}</div></section>
    <section class="dayp" aria-live="polite"><div class="dayh"><b>${fmtLong(sel)}</b><button type="button" class="btn sm" data-add="${due.sel}">${ic('plus').replace('<svg','<svg width="18" height="18"')} Adicionar</button></div>
     ${dl.length?`<div class="list">${dl.map(e=>dueCard(e,true)).join('')}</div>`:'<div class="empty">Nada marcado neste dia. Use “Adicionar” para marcar uma prova, trabalho ou lembrete.</div>'}</section>
    <div class="sh"><h2>Próximos</h2></div>
    ${ev.length?groups.map(([l,f])=>{const g=ev.filter(f);return g.length?`<div class="gl">${l}</div><div class="list">${g.map(e=>dueCard(e,true)).join('')}</div>`:''}).join(''):'<div class="empty">Nenhum prazo à vista. Toque em + para adicionar suas provas e trabalhos.</div>'}</div>`;
 }
-function refresh(){const h=location.hash.slice(1)||'inicio';if(h==='prazos')drawDue();else if(h==='inicio')viewHome().catch(()=>{})}
+function refresh(){const h=location.hash.slice(1)||'inicio';if(h==='prazos')drawDue();else if(h==='inicio')viewHome().catch(()=>{});else if(h==='notas'&&gTab==='sit'&&SIT.its)renderSit()}
 function pickDay(k){due.sel=k;due.m=monthOf(k);drawDue()}
 let evId=null;
-function openEv(id,day){const o=id?AG.list().find(x=>x.id===id):null;if(id&&!o)return;evId=o?id:null;
+function openEv(id,day,cid){const o=id?AG.list().find(x=>x.id===id):null;if(id&&!o)return;evId=o?id:null;
   $('#evh').textContent=o?'Editar evento':'Novo evento';$('#ef-t').value=o?o.title:'';$('#ef-d').value=o?o.date:(day||due.sel||ymd(new Date()));$('#ef-h').value=o&&o.time||'';$('#ef-n').value=o&&o.notes||'';
   $('#ef-y').innerHTML=Object.entries(TY).map(([k,v])=>`<label style="--c:${v.c}"><input type="radio" name="ef-y" value="${k}"${(o?o.type:'prova')===k?' checked':''}><span>${v.l}</span></label>`).join('');
-  $('#ef-c').innerHTML='<option value="">Nenhuma</option>'+[...S.courses].sort((a,b)=>a.fullname.localeCompare(b.fullname,'pt')).map(c=>`<option value="${c.id}">${esc(c.fullname)}</option>`).join('');$('#ef-c').value=o&&o.course?o.course:'';
+  $('#ef-c').innerHTML='<option value="">Nenhuma</option>'+[...S.courses].sort((a,b)=>a.fullname.localeCompare(b.fullname,'pt')).map(c=>`<option value="${c.id}">${esc(c.fullname)}</option>`).join('');$('#ef-c').value=o&&o.course?o.course:cid||'';const nv=v=>v==null||v===''?'':String(v).replace('.',',');$('#ef-v').value=nv(o&&o.vale);$('#ef-g').value=nv(o&&o.nota);
   $('#ef-del').hidden=!o;$('#eferr').hidden=true;$('#evd').showModal();if(!o)$('#ef-t').focus()}
 function delEv(id){const l=AG.list(),i=l.findIndex(x=>x.id===id);if(i<0)return;const[o]=l.splice(i,1);AG.save(l);if(due.moving===id)due.moving=null;refresh();
   toast(`“${o.title}” excluído.`,{label:'Desfazer',fn:()=>{const l2=AG.list();l2.push(o);AG.save(l2);refresh()}})}
@@ -729,6 +741,14 @@ function judge(p,m){if(!p||(p.cur==null&&p.need==null))return{k:'',l:'Sem notas 
   if(p.need>1)return{k:'s-bad',l:'Meta fora de alcance',s:4};
   if(p.need>=.8||(p.cur!=null&&p.cur<m))return{k:'s-warn',l:'Foque aqui',s:2+p.need};
   return{k:'s-mid',l:'No caminho',s:1+p.need}}
+/* plano por disciplina a partir das avaliações com valor (agenda + SUAP) */
+function planOf(r,m){const it=[...AG.list().map(ownItem).filter(e=>r.c&&e.course&&e.course.id===r.c.id),...(S.suap.av||[]).filter(a=>sameC(a.disc,r.name)||(r.c&&sameC(a.disc,r.c.fullname))).map(a=>({...a,suap:true,name:a.title}))].filter(e=>e.vale>0);
+  if(!it.length)return null;it.sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
+  const g=it.filter(e=>e.nota!=null),pe=it.filter(e=>e.nota==null),T=it.reduce((a,e)=>a+e.vale,0),Tot=Math.max(100,T),Vp=pe.reduce((a,e)=>a+e.vale,0);
+  let E=g.reduce((a,e)=>a+e.nota,0),Vg=g.reduce((a,e)=>a+e.vale,0),assumed=false;
+  if(!g.length&&r.su&&r.su.q===1&&r.su.kn===1&&r.su.cur!=null&&Vp<Tot){E=r.su.cur*100;Vg=Tot-Vp;assumed=true}
+  const R0=Tot-Vg,G=m*Tot,f=R0>0?(G-E)/R0:null;
+  return{plan:1,it,g,pe,T,Tot,E,Vg,R:R0,G,need:f,cur:Vg>0?Math.min(1,E/Vg):null,rem:pe.length,assumed,main:g.length>0||assumed}}
 const SIT={};
 async function drawSit(){
   const G=$('#gv');if(!G||gTab!=='sit')return;G.innerHTML='<div class="skel"></div>';
@@ -736,6 +756,7 @@ async function drawSit(){
   SIT.bl=null;SIT.per=null;
   if(S.suap.tok){try{await suapBase();SIT.per=S.suap.periods[0]||null;if(SIT.per)SIT.bl=await boletim(pkey(SIT.per))}catch(e){SIT.bl=null}}
   SIT.its=await Promise.all(S.courses.map(c=>gItems(c.id)));
+  await loadSuapAv();
   renderSit();
 }
 function renderSit(){
@@ -744,7 +765,7 @@ function renderSit(){
   const ct=new Map(S.courses.map((c,i)=>[c.id,cStat(SIT.its[i],m)]));
   bl.forEach(x=>{const n=dName(x),c=S.courses.find(c=>!used.has(c.id)&&sameC(c.fullname,n.name));if(c)used.add(c.id);rows.push({name:n.name,su:sStat(x,m,sc),av:c?ct.get(c.id):null,c})});
   S.courses.filter(c=>!used.has(c.id)).forEach(c=>rows.push({name:c.fullname,av:ct.get(c.id),c}));
-  rows.forEach(r=>{r.p=r.su&&(r.su.kn||!r.av)?r.su:r.av||r.su;r.j=judge(r.p,m);if(r.su&&r.su.f!=null&&r.su.f<75){r.lowf=true;r.j.s+=2;if(r.j.k!=='s-bad')r.j={k:'s-warn',l:'Frequência baixa',s:r.j.s}}});
+  rows.forEach(r=>{r.pl=planOf(r,m);r.p=r.pl&&r.pl.main?r.pl:r.su&&(r.su.kn||!r.av)?r.su:r.av||r.su;r.j=judge(r.p,m);if(r.su&&r.su.f!=null&&r.su.f<75){r.lowf=true;r.j.s+=2;if(r.j.k!=='s-bad')r.j={k:'s-warn',l:'Frequência baixa',s:r.j.s}}});
   rows.sort((a,b)=>b.j.s-a.j.s);
   const nk=k=>rows.filter(r=>r.j.k===k).length,ev=upcoming();
   const cnt=(c,l,n)=>n?`<span class="cnt" style="--c:${c}"><i></i>${n} ${l}</span>`:'';
@@ -766,22 +787,34 @@ function renderSit(){
       <p class="note">Média da turma no AVA, nas atividades que já têm nota. Ela só aparece quando o professor libera a média no relatório de notas.</p>`
    :'<div class="empty">Os professores ainda não liberaram a média da turma no AVA. Quando liberarem, a comparação aparece aqui e em cada atividade.</div>'}`;
 }
-function sitCard(r,m,sc,i,ev){const p=r.p,isS=!!(p&&p.su),pal=palOf(r.c?r.c.id:i);
-  const pv=f=>f==null?'–':isS?fmtN(Math.round(f*sc*10)/10):Math.round(f*100)+'%';
+function sitCard(r,m,sc,i,ev){const p=r.p,isS=!!(p&&p.su),isP=!!(p&&p.plan),pal=palOf(r.c?r.c.id:i),pl=r.pl;
+  const pv=f=>f==null?'–':isS?fmtN(Math.round(f*sc*10)/10):Math.round(f*100)+'%',pt=v=>fmtN(Math.round(v*10)/10);
   let need;
-  if(p&&p.need!=null&&p.need>0&&p.need<=1)need=`Precisa de <b>${pv(p.need)}</b> em média ${isS?`na${p.rem>1?'s':''} próxima${p.rem>1?'s':''} ${p.rem} etapa${p.rem>1?'s':''}`:`na${p.rem>1?'s':''} ${p.rem} atividade${p.rem>1?'s':''} ainda sem nota`} para fechar com ${pv(m)}.`;
+  if(isP){const x=Math.max(0,p.G-p.E);
+    need=p.need==null?(p.E>=p.G?`Você somou <b>${pt(p.E)}</b> de ${pt(p.Tot)} pontos e passou da meta.`:`Você somou ${pt(p.E)} de ${pt(p.Tot)} pontos e não há avaliações restantes.`)
+    :p.need<=0?`Você já tem <b>${pt(p.E)}</b> pontos: fecha com ${pt(p.G)} mesmo com zero no que falta.`
+    :p.need>1?`Faltam ${pt(p.R)} pontos para corrigir, e a meta pede ${pt(x)}. Nem com nota máxima dá: vale conversar com o professor sobre recuperação.`
+    :`Precisa de <b>${pt(x)}</b> dos ${pt(p.R)} pontos que faltam (${Math.round(p.need*100)}% de cada avaliação) para fechar com ${pt(p.G)} de ${pt(p.Tot)}.`}
+  else if(p&&p.need!=null&&p.need>0&&p.need<=1)need=`Precisa de <b>${pv(p.need)}</b> em média ${isS?`na${p.rem>1?'s':''} próxima${p.rem>1?'s':''} ${p.rem} etapa${p.rem>1?'s':''}`:`na${p.rem>1?'s':''} ${p.rem} atividade${p.rem>1?'s':''} ainda sem nota`} para fechar com ${pv(m)}.`;
   else if(p&&p.need!=null&&p.need<=0)need=`Mesmo com zero no que falta, você fecha acima de ${pv(m)}.`;
   else if(p&&p.need>1)need=`Nem com nota máxima no que falta dá para chegar a ${pv(m)}. Vale conversar com o professor sobre recuperação.`;
   else if(p&&p.fin!=null)need=`Na avaliação final, mire em pelo menos <b>${pv(Math.min(1,p.fin))}</b> (estimativa pela média entre a sua média e a final).`;
   else if(p&&p.cur!=null)need=p.cur>=m?'Meta alcançada.':'Abaixo da meta e sem avaliações restantes.';
   else need='Ainda não há notas lançadas.';
   const av=r.av,pend=av&&av.need!=null&&av.pend.length?`<ul class="pend">${av.pend.slice(0,4).map(x=>`<li><span>${esc(x.name)}</span><b>${av.need<=0?'qualquer nota':av.need>1?'máx. '+fmtN(x.max):'mire em '+fmtN(Math.ceil(av.need*(x.max-x.min)*10)/10+x.min)+' / '+fmtN(x.max)}</b></li>`).join('')}</ul>`:'';
-  const up=r.c?ev.filter(e=>e.course&&e.course.id===r.c.id).slice(0,3):[];
-  const src=isS?`SUAP · ${p.kn} de ${p.q} etapas com nota`:p&&p.acts?`AVA · ${p.done.length} de ${p.acts.length} atividades com nota`:'';
+  const fN=p&&p.need!=null?p.need:null,dl=e=>e.date?` <small>· ${pd(e.date).getDate()} ${MES[pd(e.date).getMonth()]}</small>`:'';
+  const aim=e=>e.nota!=null?`tirou ${fmtN(e.nota)} / ${fmtN(e.vale)}`:fN==null?`vale ${fmtN(e.vale)}`:fN<=0?'qualquer nota':fN>1?'máx. '+fmtN(e.vale):'mire em '+fmtN(Math.ceil(fN*e.vale*10)/10)+' / '+fmtN(e.vale);
+  const li=e=>{const inn=`<span>${esc(e.name)}${e.suap?'<i class="sut">SUAP</i>':''}${dl(e)}</span><b>${aim(e)}</b>`;return `<li class="${e.nota!=null?'gd ':''}${e.own?'pl':''}">${e.own?`<button type="button" class="plb" data-ev="${esc(e.id)}" title="Editar ou lançar a nota">${inn}</button>`:inn}</li>`};
+  const plan=pl?`<div class="plh"><small>${isP?'Avaliações com valor':'Próximas avaliações'}</small>${r.c?`<button type="button" class="chip" data-add="" data-addc="${r.c.id}">${ic('plus').replace('<svg','<svg width="14" height="14"')} Avaliação</button>`:''}</div><ul class="pend">${pl.it.map(li).join('')}</ul>
+    ${isP&&p.assumed?`<p class="note" style="margin-top:8px">Os ${pt(p.E)} pontos vêm da nota do SUAP. Lance a nota de cada avaliação para um cálculo exato.</p>`:''}${isP&&p.T<p.Tot?`<p class="note" style="margin-top:8px">As avaliações cadastradas somam ${pt(p.T)} de ${pt(p.Tot)} pontos. O resto conta com a mesma meta.</p>`:''}`
+    :r.c?`<div class="plh"><small class="mute" style="font-weight:700;color:var(--mute)">Sabe quanto vale cada prova? Adicione para calcular quanto precisa tirar.</small><button type="button" class="chip" data-add="" data-addc="${r.c.id}">${ic('plus').replace('<svg','<svg width="14" height="14"')} Avaliação</button></div>`:'';
+  const up=r.c?ev.filter(e=>e.course&&e.course.id===r.c.id&&!(pl&&e.vale>0)).slice(0,3):[];
+  const src=isP?`${p.it.some(e=>e.suap)?'SUAP e sua agenda':'Sua agenda'} · ${pt(p.E)} de ${pt(p.Vg)} pontos corrigidos`:isS?`SUAP · ${p.kn} de ${p.q} etapas com nota`:p&&p.acts?`AVA · ${p.done.length} de ${p.acts.length} atividades com nota`:'';
   return `<div class="sit card"><div class="sdh"><div class="ring">${ring(p&&p.cur!=null?Math.min(1,p.cur):null,pal.a,pal.b)}<b>${p&&p.cur!=null?pv(p.cur):'–'}</b></div><div class="db"><b>${esc(r.name)}</b><small>${esc(src)}</small><span class="st ${r.j.k}" style="display:inline-block;margin-top:6px">${r.j.l}</span></div></div>
    <p class="need">${need}</p>
-   ${p&&p.cur!=null?`<div class="mbar"><i class="${p.cur<m?'low':''}" style="width:${Math.min(100,p.cur*100)}%"></i><u style="left:${m*100}%" title="Meta"></u></div><div class="mlab"><span>Média atual ${pv(p.cur)}</span><span>Meta ${pv(m)}</span></div>`:''}
-   ${pend?`<small style="display:block;margin-top:12px;font-weight:800">No AVA, para manter a meta:</small>${pend}`:''}
+   ${p&&p.cur!=null?`<div class="mbar"><i class="${p.cur<m?'low':''}" style="width:${Math.min(100,p.cur*100)}%"></i><u style="left:${m*100}%" title="Meta"></u></div><div class="mlab"><span>${isP?'Aproveitamento ':'Média atual '}${pv(p.cur)}</span><span>Meta ${pv(m)}</span></div>`:''}
+   ${plan}
+   ${pend&&!isP?`<small style="display:block;margin-top:12px;font-weight:800">No AVA, para manter a meta:</small>${pend}`:''}
    ${r.su&&r.su.f!=null?`<div class="fq"><small>Frequência</small><div class="bar"><i class="${r.su.f<75?'low':''}" style="width:${Math.min(100,r.su.f)}%"></i></div><b>${Math.round(r.su.f)}%</b>${r.lowf?'<small style="color:var(--acc)">abaixo de 75%</small>':''}</div>`:''}
    ${up.length?`<div class="nxt">${up.map(e=>`<span style="--c:${colOf(e)}">${esc(nm(e))} · ${new Date(e.timesort*1000).getDate()} ${MES[new Date(e.timesort*1000).getMonth()]}</span>`).join('')}</div>`:''}</div>`}
 async function drawAvaGrades(){
@@ -851,6 +884,35 @@ function suapForm(){return `<form id="sf" class="card sform"><div style="display
   <p class="note">A matrícula e a senha vão direto para suap.ifmg.edu.br pela API oficial do SUAP. A senha não é guardada, só o token de acesso.</p></form>`}
 async function suapBase(){if(S.suap.me)return;const[me,per]=await Promise.all([suapGet('/api/v2/minhas-informacoes/meus-dados/'),suapGet('/api/v2/minhas-informacoes/meus-periodos-letivos/')]);
   S.suap.me=me||{};S.suap.periods=(Array.isArray(per)?per:[]).sort((a,b)=>b.ano_letivo-a.ano_letivo||b.periodo_letivo-a.periodo_letivo)}
+/* avaliações cadastradas no SUAP (provas e trabalhos com data e valor). O formato da resposta varia entre versões do SUAP,
+   então procura em qualquer lugar do JSON objetos com cara de avaliação: data + disciplina/valor/descrição. */
+const AVP=['/api/v2/minhas-informacoes/proximas-avaliacoes/','/api/ensino/minhas-proximas-avaliacoes/'];
+const pick=(o,ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!=='')return o[k];return null};
+const txt=v=>v==null?'':typeof v==='object'?txt(pick(v,['descricao','nome','sigla','titulo','descricao_historico'])):plain(String(v));
+function sDate(v){if(typeof v!=='string')return null;let m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(v);if(m)return{d:m[1]+'-'+m[2]+'-'+m[3],t:m[4]&&m[4]+':'+m[5]!=='00:00'?m[4]+':'+m[5]:''};
+  m=/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/.exec(v);if(m)return{d:m[3]+'-'+m[2]+'-'+m[1],t:m[4]&&m[4]+':'+m[5]!=='00:00'?m[4]+':'+m[5]:''};return null}
+const DK=['data_avaliacao','data','data_prova','data_realizacao','data_entrega','dt_avaliacao','data_hora','data_inicio'],VK=['nota_maxima','valor','valor_maximo','valor_avaliacao','nota_max','pontuacao_maxima','pontuacao','peso'],
+  GK=['nota_obtida','nota_aluno','nota'],TK=['descricao','titulo','nome','sigla','tipo','tipo_avaliacao'],CK=['disciplina','componente_curricular','nome_disciplina','descricao_disciplina','diario'];
+function scanAv(x,ctx,out,depth){if(depth>6||x==null||typeof x!=='object')return;
+  if(Array.isArray(x)){x.forEach(y=>scanAv(y,ctx,out,depth+1));return}
+  const disc=txt(pick(x,CK))||ctx.disc,et=pick(x,['etapa'])??ctx.etapa,dt=sDate(pick(x,DK)),vr=num(pick(x,VK)),ty=txt(pick(x,['tipo','tipo_avaliacao'])),de=txt(pick(x,['descricao','titulo','nome','sigla'])),ttl=de?[ty&&!de.toLowerCase().includes(ty.toLowerCase())?ty+': '+de:de]:ty?[ty]:[];
+  const own=Object.keys(x).some(k=>CK.includes(k));
+  if((dt&&(own||vr!=null||ttl.length))||(vr!=null&&ttl.length&&disc&&!own)){
+    const g=pick(x,GK),title=ttl[0]||'Avaliação',w=(title+' '+ty).toLowerCase();
+    out.push({id:'s'+(x.id!=null?x.id:normN(disc+title+(dt?dt.d:''))),title,disc:dName({disciplina:disc}).name,date:dt?dt.d:null,time:dt?dt.t:'',vale:vr,nota:num(typeof g==='object'&&g?g.nota:g),etapa:et,
+      type:/trabalho|semin|projeto|relat|apresent/.test(w)?'trabalho':/lista|exerc|atividade|question/.test(w)?'tarefa':'prova'})}
+  Object.keys(x).forEach(k=>{const v=x[k];if(v&&typeof v==='object'&&!CK.includes(k))scanAv(v,{disc,etapa:et},out,depth+1)})}
+async function suapList(path){const pages=[];let p=path,n=0;while(p&&n++<10){const r=await suapGet(p,false);pages.push(r);const nx=r&&!Array.isArray(r)&&typeof r.next==='string'?r.next:null;p=nx&&nx.startsWith(SUAP+'/')?nx.slice(SUAP.length):nx&&nx.startsWith('/')?nx:null}return pages}
+let avP=null;
+function loadSuapAv(){if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};if(!S.suap.tok||S.suap.av||avP)return avP||Promise.resolve(S.suap.av||[]);const tk=S.suap.tok;
+  avP=(async()=>{const out=[];await suapBase();const per=S.suap.periods[0];
+    if(per){await boletim(pkey(per)).catch(()=>null);scanAv(S.suap.bol[pkey(per)],{},out,0)}
+    for(const p of AVP){try{scanAv(await suapList(p),{},out,0);break}catch(e){}}
+    const seen=new Set(),l=out.filter(a=>!seen.has(a.id)&&seen.add(a.id));
+    const by={};l.forEach(a=>{(by[a.disc]=by[a.disc]||[]).push(a)});
+    Object.values(by).forEach(g=>{if(S.suap.x10||g.some(a=>a.vale>100))g.forEach(a=>{if(a.vale!=null)a.vale/=10;if(a.nota!=null)a.nota/=10})});
+    return l})().then(l=>{avP=null;if(S.suap.tok!==tk)return[];S.suap.av=l;if(l.length)refresh();return l},()=>{avP=null;if(S.suap.tok===tk)S.suap.av=[];return[]});
+  return avP}
 async function drawSuap(){
   const G=$('#gv');if(!G||gTab!=='suap')return;
   if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};
@@ -989,7 +1051,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-d
   else if(t.dataset.subrn!=null){SUB.text=$('#subtxt')?$('#subtxt').value:SUB.text;SUB.add.splice(+t.dataset.subrn,1);drawSub()}
   else if(act==='subclose'){if(!SUB.busy)$('#subd').close()}
   else if(t.dataset.ev){openEv(t.dataset.ev)}
-  else if(t.dataset.add!=null){openEv(null,t.dataset.add)}
+  else if(t.dataset.add!=null){openEv(null,t.dataset.add||null,+t.dataset.addc||null)}
   else if(t.dataset.mv){due.moving=t.dataset.mv;drawDue();const c=V.querySelector('.calc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(t.dataset.del){delEv(t.dataset.del)}
   else if(t.dataset.day){if(t.tagName==='A'){due.sel=t.dataset.day;due.m=monthOf(t.dataset.day)}else pickDay(t.dataset.day)}
@@ -1014,7 +1076,12 @@ V.addEventListener('submit',async e=>{if(e.target.id!=='sf')return;e.preventDefa
   catch(x){if($('#serr'))showErr($('#serr'),x)}finally{if(b.isConnected){b.disabled=false;b.textContent='Conectar SUAP'}}});
 $('#evf').addEventListener('submit',e=>{e.preventDefault();const title=$('#ef-t').value.trim(),date=$('#ef-d').value,err=$('#eferr');
   if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(date)){err.hidden=false;err.textContent=!title?'Dê um nome ao evento.':'Escolha a data.';(title?$('#ef-d'):$('#ef-t')).focus();return}
-  const l=AG.list(),y=$('#ef-y input:checked'),o={id:evId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,type:y?y.value:'outro',date,time:$('#ef-h').value||'',course:+$('#ef-c').value||null,notes:$('#ef-n').value.trim()};
+  const rv=$('#ef-v').value.trim(),rg=$('#ef-g').value.trim(),vale=num(rv),nota=num(rg),bad=(m,f)=>{err.hidden=false;err.textContent=m;f.focus()};
+  if(rv&&!(vale>0))return bad('O valor precisa ser um número maior que zero, como 30 ou 2,5.',$('#ef-v'));
+  if(rg&&(nota==null||nota<0))return bad('A nota precisa ser um número, como 7 ou 18,5.',$('#ef-g'));
+  if(rg&&!rv)return bad('Diga também quanto vale, para a nota entrar no cálculo.',$('#ef-v'));
+  if(rg&&nota>vale)return bad('A nota não pode passar do valor ('+fmtN(vale)+').',$('#ef-g'));
+  const l=AG.list(),y=$('#ef-y input:checked'),o={id:evId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,type:y?y.value:'outro',date,time:$('#ef-h').value||'',course:+$('#ef-c').value||null,notes:$('#ef-n').value.trim(),vale:rv?vale:null,nota:rg?nota:null};
   const i=l.findIndex(x=>x.id===o.id);i<0?l.push(o):l[i]=o;AG.save(l);$('#evd').close();due.sel=date;due.m=monthOf(date);refresh();toast(i<0?'Evento adicionado.':'Alterações salvas.')});
 $('#evd').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&due.moving&&!$('#evd').open){due.moving=null;drawDue()}});
@@ -1045,7 +1112,7 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
   const ev=[[102,'Tarefa 3: Estruturas de repetição','assign',1.2],[101,'Questionário 2: Derivadas','quiz',2.5],[103,'Tarefa 3: Ligações químicas','assign',4],[104,'Questionário 4: Momento linear','quiz',8],[106,'Tarefa 3: Normas ABNT','assign',12]];
   const SUBS={},f2=n=>n.toFixed(2).replace('.',','),cf=(pl,n,v)=>({plugin:pl,subtype:'assignsubmission',name:n,value:v});
   return{user:{userid:1,fullname:'Estudante Exemplo',firstname:'Estudante'},
-   agenda:()=>{const k=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};return[{id:'d1',title:'Prova 2 de Cálculo',type:'prova',date:k(3),time:'10:00',course:101,notes:'Derivadas e regras de derivação. Levar calculadora.'},{id:'d2',title:'Seminário de Química',type:'trabalho',date:k(6),time:'',course:103,notes:'Grupo: ligações químicas.'},{id:'d3',title:'Prova de Física I',type:'prova',date:k(15),time:'08:00',course:104,notes:''},{id:'d4',title:'Grupo de estudos',type:'outro',date:k(-1),time:'19:00',course:null,notes:'Biblioteca'}]},
+   agenda:()=>{const k=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};return[{id:'d0',title:'Prova 1 de Cálculo',type:'prova',date:k(-20),time:'10:00',course:101,notes:'Limites.',vale:30,nota:19.5},{id:'d5',title:'Lista 1 de Cálculo',type:'tarefa',date:k(-12),time:'',course:101,notes:'',vale:10,nota:8},{id:'d1',title:'Prova 2 de Cálculo',type:'prova',date:k(3),time:'10:00',course:101,notes:'Derivadas e regras de derivação. Levar calculadora.',vale:30,nota:null},{id:'d6',title:'Trabalho de Cálculo',type:'trabalho',date:k(20),time:'',course:101,notes:'Aplicações da derivada.',vale:30,nota:null},{id:'d2',title:'Seminário de Química',type:'trabalho',date:k(6),time:'',course:103,notes:'Grupo: ligações químicas.',vale:20,nota:null},{id:'d4',title:'Grupo de estudos',type:'outro',date:k(-1),time:'19:00',course:null,notes:'Biblioteca'}]},
    ws:async(fn,p)=>{await new Promise(r=>setTimeout(r,250));switch(fn){
     case'core_enrol_get_users_courses':return C.map(([id,fullname,shortname,progress,d])=>({id,fullname,shortname,progress,lastaccess:now-d*D/2}));
     case'core_calendar_get_action_events_by_timesort':return{events:ev.map(([cid,name,m,d],i)=>({id:i,name,activityname:name,modulename:m,instance:cid*100+(m==='assign'?2:1),timesort:Math.round(now+d*D),url:'#',course:{id:cid,fullname:C.find(c=>c[0]===cid)[1]}}))};
@@ -1069,6 +1136,9 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
     default:return{}}},
    suap:async path=>{await new Promise(r=>setTimeout(r,300));
     if(/meus-dados/.test(path))return{nome_usual:'Estudante Exemplo',matricula:'0025123456',vinculo:{curso:'Engenharia de Computação',situacao:'Matriculado'}};
+    if(/proximas-avaliacoes/.test(path)){const k=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+      return{count:4,next:null,previous:null,results:[{id:501,disciplina:'ENG.103 - Física I',tipo:'Prova',descricao:'Prova 2',data_avaliacao:k(5),nota_maxima:35},{id:502,disciplina:'ENG.103 - Física I',tipo:'Trabalho',descricao:'Relatório de laboratório',data_avaliacao:k(12),nota_maxima:15},
+        {id:503,disciplina:'ENG.102 - Química Geral',tipo:'Prova',descricao:'Prova 2',data_avaliacao:k(9),nota_maxima:40},{id:504,disciplina:'ENG.101 - Algoritmos e Programação',tipo:'Prova',descricao:'Prova prática',data_avaliacao:k(17),nota_maxima:30}]}}
     if(/periodos/.test(path))return[{ano_letivo:2025,periodo_letivo:1},{ano_letivo:2025,periodo_letivo:2},{ano_letivo:2026,periodo_letivo:1},{ano_letivo:2026,periodo_letivo:2}];
     const m=/boletim\/(\d+)\/(\d+)/.exec(path),k=+m[1]*2+(+m[2]),cur=k===2026*2+2;
     const D={4054:['Cálculo Diferencial e Integral I','Algoritmos e Programação','Química Geral','Física I','Inglês Instrumental','Metodologia Científica'],4052:['Cálculo II','Estruturas de Dados','Álgebra Linear','Física II','Circuitos Elétricos'],4053:['Cálculo III','Programação Orientada a Objetos','Probabilidade e Estatística','Sistemas Digitais','Física III'],4051:['Fundamentos de Matemática','Introdução à Engenharia','Desenho Técnico','Português Instrumental','Ética e Cidadania']}[k]||[];
