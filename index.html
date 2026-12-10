@@ -828,7 +828,16 @@ async function suapGet(path,retry=true){
   return r.json();
 }
 const pkey=p=>p.ano_letivo+'/'+p.periodo_letivo;
-async function boletim(k){if(!S.suap.bol[k])S.suap.bol[k]=await suapGet('/api/v2/minhas-informacoes/boletim/'+k+'/');return S.suap.bol[k]||[]}
+async function boletim(k){if(!S.suap.bol[k])S.suap.bol[k]=await suapGet('/api/v2/minhas-informacoes/boletim/'+k+'/');return normBol(Array.isArray(S.suap.bol[k])?S.suap.bol[k]:[])}
+/* o SUAP do IFMG pode mandar as notas sem a vírgula (51,7 chega como 517): detecta e divide por 10 */
+function normBol(l){
+  const v=[];l.forEach(x=>{[1,2,3,4].forEach(i=>v.push(num(etapa(x['nota_etapa_'+i]))));v.push(num(etapa(x.nota_avaliacao_final)),num(x.media_disciplina),num(x.media_final_disciplina))});
+  const g=v.filter(n=>n!=null);if(g.some(n=>n>100)&&g.every(n=>Number.isInteger(n)))S.suap.x10=true;
+  const fq=x=>{const f=num(x.percentual_carga_horaria_frequentada);return f!=null&&f>100?f/10:x.percentual_carga_horaria_frequentada};
+  if(!S.suap.x10)return l.map(x=>({...x,percentual_carga_horaria_frequentada:fq(x)}));
+  const d=e=>{if(e==null)return e;if(typeof e==='object')return{...e,nota:d(e.nota)};const n=num(e);return n==null?e:n/10};
+  return l.map(x=>{const y={...x,percentual_carga_horaria_frequentada:fq(x)};[1,2,3,4].forEach(i=>{if('nota_etapa_'+i in y)y['nota_etapa_'+i]=d(y['nota_etapa_'+i])});
+    y.nota_avaliacao_final=d(y.nota_avaliacao_final);y.media_disciplina=d(y.media_disciplina);y.media_final_disciplina=d(y.media_final_disciplina);return y})}
 const num=v=>{if(v==null||v==='')return null;const n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const fmtN=v=>{const n=num(v);return n==null?'–':n.toLocaleString('pt-BR',{maximumFractionDigits:1})};
 const etapa=x=>x==null?null:typeof x==='object'?x.nota:x;
