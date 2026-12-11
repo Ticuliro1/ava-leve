@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
 /* configurações: aplicadas antes de desenhar a página, para não piscar */
-const CFG_DEF={theme:'auto',acc:'violeta',custom:'#8c6dff',size:100,font:'nunito',bg:'cor',aula:60,contrast:false,motion:false,space:false,focus:false,start:'inicio'};
+const CFG_DEF={theme:'auto',acc:'violeta',custom:'#8c6dff',size:100,font:'nunito',bg:'cor',aula:60,plan:true,contrast:false,motion:false,space:false,focus:false,start:'inicio'};
 const ACCS={violeta:['#8c6dff','#5a3de6','Violeta'],azul:['#5b9dff','#2b5ce6','Azul'],turquesa:['#2ec4c4','#0e7f88','Turquesa'],verde:['#3fcf8e','#12804f','Verde'],rosa:['#ff6fb8','#c92c78','Rosa'],laranja:['#ffa24d','#c4520a','Laranja'],vermelho:['#ff6b6b','#c92f3e','Vermelho'],grafite:['#8a92a6','#454c5e','Grafite']};
 const FONTS={nunito:[null,'Nunito,ui-rounded,system-ui,sans-serif','Nunito','Arredondada (padrão)'],atkinson:['Atkinson+Hyperlegible:wght@400;700','"Atkinson Hyperlegible",system-ui,sans-serif','Atkinson Hyperlegible','Feita para baixa visão'],lexend:['Lexend:wght@400;600;700;800;900','Lexend,system-ui,sans-serif','Lexend','Leitura mais fluida'],sistema:[null,'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif','Do aparelho','A mesma do seu sistema']};
 function getCfg(){try{const v=JSON.parse(localStorage.getItem('avaleve.cfg')||'{}');return{...CFG_DEF,...(v&&typeof v==='object'?v:{})}}catch(e){return{...CFG_DEF}}}
@@ -355,6 +355,17 @@ body.incourse .dock{display:none}
 .cuf input[type=number]{width:110px;min-height:46px;padding:0 12px;border-radius:14px;border:2px solid transparent;background:var(--surf2);color:var(--ink);font-size:16px;font-weight:800;text-align:right}.cuf input[type=number]:focus{border-color:var(--v1);outline:none}
 .cac{display:flex;align-items:center;gap:8px}.cac b{color:var(--mute);font-size:14px}.cac input[type=number]{width:86px}.cuf input[type=number]{appearance:textfield;-moz-appearance:textfield}.cuf input::-webkit-inner-spin-button,.cuf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cuf .fq{margin:0 0 12px}
 .cuf .swt{border-bottom:1px solid var(--line)}
+.sph{padding:6px 16px}.sph .flsum{margin:10px 0 2px}.spn{font-size:14px;color:var(--mute);padding:10px 0 12px;border-top:1px solid var(--line)}.spn b{color:var(--ink)}
+.spr{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.sph>.spr:last-child,.sph>.spr:has(+.spn){border-bottom:0}
+.spr input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border-radius:50%;border:2.5px solid var(--v1);background:transparent;cursor:pointer;display:grid;place-items:center}
+.spr input:checked{background:linear-gradient(135deg,var(--v1),var(--v2));border-color:transparent}.spr input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(0,-1px) rotate(45deg)}
+.spr input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.spb{flex:1;min-width:0}.spb b{display:block;font-weight:900;line-height:1.3}.spb small{display:block;font-size:13px;line-height:1.35;margin-top:2px}
+.spr.done .spb b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.sptag{flex:none;font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;color:light-dark(#b35d00,#ffc070);background:color-mix(in srgb,#ff9f2e 18%,var(--surf))}
+.spd{padding:4px 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line)}.spd .spr:last-child{border-bottom:0}
+.cd .dots i.pl,.leg i.pl{background:transparent;box-shadow:inset 0 0 0 2px var(--v1)}
+.cd .ec.pl{--c:var(--v1);border-left-style:dashed}
 .fl{margin-top:8px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:12px;background:var(--surf2)}.fl b{font-weight:900}
 .fl.lv-ok{color:light-dark(#0b7d5c,#4fe0b3)}.fl.lv-warn{color:light-dark(#b35d00,#ffc070)}.fl.lv-bad{color:light-dark(#d23848,#ff8a94)}
 .flh{padding:16px;margin-bottom:10px}.flsum{font-weight:800;margin-bottom:6px}
@@ -738,13 +749,14 @@ function drawCfg(){const c=CFG,rad=(n,v,l,ex='')=>`<label><input type="radio" na
   <div>${sw('contrast','Alto contraste','Textos mais escuros e bordas visíveis')}${sw('space','Mais espaço no texto','Aumenta o espaço entre letras, palavras e linhas')}${sw('motion','Reduzir animações','Desliga movimentos e transições')}${sw('focus','Destacar o foco do teclado','Contorno grosso em quem está selecionado com Tab')}</div>
   <h3>Geral</h3>
   <span class="lab" id="cl-au">Duração de cada aula (para o limite de faltas)</span><div class="opts" role="radiogroup" aria-labelledby="cl-au">${rad('aula',60,'60 minutos')}${rad('aula',50,'50 minutos')}</div>
+  <div>${sw('plan','Plano de estudo automático','Monta sessões de revisão antes das provas e trabalhos da agenda e do SUAP')}</div>
   <label for="cf-start">Abrir o app em</label><select id="cf-start" name="start" class="sel cfgsel">${[['inicio','Início'],['prazos','Prazos'],['arquivos','Arquivos'],['notas','Notas']].map(([v,l])=>`<option value="${v}"${c.start===v?' selected':''}>${l}</option>`).join('')}</select>
   <span class="lab">Instalar no aparelho</span>${instHelp()}
   <div class="sha"><button type="button" class="btn ghost" data-act="cfgreset">Restaurar padrão</button><button type="button" class="btn" data-act="cfgclose">Pronto</button></div>`}
 function openCfg(){CFG=getCfg();drawCfg();$('#cfgd').showModal()}
 function cfgInput(e){const t=e.target,n=t.name;if(!n)return;
   if(n==='custom'){CFG.custom=t.value;CFG.acc='custom';saveCfg();if(e.type==='change'){drawCfg();$('#cfgf [name=custom]').focus()}else{const l=t.closest('.cust');l.classList.add('on');l.querySelector('span').style.background=t.value;$('#cfgf').querySelectorAll('[name=acc]').forEach(r=>r.checked=false)}return}
-  else if(t.type==='checkbox')CFG[n]=t.checked;
+  else if(t.type==='checkbox'){CFG[n]=t.checked;if(n==='plan'){saveCfg();refresh();return}}
   else if(n==='size'){CFG.size=+t.value;t.setAttribute('aria-valuetext',t.value+'%');$('#cfgf output').textContent=t.value+'%';saveCfg();return}
   else CFG[n]=n==='aula'?+t.value:t.value;
   saveCfg();if(n==='acc'){drawCfg();const x=$(`#cfgf [name=acc][value="${t.value}"]`);if(x)x.focus()}}
@@ -802,7 +814,7 @@ async function viewHome(){
     <button type="button" class="ib" data-act="search" aria-label="Buscar disciplina" title="Buscar">${ic('search')}</button><button type="button" class="ib" data-act="cfg" aria-label="Configurações" title="Configurações">${ic('gear')}</button><button type="button" class="ib" data-act="out" aria-label="Sair" title="Sair">${ic('out')}</button></header>
    <div class="sbox"${homeF.sbox||homeF.q?'':' hidden'}><input type="search" id="q" placeholder="Buscar disciplina" value="${esc(homeF.q)}" aria-label="Buscar disciplina"></div>
    <div class="tg">${hero}<div class="col">${cont}<div class="stats">${st('book','#9b7bff','#5a3de6','Disciplinas',S.courses.length)}${st('cal','#ff9a7a','#ff4f6d','Prazos 7 dias',wk)}${st('prog','#36d6b4','#10997f','Progresso',avg==null?'–':avg+'%')}</div></div></div>
-   ${homeInst()}${flHome()}
+   ${homeInst()}${planHome()}${flHome()}
    <div class="sh"><h2>Minhas disciplinas</h2><button type="button" class="chip${homeF.fav?' on':''}" data-act="fav" aria-pressed="${homeF.fav}">Favoritas</button>
     <select class="sel" id="sort" aria-label="Ordenar"><option value="recentes">Recentes</option><option value="az">A–Z</option><option value="prog">Menor progresso</option></select></div>
    <div class="tiles" id="cg"></div>
@@ -822,12 +834,52 @@ function drawCourses(){
     :`<div class="empty" style="grid-column:1/-1">${homeF.fav?'Toque na estrela de uma disciplina para guardá-la aqui.':'Nenhuma disciplina encontrada.'}</div>`;
 }
 
+/* ---------- plano de estudo automático ----------
+   Para cada prova ou trabalho dos próximos 21 dias, marca sessões de revisão antes (D-1, D-3, D-6; D-9 se a disciplina pede foco),
+   no máximo 2 por dia. As sessões não feitas andam para o dia de hoje até passar da prova. */
+const PL={key:()=>'avaleve.plano.'+(S.user&&S.user.userid)+'@'+S.site,
+  get(){if(S.demo)return S.plDemo||(S.plDemo={});try{const v=JSON.parse(localStorage.getItem(PL.key())||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}},
+  set(v){if(S.demo){S.plDemo=v;return}try{localStorage.setItem(PL.key(),JSON.stringify(v))}catch(e){toast('Não foi possível salvar neste navegador.')}}};
+function prioSet(){const m=getMeta()/100,out=[];let rows=SIT.rows;
+  if(!rows){const p=S.suap.periods&&S.suap.periods[0],bl=p&&S.suap.bol[pkey(p)];rows=[];if(Array.isArray(bl)){const l=normBol(bl),sc=bscale(l);rows=l.filter(isCur).map(x=>({name:dName(x).name,j:judge(sStat(x,m,sc),m)}))}}
+  rows.forEach(r=>{if(r.j&&(r.j.k==='s-warn'||r.j.k==='s-bad'))out.push(r.name)});return out}
+const STEPS={prova:[[1,'Revisão final','Refaça o que errou e releia o resumo'],[3,'Exercícios','Resolva questões parecidas com as da prova'],[6,'Rever a matéria','Releia as anotações e monte um resumo']],
+  trabalho:[[2,'Finalizar o trabalho','Revise e confira tudo o que foi pedido'],[5,'Começar o trabalho','Leia o enunciado e divida em partes']]};
+function studyPlan(){if(!CFG.plan||!S.loaded)return[];
+  const today=ymd(new Date()),t0=pd(today),seen=new Set(),pr=prioSet(),done=PL.get(),cnt={},out=[];
+  const items=[...AG.list().map(ownItem),...suapItems()].filter(e=>STEPS[e.type]&&e.date>=today&&(pd(e.date)-t0)/864e5<=21)
+    .map(e=>({...e,disc:e.disc||(e.course?plain(e.course.fullname):'')})).filter(e=>{const k=normN(e.disc)+e.date+e.type;if(seen.has(k))return false;seen.add(k);return true})
+    .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  for(const e of items){const hot=!!e.disc&&pr.some(n=>sameC(n,e.disc)),ex=pd(e.date);
+    const st=STEPS[e.type].concat(hot&&e.type==='prova'?[[9,'Começar cedo','Liste o conteúdo e o que você ainda não domina']]:[]);
+    for(const [off,title,tip] of st){const id=e.id+':'+off,dn=done[id];
+      const d=new Date(ex);d.setDate(d.getDate()-off);
+      const cands=[0,-1,-2,1,2].map(k=>{const x=new Date(d);x.setDate(x.getDate()+k);return x}).filter(x=>x>=t0&&x<ex);
+      const pick=dn&&dn<today?null:cands.find(x=>(cnt[ymd(x)]||0)<2);if(!pick)continue;
+      const k=ymd(pick);cnt[k]=(cnt[k]||0)+1;
+      out.push({id,date:k,title,tip,exam:nm(e),disc:e.disc,type:e.type,examDate:e.date,hot,min:off<=1||hot?50:25,done:!!dn})}}
+  return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.done-b.done)}
+const DIAL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],dExam=k=>{const n=Math.round((pd(k)-pd(ymd(new Date())))/864e5),d=pd(k);return '('+(n===0?'hoje':n===1?'amanhã':DIAL[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()])+')'};
+const dName2=k=>{const n=Math.round((pd(k)-pd(ymd(new Date())))/864e5),d=pd(k);return n===0?'Hoje':n===1?'Amanhã':DIA[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()]};
+function planRow(s){return '<label class="spr'+(s.done?' done':'')+'"><input type="checkbox" data-pl="'+esc(s.id)+'"'+(s.done?' checked':'')+' aria-label="'+esc(s.title+' de '+(s.disc||s.exam))+': feito"><span class="spb"><b>'+esc(s.title)+(s.disc?' · '+esc(s.disc):'')+'</b><small>'+esc(s.tip)+'</small><small>'+(s.type==='prova'?'Para a ':'Para o ')+esc(s.exam)+' '+dExam(s.examDate)+' · '+s.min+' min</small></span>'+(s.hot?'<span class="sptag">Foco</span>':'')+'</label>'}
+function planHome(){if(!CFG.plan)return'';const P=studyPlan();if(!P.length)return'';const today=ymd(new Date()),td=P.filter(x=>x.date===today),left=td.filter(x=>!x.done).length,nx=P.find(x=>x.date>today&&!x.done);
+  return '<div id="plhome"><div class="sh"><h2>Estudar hoje</h2><a href="#prazos" data-plan="1">Ver plano</a></div><div class="card sph">'+(td.length?'<p class="flsum">'+(left?left+(left>1?' sessões':' sessão')+' para hoje':'Tudo feito por hoje. Boa!')+'</p>'+td.map(planRow).join(''):'<p class="flsum">Hoje está livre de revisões.</p>')+
+    (nx?'<p class="spn">Próxima: <b>'+esc(nx.title)+'</b>'+(nx.disc?' de '+esc(nx.disc):'')+', '+dName2(nx.date).toLowerCase()+'.</p>':'')+'</div></div>'}
+function planDue(P){if(!CFG.plan)return'';if(!P.length)return'<div class="sh" id="plano"><h2>Plano de estudo</h2></div><div class="empty">Sem provas ou trabalhos nas próximas três semanas. Quando você adicionar um, as revisões aparecem aqui.</div>';
+  const by={};P.forEach(x=>{(by[x.date]=by[x.date]||[]).push(x)});
+  return '<div class="sh" id="plano"><h2>Plano de estudo</h2></div><p class="note" style="margin:-6px 0 6px">Revisões montadas a partir das suas provas e trabalhos. Marque o que fizer; o que ficar para trás passa para o dia seguinte.</p>'+
+    Object.keys(by).sort().slice(0,10).map(k=>'<div class="gl">'+dName2(k)+'</div><div class="card sph">'+by[k].map(planRow).join('')+'</div>').join('')}
+function planToggle(id,on){const d=PL.get();if(on)d[id]=ymd(new Date());else delete d[id];PL.set(d);const y=scrollY;
+  if(location.hash==='#prazos')drawDue();else{const h=$('#plhome');if(h)h.outerHTML=planHome()||'<div id="plhome"></div>'}
+  scrollTo(0,y);const c=$('[data-pl="'+CSS.escape(id)+'"]');if(c)c.focus();if(on)toast('Sessão marcada como feita.',{label:'Desfazer',fn:()=>planToggle(id,false)})}
 /* ---------- prazos e agenda ---------- */
 const due={sel:null,m:null,moving:null};
-async function viewDue(){V.innerHTML=skel(2);await ensureBase();if(!due.sel){due.sel=ymd(new Date());due.m=monthOf(due.sel)}drawDue();loadSuapAv()}
+async function viewDue(){V.innerHTML=skel(2);await ensureBase();if(!due.sel){due.sel=ymd(new Date());due.m=monthOf(due.sel)}drawDue();
+  if(due.toPlan){await loadSuapAv();due.toPlan=false;const p=$('#plano');if(p)p.scrollIntoView({block:'start'})}else loadSuapAv()}
 function drawDue(){
   if(location.hash!=='#prazos')return;
   const by={};allItems().forEach(e=>{const k=dayOf(e);(by[k]=by[k]||[]).push(e)});
+  const PS=studyPlan(),pby={};PS.forEach(x=>{(pby[x.date]=pby[x.date]||[]).push(x)});
   const today=ymd(new Date()),sel=pd(due.sel),cnt=n=>n?', '+n+' evento'+(n>1?'s':''):'';
   const w0=new Date(sel);w0.setDate(sel.getDate()-sel.getDay());
   const wk=[0,1,2,3,4,5,6].map(i=>{const d=new Date(w0);d.setDate(w0.getDate()+i);return d});
@@ -839,7 +891,7 @@ function drawDue(){
   const ml=m0.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
   const grid=Array.from({length:nc},(_,i)=>{const d=new Date(g0);d.setDate(g0.getDate()+i);const k=ymd(d),l=by[k]||[];
     return `<div class="cd${d.getMonth()!==m0.getMonth()?' out':''}${k===today?' today':''}${k===due.sel?' pick':''}" data-day="${k}"><button type="button" class="n" data-day="${k}" aria-label="${fmtLong(d)}${cnt(l.length)}" aria-pressed="${k===due.sel}">${d.getDate()}</button>
-    <span class="dots">${l.slice(0,4).map(e=>`<i style="--c:${colOf(e)}"></i>`).join('')}</span>${l.slice(0,2).map(e=>`<span class="ec" style="--c:${colOf(e)}"${e.own?` draggable="true" data-ev="${esc(e.id)}"`:''} title="${esc(nm(e))}">${esc(nm(e))}</span>`).join('')}${l.length>2?`<span class="more">+${l.length-2} mais</span>`:''}</div>`}).join('');
+    <span class="dots">${l.slice(0,4).map(e=>`<i style="--c:${colOf(e)}"></i>`).join('')}${pby[k]?'<i class="pl"></i>':''}</span>${pby[k]&&l.length<2?`<span class="ec pl">Estudar${pby[k].length>1?' ×'+pby[k].length:''}</span>`:''}${l.slice(0,2).map(e=>`<span class="ec" style="--c:${colOf(e)}"${e.own?` draggable="true" data-ev="${esc(e.id)}"`:''} title="${esc(nm(e))}">${esc(nm(e))}</span>`).join('')}${l.length>2?`<span class="more">+${l.length-2} mais</span>`:''}</div>`}).join('');
   const mv=due.moving&&AG.list().find(o=>o.id===due.moving);if(!mv)due.moving=null;
   const dl=by[due.sel]||[],ev=upcoming();
   const groups=[['Hoje',e=>dayOf(e)<=today],['Amanhã',e=>{const n=(pd(dayOf(e))-pd(today))/864e5;return n===1}],['Próximos 7 dias',e=>{const n=(pd(dayOf(e))-pd(today))/864e5;return n>1&&n<=7}],['Mais adiante',e=>(pd(dayOf(e))-pd(today))/864e5>7]];
@@ -850,11 +902,12 @@ function drawDue(){
     <small style="display:block">${nW?nW+' evento'+(nW>1?'s':'')+' nesta semana':'Nada marcado nesta semana'}</small><div class="wr">${strip}</div></div>
    <section class="calc card${mv?' moving':''}" aria-label="Calendário do mês"><div class="calh"><b>${ml[0].toUpperCase()+ml.slice(1)}</b><button type="button" class="chip" data-cal="0">Hoje</button><button type="button" class="ib sm" data-cal="-1" aria-label="Mês anterior">${ic('back')}</button><button type="button" class="ib sm" data-cal="1" aria-label="Próximo mês">${ic('chev')}</button></div>
     <div class="calg">${DIA.map(d=>`<span class="dn" aria-hidden="true">${d[0]}</span>`).join('')}${grid}</div>
-    <div class="leg">${Object.values(TY).map(t=>`<span style="--c:${t.c}"><i></i>${t.l}</span>`).join('')}<span style="--c:${AVAC}"><i></i>Atividade do AVA</span>${S.suap.av&&S.suap.av.length?`<span style="--c:${SUAPC}"><i></i>Avaliação do SUAP</span>`:''}</div></section>
+    <div class="leg">${Object.values(TY).map(t=>`<span style="--c:${t.c}"><i></i>${t.l}</span>`).join('')}<span style="--c:${AVAC}"><i></i>Atividade do AVA</span>${S.suap.av&&S.suap.av.length?`<span style="--c:${SUAPC}"><i></i>Avaliação do SUAP</span>`:''}${PS.length?'<span><i class="pl"></i>Estudo</span>':''}</div></section>
    <section class="dayp" aria-live="polite"><div class="dayh"><b>${fmtLong(sel)}</b><button type="button" class="btn sm" data-add="${due.sel}">${ic('plus').replace('<svg','<svg width="18" height="18"')} Adicionar</button></div>
-    ${dl.length?`<div class="list">${dl.map(e=>dueCard(e,true)).join('')}</div>`:'<div class="empty">Nada marcado neste dia. Use “Adicionar” para marcar uma prova, trabalho ou lembrete.</div>'}</section>
+    ${pby[due.sel]?`<div class="sph spd"><small class="gl" style="margin:0 0 4px;display:block">Estudar neste dia</small>${pby[due.sel].map(planRow).join('')}</div>`:''}
+    ${dl.length?`<div class="list">${dl.map(e=>dueCard(e,true)).join('')}</div>`:pby[due.sel]?'':'<div class="empty">Nada marcado neste dia. Use “Adicionar” para marcar uma prova, trabalho ou lembrete.</div>'}</section>
    <div class="sh"><h2>Próximos</h2></div>
-   ${ev.length?groups.map(([l,f])=>{const g=ev.filter(f);return g.length?`<div class="gl">${l}</div><div class="list">${g.map(e=>dueCard(e,true)).join('')}</div>`:''}).join(''):'<div class="empty">Nenhum prazo à vista. Toque em + para adicionar suas provas e trabalhos.</div>'}</div>`;
+   ${ev.length?groups.map(([l,f])=>{const g=ev.filter(f);return g.length?`<div class="gl">${l}</div><div class="list">${g.map(e=>dueCard(e,true)).join('')}</div>`:''}).join(''):'<div class="empty">Nenhum prazo à vista. Toque em + para adicionar suas provas e trabalhos.</div>'}${planDue(PS)}</div>`;
 }
 function refresh(){const h=location.hash.slice(1)||'inicio';if(h==='prazos')drawDue();else if(h==='inicio')viewHome().catch(()=>{});else if(h==='notas'&&gTab==='sit'&&SIT.its)renderSit()}
 function pickDay(k){due.sel=k;due.m=monthOf(k);drawDue()}
@@ -1005,7 +1058,7 @@ function renderSit(){
   bl.forEach(x=>{const n=dName(x),c=S.courses.find(c=>!used.has(c.id)&&sameC(c.fullname,n.name));if(c)used.add(c.id);rows.push({name:n.name,su:sStat(x,m,sc),av:c?ct.get(c.id):null,c,raw:x})});
   S.courses.filter(c=>!used.has(c.id)).forEach(c=>rows.push({name:c.fullname,av:ct.get(c.id),c}));
   rows.forEach(r=>{r.pl=planOf(r,m);r.p=r.pl&&r.pl.main?r.pl:r.su&&(r.su.kn||!r.av)?r.su:r.av||r.su;r.j=judge(r.p,m);if(r.su&&r.su.f!=null&&r.su.f<75){r.lowf=true;r.j.s+=2;if(r.j.k!=='s-bad')r.j={k:'s-warn',l:'Frequência baixa',s:r.j.s}}});
-  rows.sort((a,b)=>b.j.s-a.j.s);
+  rows.sort((a,b)=>b.j.s-a.j.s);SIT.rows=rows;
   const nk=k=>rows.filter(r=>r.j.k===k).length,ev=upcoming();
   const cnt=(c,l,n)=>n?`<span class="cnt" style="--c:${c}"><i></i>${n} ${l}</span>`:'';
   const vs=S.courses.map(c=>{const st=ct.get(c.id);if(!st)return null;let you=st.cur,tu=st.avg;
@@ -1371,8 +1424,9 @@ V.addEventListener('input',e=>{const t=e.target;
   if(t.closest('#cuf'))cursoInput(e);
   if(t.id==='fq'){fileF.q=t.value;fileF.lim=120;drawFiles()}
   if(t.id==='cq'){const q=t.value.trim().toLowerCase();V.querySelectorAll('details.sec').forEach(d=>{let any=false;d.querySelectorAll('[data-s]').forEach(li=>{const ok=!q||li.dataset.s.includes(q);li.hidden=!ok;any=any||ok});d.hidden=!!q&&!any;if(q&&any)d.open=true})}});
-V.addEventListener('change',e=>{if(e.target.id==='sort'){homeF.sort=e.target.value;drawCourses()}if(e.target.closest('#cuf'))cursoInput(e)});
+V.addEventListener('change',e=>{if(e.target.dataset.pl){planToggle(e.target.dataset.pl,e.target.checked);return}if(e.target.id==='sort'){homeF.sort=e.target.value;drawCourses()}if(e.target.closest('#cuf'))cursoInput(e)});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-day],[data-ev]');if(!t)return;const act=t.dataset.act;
+  if(t.dataset.plan)due.toPlan=true;
   if(act==='cfg'){openCfg();return}if(act==='install'){doInstall();return}if(act==='noinst'){try{localStorage.setItem('avaleve.noinst','1')}catch(e){}t.closest('.inst').remove();return}if(act==='cfgclose'){$('#cfgd').close();return}if(act==='cfgreset'){CFG={...CFG_DEF};saveCfg();drawCfg();toast('Configurações restauradas.');return}
   if(!$('#login').hidden)return;
   if(t.dataset.gt2)gTab=t.dataset.gt2;
