@@ -302,7 +302,7 @@ button.due{border:0;font:inherit;text-align:left;width:100%;cursor:pointer}
 /* notas: SUAP */
 .seg{display:flex;padding:6px;border-radius:999px;background:var(--surf);box-shadow:var(--sh);margin-bottom:22px;max-width:480px}
 .seg button{flex:1;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mute);font-weight:900;font-size:15px;cursor:pointer}
-.seg button.on{background:linear-gradient(135deg,var(--v1),var(--v2));color:#fff;box-shadow:0 10px 20px -10px var(--glow)}
+.seg{overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:1 0 auto;padding:0 10px;white-space:nowrap}@media(max-width:420px){.seg button{font-size:14px;padding:0 8px}}.seg button.on{background:linear-gradient(135deg,var(--v1),var(--v2));color:#fff;box-shadow:0 10px 20px -10px var(--glow)}
 .stu{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:20px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#4d8fff,#2b5ce6 70%,#3b3fd6);box-shadow:0 22px 40px -20px rgba(43,92,230,.75)}
 .stu .badge{background:rgba(255,255,255,.22);color:#fff}
 .stu .db b{font-size:19px;font-weight:900}.stu .db small{color:rgba(255,255,255,.85)}
@@ -339,6 +339,22 @@ body.incourse .dock{display:none}
 .inst .btn{min-height:44px;padding:0 16px;font-size:15px}
 .instc{margin-top:6px;padding:14px 16px;border-radius:18px;background:var(--surf2);font-size:14px}.instc b{display:block;margin-bottom:4px}
 /* faltas */
+.cprog{padding:20px}.cprog>small{display:block}.cpn{display:block;font-size:48px;font-weight:900;line-height:1.05;margin:4px 0 2px}
+.cmeter{display:flex;gap:2px;height:12px;margin-top:16px;border-radius:9px;background:var(--line);overflow:hidden}.cmeter i{display:block;height:100%;background:linear-gradient(90deg,var(--v1),var(--v2))}.cmeter i:first-child{border-radius:9px 0 0 9px}.cmeter i.c2{background:color-mix(in srgb,var(--v1) 38%,var(--surf2))}
+.clg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}.clg span{display:inline-flex;align-items:center;gap:6px}.clg i{width:10px;height:10px;border-radius:3px;background:var(--v2)}.clg i.c2{background:color-mix(in srgb,var(--v1) 38%,var(--surf2))}.clg i.c3{background:var(--line)}
+.cpt{margin-top:12px;font-size:14px}
+.credo{padding:6px 16px}.credo>div{padding:10px 0;border-bottom:1px solid var(--line)}.credo>div:last-child{border-bottom:0}.credo small{display:block;font-size:13px}
+.cch{padding:18px}.cchh{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:10px}.cchh small{display:block;font-size:13px}.cchh b{font-size:26px;font-weight:900}.cchh .cup{color:light-dark(#0b7d5c,#4fe0b3)}.cchh .cdn{color:light-dark(#d23848,#ff8a94)}
+.cplot{position:relative;margin:0 -4px;border-radius:12px}.cplot svg{display:block;overflow:visible;touch-action:pan-y}
+.cg{stroke:var(--line);stroke-width:1}.ct{fill:var(--mute);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}.ct.cl{font-size:11px}
+.cref{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}.cln{fill:none;stroke:light-dark(var(--v2),var(--v1));stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ca{fill:light-dark(var(--v2),var(--v1));opacity:.1}
+.cx{stroke:var(--mute);stroke-width:1}.cdot{fill:light-dark(var(--v2),var(--v1));stroke:var(--surf);stroke-width:2}.cdot.on{r:6.5}.cv{fill:var(--ink);font-size:14px;font-weight:900}
+.ctip{position:absolute;z-index:2;pointer-events:none;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--surf);font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}.ctip b,.ctip span,.ctip small{display:block}.ctip small{color:inherit;opacity:.75;font-size:12px}
+.ctab{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums}.ctab th{text-align:left;font-size:12px;color:var(--mute);font-weight:800;padding:6px 4px;border-bottom:1px solid var(--line)}.ctab td{padding:8px 4px;border-bottom:1px solid var(--line)}.ctab tr:last-child td{border-bottom:0}.ctab th:not(:first-child),.ctab td:not(:first-child){text-align:right}
+.cuf{padding:6px 18px}.cun{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.cun>span{flex:1 1 180px}.cun>span small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.cuf input[type=number]{width:110px;min-height:46px;padding:0 12px;border-radius:14px;border:2px solid transparent;background:var(--surf2);color:var(--ink);font-size:16px;font-weight:800;text-align:right}.cuf input[type=number]:focus{border-color:var(--v1);outline:none}
+.cac{display:flex;align-items:center;gap:8px}.cac b{color:var(--mute);font-size:14px}.cac input[type=number]{width:86px}.cuf input[type=number]{appearance:textfield;-moz-appearance:textfield}.cuf input::-webkit-inner-spin-button,.cuf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cuf .fq{margin:0 0 12px}
+.cuf .swt{border-bottom:1px solid var(--line)}
 .fl{margin-top:8px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:12px;background:var(--surf2)}.fl b{font-weight:900}
 .fl.lv-ok{color:light-dark(#0b7d5c,#4fe0b3)}.fl.lv-warn{color:light-dark(#b35d00,#ffc070)}.fl.lv-bad{color:light-dark(#d23848,#ff8a94)}
 .flh{padding:16px;margin-bottom:10px}.flsum{font-weight:800;margin-bottom:6px}
@@ -931,10 +947,10 @@ let gTab='sit';
 async function viewGrades(){
   V.innerHTML=skel(2);await ensureBase();
   const tb=(k,l)=>`<button type="button" role="tab" data-gt="${k}" class="${gTab===k?'on':''}" aria-selected="${gTab===k}">${l}</button>`;
-  V.innerHTML=`<div class="page">${head('Notas')}<div class="seg" role="tablist">${tb('sit','Situação')}${tb('suap','Boletim')}${tb('ava','Atividades')}</div><div id="gv"></div></div>`;
+  V.innerHTML=`<div class="page">${head('Notas')}<div class="seg" role="tablist">${tb('sit','Situação')}${tb('suap','Boletim')}${tb('curso','Curso')}${tb('ava','Atividades')}</div><div id="gv"></div></div>`;
   return drawG();
 }
-const drawG=()=>gTab==='sit'?drawSit():gTab==='suap'?drawSuap():drawAvaGrades();
+const drawG=()=>gTab==='sit'?drawSit():gTab==='suap'?drawSuap():gTab==='curso'?drawCurso():drawAvaGrades();
 /* notas de cada atividade do AVA */
 const pAvg=(v,min,max)=>{if(v==null)return null;const t=String(v).trim();if(!t||t==='-')return null;const n=num(t.replace(/\s|%/g,''));if(n==null)return null;return t.includes('%')?n/100:max>min?(n-min)/(max-min):null};
 function parseItem(i){const max=num(i.grademax),min=num(i.grademin)||0,raw=num(i.graderaw),ok=max!=null&&max>min;
@@ -1069,7 +1085,7 @@ async function suapLogin(u,pw){
   throw new Error('Resposta inesperada do SUAP.');
 }
 const saveSuap=()=>{const t=S.suap.tok;if(t&&!S.demo)sstore.set(t,S.suap.keep)};
-function suapOut(msg){sstore.del();S.suap={bol:{}};if(msg)toast(msg);if(location.hash==='#notas')drawSuap()}
+function suapOut(msg){sstore.del();S.suap={bol:{}};if(msg)toast(msg);if(location.hash==='#notas')drawG()}
 async function suapGet(path,retry=true){
   if(S.demo)return DEMO.suap(path);
   try{const j=await suapNet(path,retry);OFF.put('suap',path,j);return j}catch(e){if(!e.net)throw e;const c=OFF.get('suap',path);if(c){setOff(c.t);return c.d}throw e}}
@@ -1182,6 +1198,88 @@ async function drawBol(){
     try{out.push([p,await boletim(pkey(p))])}catch(e){if(e.code==='suapexpired')return;out.push([p,[]])}}
   if(S.suap.sel==='todos'&&$('#sbol'))B.innerHTML=out.map(([p,l])=>`<div class="sh"><h2>${esc(p.ano_letivo)}.${esc(p.periodo_letivo)}</h2></div>${bolBlock(l)}`).join('');
 }
+/* ---------- curso: progresso até a formatura e evolução das médias (boletins do SUAP) ---------- */
+const CUR={k:()=>'avaleve.curso.'+((S.suap.me&&S.suap.me.matricula)||'x'),get(){try{const v=JSON.parse(localStorage.getItem(CUR.k())||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}},set(v){try{localStorage.setItem(CUR.k(),JSON.stringify(v))}catch(e){}}};
+const isOk=x=>/aprov|dispens/i.test(x.situacao||'');
+const fmtH=h=>Math.round(h).toLocaleString('pt-BR')+' h';
+function cursoStats(out){
+  const per=out.slice().reverse().map(([p,l])=>{const ms=l.map(media).filter(n=>n!=null),sc=bscale(l),ok=l.filter(isOk),cu=l.filter(isCur);
+    return{lab:p.ano_letivo+'.'+p.periodo_letivo,l,sc,avg:ms.length?ms.reduce((a,n)=>a+n,0)/ms.length:null,apr:ok.length,rep:l.filter(x=>/reprov|retido/i.test(x.situacao||'')).length,cur:cu.length,n:l.length,
+      ch:ok.reduce((a,x)=>a+(num(x.carga_horaria)||0),0),chCur:cu.reduce((a,x)=>a+(num(x.carga_horaria)||0),0)}});
+  const SC=per.some(p=>p.avg!=null&&p.sc===100)?100:10;per.forEach(p=>{p.v=p.avg==null?null:p.avg*SC/p.sc});
+  let wn=0,wd=0;per.forEach(p=>p.l.forEach(x=>{const m=media(x),h=num(x.carga_horaria)||1;if(m!=null&&!isCur(x)){wn+=m*SC/p.sc*h;wd+=h}}));
+  const okN=new Set();per.forEach(p=>p.l.filter(isOk).forEach(x=>okN.add(normN(dName(x).name))));
+  const redo=[];per.forEach(p=>p.l.filter(x=>/reprov|retido/i.test(x.situacao||'')).forEach(x=>{const n=dName(x).name;if(!okN.has(normN(n))&&!redo.some(r=>normN(r.n)===normN(n)))redo.push({n,lab:p.lab,cur:per.some(q=>q.l.some(y=>isCur(y)&&normN(dName(y).name)===normN(n)))})}));
+  const done=per.filter(p=>p.n&&!p.cur&&p.ch>0);
+  return{per,SC,w:wd?wn/wd:null,ch:per.reduce((a,p)=>a+p.ch,0),chCur:per.reduce((a,p)=>a+p.chCur,0),apr:per.reduce((a,p)=>a+p.apr,0),cur:per.reduce((a,p)=>a+p.cur,0),redo,rate:done.length?done.reduce((a,p)=>a+p.ch,0)/done.length:null}}
+function cursoChart(el,C){
+  const pts=C.per.filter(p=>p.v!=null);el.innerHTML='';if(!pts.length){el.innerHTML='<div class="empty">As médias aparecem aqui quando o primeiro período fechar.</div>';return}
+  const W=Math.max(260,el.clientWidth),H=Math.round(Math.min(260,Math.max(190,W*.42))),L=34,R=46,T=18,B=30,pw=W-L-R,ph=H-T-B,SC=C.SC;
+  const X=i=>L+(pts.length===1?pw/2:pw*i/(pts.length-1)),Y=v=>T+ph*(1-v/SC),step=SC/5,ref=SC*.6,f=v=>fmtN(v);
+  let g='';for(let t=0;t<=SC+1e-9;t+=step)g+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" class="cg"/><text x="'+(L-8)+'" y="'+(Y(t)+4)+'" class="ct" text-anchor="end">'+f(t)+'</text>';
+  const every=Math.ceil(pts.length/Math.max(2,Math.floor(pw/64)));
+  pts.forEach((p,i)=>{if(i%every===0||i===pts.length-1)g+='<text x="'+X(i)+'" y="'+(H-8)+'" class="ct" text-anchor="middle">'+esc(p.lab)+'</text>'});
+  const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+  const area=pts.length>1?line+' L'+X(pts.length-1)+' '+Y(0)+' L'+X(0)+' '+Y(0)+'Z':'';
+  const last=pts[pts.length-1];
+  el.innerHTML='<svg width="'+W+'" height="'+H+'" role="img" aria-label="Média por período: '+esc(pts.map(p=>p.lab+' '+f(p.v)).join(', '))+'">'+g+
+    '<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(ref)+'" y2="'+Y(ref)+'" class="cref"/><text x="'+(L+6)+'" y="'+(pts[0].v>=ref?Y(ref)+15:Y(ref)-7)+'" class="ct cl">Aprovação '+f(ref)+'</text>'+
+    (area?'<path d="'+area+'" class="ca"/><path d="'+line+'" class="cln"/>':'')+'<line class="cx" y1="'+T+'" y2="'+(T+ph)+'" x1="0" x2="0" visibility="hidden"/>'+
+    pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="'+(i===pts.length-1?5:4.5)+'" class="cdot" data-i="'+i+'"/>').join('')+
+    '<text x="'+(X(pts.length-1)+10)+'" y="'+(Y(last.v)+5)+'" class="cv">'+f(last.v)+'</text></svg><div class="ctip" hidden></div>';
+  const svg=el.querySelector('svg'),tip=el.querySelector('.ctip'),cx=el.querySelector('.cx');let cur=-1;
+  const show=i=>{cur=i;if(i<0){tip.hidden=true;cx.setAttribute('visibility','hidden');el.querySelectorAll('.cdot').forEach(d=>d.classList.remove('on'));return}
+    const p=pts[i];cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.setAttribute('visibility','visible');el.querySelectorAll('.cdot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));
+    tip.innerHTML='<b>'+esc(p.lab)+'</b><span>Média '+f(p.v)+'</span><small>'+p.apr+' de '+p.n+' aprovada'+(p.n===1?'':'s')+' · '+fmtH(p.ch)+'</small>';tip.hidden=false;
+    const tw=tip.offsetWidth,x=Math.min(W-tw-4,Math.max(4,X(i)-tw/2)),y=Y(p.v)-tip.offsetHeight-14;tip.style.left=x+'px';tip.style.top=(y<2?Y(p.v)+14:y)+'px'};
+  const near=e=>{const r=svg.getBoundingClientRect(),z=r.width/W,x=(e.clientX-r.left)/z;let b=0;pts.forEach((p,i)=>{if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i});return b};
+  svg.addEventListener('pointermove',e=>show(near(e)));svg.addEventListener('pointerdown',e=>show(near(e)));el.addEventListener('pointerleave',()=>show(-1));
+  el.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(Math.max(0,Math.min(pts.length-1,(cur<0?pts.length:cur)+(e.key==='ArrowRight'?1:-1))))}else if(e.key==='Escape')show(-1)};
+  el.onblur=()=>show(-1)}
+let curRO=null;
+async function drawCurso(){
+  const G=$('#gv');if(!G||gTab!=='curso')return;
+  if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};
+  if(!S.suap.tok){G.innerHTML=suapForm();return}
+  G.innerHTML='<div class="skel"></div>';
+  try{await suapBase();const ps=S.suap.periods,out=[];
+    for(const [i,p] of ps.entries()){if(gTab!=='curso'||!$('#gv'))return;if(i&&!S.suap.bol[pkey(p)])G.innerHTML='<div class="card" style="padding:22px"><b>Lendo boletins…</b><small style="display:block">'+i+' de '+ps.length+' períodos</small></div>';
+      try{out.push([p,await boletim(pkey(p))])}catch(e){if(e.code==='suapexpired')return;out.push([p,[]])}}
+    if(gTab!=='curso'||!$('#gv'))return;renderCurso(cursoStats(out))
+  }catch(e){if(e.code==='suapexpired')return;G.innerHTML='<div class="err" id="serr2"></div>';showErr($('#serr2'),e)}}
+const cuPct=x=>Math.round(x*100)+'%';
+function cursoTop(C,U,v){const tot=num(U.ch),pDone=tot?Math.min(1,C.ch/tot):null,pCur=tot?Math.min(1-pDone,C.chCur/tot):null,left=tot?Math.max(0,tot-C.ch-C.chCur):null,perLeft=left&&C.rate?Math.ceil(left/C.rate):null;
+  return '<div class="cprog card"><small>Progresso no curso'+(v.curso?' · '+esc(v.curso):'')+'</small><b class="cpn">'+(pDone==null?fmtH(C.ch):cuPct(pDone))+'</b><small>'+(pDone==null?'aprovados em disciplinas até agora':'da carga horária concluída · '+fmtH(C.ch)+' de '+fmtH(tot))+'</small>'+
+    (tot?'<div class="cmeter" role="img" aria-label="'+cuPct(pDone)+' concluído, '+cuPct(pCur)+' em curso"><i style="width:'+pDone*100+'%"></i>'+(pCur>0?'<i class="c2" style="width:'+pCur*100+'%"></i>':'')+'</div>'+
+      '<div class="clg"><span><i></i>Concluída '+fmtH(C.ch)+'</span>'+(C.chCur?'<span><i class="c2"></i>Em curso '+fmtH(C.chCur)+'</span>':'')+'<span><i class="c3"></i>Falta '+fmtH(left)+'</span></div>'+
+      (left===0?'<p class="cpt">Com as disciplinas de agora você completa a carga horária. Confira os outros requisitos abaixo.</p>':perLeft?'<p class="cpt">No seu ritmo médio de '+fmtH(C.rate)+' por período, faltam cerca de <b>'+perLeft+' período'+(perLeft>1?'s':'')+'</b>'+(C.chCur?' depois deste':'')+'.</p>':'')
+     :'<p class="cpt">Informe a carga horária total das disciplinas do seu curso em <b>Outros requisitos</b>, abaixo, para ver a porcentagem e quantos períodos faltam.</p>')+'</div>'}
+const cuAc=U=>num(U.acn)>0?'<div class="fq"><div class="bar"><i style="width:'+Math.min(100,(num(U.acd)||0)/num(U.acn)*100)+'%"></i></div><b>'+Math.round(Math.min(1,(num(U.acd)||0)/num(U.acn))*100)+'%</b></div>':'';
+function renderCurso(C){
+  const G=$('#gv');if(!G)return;S.curso=C;const U=CUR.get(),tot=num(U.ch),me=S.suap.me||{},v=me.vinculo||{};
+  const ira=num(pick(me,['ira','coeficiente_rendimento','cr','indice_rendimento'])??pick(v,['ira','coeficiente_rendimento','cr','indice_rendimento']));
+  const st=(k,a,b,l,val)=>'<div class="stat card"><div class="si" style="--a:'+a+';--b:'+b+'">'+ic(k)+'</div><small>'+l+'</small><b>'+val+'</b></div>';
+  const vs=C.per.filter(p=>p.v!=null),dl=vs.length>1?vs[vs.length-1].v-vs[vs.length-2].v:null;
+  G.innerHTML='<div id="cutop">'+cursoTop(C,U,v)+'</div>'+
+    '<div class="stats" style="margin-top:14px">'+st('assign','#36d6b4','#10997f','Aprovadas',C.apr)+st('book','#9b7bff','#5a3de6','Cursando',C.cur)+st('list','#ff9a7a','#ff4f6d','Para refazer',C.redo.length)+'</div>'+
+    (C.redo.length?'<div class="sh"><h2>Para refazer</h2></div><div class="card credo">'+C.redo.map(r=>'<div><b>'+esc(r.n)+'</b><small>'+(r.cur?'cursando de novo agora':'reprovada em '+esc(r.lab))+'</small></div>').join('')+'</div>':'')+
+    '<div class="sh"><h2>Evolução das médias</h2></div><div class="card cch"><div class="cchh"><div><small>Média do curso, ponderada pela carga horária</small><b>'+(C.w==null?'–':fmtN(C.w))+'</b></div>'+
+      (dl!=null?'<div><small>Último período, em relação ao anterior</small><b class="'+(dl>=0?'cup':'cdn')+'">'+(dl>=0?'▲ ':'▼ ')+fmtN(Math.abs(dl))+'</b></div>':'')+(ira!=null?'<div><small>IRA no SUAP</small><b>'+fmtN(ira)+'</b></div>':'')+'</div>'+
+      '<div class="cplot" tabindex="0" aria-label="Gráfico da média por período. Use as setas para ver cada período."></div>'+
+      (C.per.some(p=>p.n)?'<table class="ctab"><thead><tr><th>Período</th><th>Média</th><th>Aprovadas</th><th>Carga</th></tr></thead><tbody>'+C.per.filter(p=>p.n).map(p=>'<tr><td>'+esc(p.lab)+'</td><td>'+(p.v==null?(p.cur?'em curso':'–'):fmtN(p.v))+'</td><td>'+p.apr+'/'+p.n+'</td><td>'+fmtH(p.cur?p.chCur:p.ch)+'</td></tr>').join('')+'</tbody></table>':'')+'</div>'+
+    '<div class="sh"><h2>Outros requisitos</h2></div><form class="card cuf" id="cuf" onsubmit="return false">'+
+      '<label class="cun"><span>Carga horária total das disciplinas<small>Está na matriz curricular do curso, no SUAP ou no PPC.</small></span><input type="number" inputmode="numeric" min="0" max="20000" step="1" name="ch" value="'+(tot||'')+'" placeholder="0"></label>'+
+      '<label class="swt"><span>Estágio obrigatório concluído</span><input type="checkbox" name="est"'+(U.est?' checked':'')+'></label>'+
+      '<label class="swt"><span>TCC aprovado</span><input type="checkbox" name="tcc"'+(U.tcc?' checked':'')+'></label>'+
+      '<div class="cun"><span>Atividades complementares<small>Horas feitas de horas exigidas</small></span><div class="cac"><input type="number" inputmode="numeric" min="0" max="5000" name="acd" value="'+(num(U.acd)??'')+'" aria-label="Horas de atividades complementares feitas" placeholder="0"><b>de</b><input type="number" inputmode="numeric" min="0" max="5000" name="acn" value="'+(num(U.acn)??'')+'" aria-label="Horas de atividades complementares exigidas" placeholder="0"></div></div>'+
+      '<div id="cuac">'+cuAc(U)+'</div>'+
+    '</form><p class="note">Contas feitas com os boletins do SUAP: entram as disciplinas aprovadas ou dispensadas. Os requisitos acima você marca à mão e ficam salvos só neste aparelho. Marque só o que o seu curso exige.</p>';
+  const el=G.querySelector('.cplot');cursoChart(el,C);
+  if(curRO)curRO.disconnect();let w=el.clientWidth;curRO=new ResizeObserver(()=>{if(!el.isConnected){curRO.disconnect();return}if(Math.abs(el.clientWidth-w)>4){w=el.clientWidth;cursoChart(el,C)}});curRO.observe(el)}
+/* salva enquanto digita e só redesenha o cartão de progresso, sem mexer no formulário */
+function cursoInput(e){const t=e.target;if(!t.closest('#cuf'))return;const U=CUR.get();
+  if(t.type==='checkbox')U[t.name]=t.checked;else{const n=num(t.value);U[t.name]=n!=null&&n>=0?Math.round(n):null}
+  CUR.set(U);if(S.curso&&$('#cutop')){$('#cutop').innerHTML=cursoTop(S.curso,U,(S.suap.me||{}).vinculo||{});$('#cuac').innerHTML=cuAc(U)}}
 /* ---------- envio de tarefas do AVA ---------- */
 const SUB={};
 const acfg=(a,pl,n)=>{const c=(a.configs||[]).find(x=>x.subtype==='assignsubmission'&&x.plugin===pl&&x.name===n);return c?c.value:null};
@@ -1270,9 +1368,10 @@ $('#subd').addEventListener('input',e=>{if(e.target.id==='subtxt')SUB.text=e.tar
 V.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q'){homeF.q=t.value;drawCourses()}
   if(t.id==='meta'){$('#mo').textContent=t.value;try{localStorage.setItem('avaleve.meta',t.value)}catch(x){}clearTimeout(SIT.t);SIT.t=setTimeout(()=>{const y=scrollY;renderSit();scrollTo(0,y);const r=$('#meta');if(r)r.focus()},180)}
+  if(t.closest('#cuf'))cursoInput(e);
   if(t.id==='fq'){fileF.q=t.value;fileF.lim=120;drawFiles()}
   if(t.id==='cq'){const q=t.value.trim().toLowerCase();V.querySelectorAll('details.sec').forEach(d=>{let any=false;d.querySelectorAll('[data-s]').forEach(li=>{const ok=!q||li.dataset.s.includes(q);li.hidden=!ok;any=any||ok});d.hidden=!!q&&!any;if(q&&any)d.open=true})}});
-V.addEventListener('change',e=>{if(e.target.id==='sort'){homeF.sort=e.target.value;drawCourses()}});
+V.addEventListener('change',e=>{if(e.target.id==='sort'){homeF.sort=e.target.value;drawCourses()}if(e.target.closest('#cuf'))cursoInput(e)});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-day],[data-ev]');if(!t)return;const act=t.dataset.act;
   if(act==='cfg'){openCfg();return}if(act==='install'){doInstall();return}if(act==='noinst'){try{localStorage.setItem('avaleve.noinst','1')}catch(e){}t.closest('.inst').remove();return}if(act==='cfgclose'){$('#cfgd').close();return}if(act==='cfgreset'){CFG={...CFG_DEF};saveCfg();drawCfg();toast('Configurações restauradas.');return}
   if(!$('#login').hidden)return;
@@ -1305,12 +1404,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-d
   else if(act==='toggle'){const ds=[...V.querySelectorAll('details.sec')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open)}
   else if(act==='more'){fileF.lim+=120;drawFiles()}
   else if(act==='out')logout();
-  else if(t.dataset.gt){gTab=t.dataset.gt;V.querySelectorAll('[data-gt]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)});drawG().catch(x=>toast(x.message))}
+  else if(t.dataset.gt){gTab=t.dataset.gt;t.scrollIntoView({block:'nearest',inline:'nearest'});V.querySelectorAll('[data-gt]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)});drawG().catch(x=>toast(x.message))}
   else if(t.dataset.per){S.suap.sel=t.dataset.per;V.querySelectorAll('[data-per]').forEach(c=>c.classList.toggle('on',c===t));drawBol().catch(x=>{if(x.code!=='suapexpired')toast(x.message)})}
   else if(act==='suapout'){if(S.demo){toast('Na demonstração o SUAP fica sempre conectado.')}else suapOut()}
   else if(S.demo&&t.getAttribute('href')==='#'){e.preventDefault();toast('Na demonstração os arquivos e links não abrem.')}});
 V.addEventListener('submit',async e=>{if(e.target.id!=='sf')return;e.preventDefault();const b=$('#sb'),err=$('#serr');err.hidden=true;b.disabled=true;b.textContent='Conectando…';
-  try{S.suap={bol:{},keep:$('#sr').checked,tok:await suapLogin($('#su').value.trim(),$('#sp').value)};saveSuap();await drawSuap()}
+  try{S.suap={bol:{},keep:$('#sr').checked,tok:await suapLogin($('#su').value.trim(),$('#sp').value)};saveSuap();await drawG()}
   catch(x){if($('#serr'))showErr($('#serr'),x)}finally{if(b.isConnected){b.disabled=false;b.textContent='Conectar SUAP'}}});
 $('#evf').addEventListener('submit',e=>{e.preventDefault();const title=$('#ef-t').value.trim(),date=$('#ef-d').value,err=$('#eferr');
   if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(date)){err.hidden=false;err.textContent=!title?'Dê um nome ao evento.':'Escolha a data.';(title?$('#ef-d'):$('#ef-t')).focus();return}
@@ -1380,7 +1479,7 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
     if(/periodos/.test(path))return[{ano_letivo:2025,periodo_letivo:1},{ano_letivo:2025,periodo_letivo:2},{ano_letivo:2026,periodo_letivo:1},{ano_letivo:2026,periodo_letivo:2}];
     const m=/boletim\/(\d+)\/(\d+)/.exec(path),k=+m[1]*2+(+m[2]),cur=k===2026*2+2;
     const D={4054:['Cálculo Diferencial e Integral I','Algoritmos e Programação','Química Geral','Física I','Inglês Instrumental','Metodologia Científica'],4052:['Cálculo II','Estruturas de Dados','Álgebra Linear','Física II','Circuitos Elétricos'],4053:['Cálculo III','Programação Orientada a Objetos','Probabilidade e Estatística','Sistemas Digitais','Física III'],4051:['Fundamentos de Matemática','Introdução à Engenharia','Desenho Técnico','Português Instrumental','Ética e Cidadania']}[k]||[];
-    return D.map((d,i)=>{const r=j=>Math.round(55+((k*7+i*13+j*29)%45))-(cur&&i===2?30:0),n=[r(1),r(2),r(3),r(4)],md=Math.round((n[0]+n[1]+n[2]+n[3])/4);
+    return D.map((d,i)=>{const r=j=>Math.min(100,Math.round(55+((k*7+i*13+j*29)%45))-(cur&&i===2?30:0)+({4051:-9,4052:-4,4053:5}[k]||0)-(k===4052&&i===4?24:0)),n=[r(1),r(2),r(3),r(4)],md=Math.round((n[0]+n[1]+n[2]+n[3])/4);
       return{codigo_diario:String(9000+i),disciplina:'ENG.'+(100+i)+' - '+d,carga_horaria:60+(i%2)*30,numero_faltas:cur&&i===2?12:(i*3+k)%11,percentual_carga_horaria_frequentada:cur&&i===2?78:100-((i*3+k)%11)*3,situacao:cur?'Cursando':md>=60?'Aprovado':'Reprovado',quantidade_avaliacoes:4,
         nota_etapa_1:{nota:n[0],faltas:1},nota_etapa_2:{nota:n[1],faltas:0},nota_etapa_3:{nota:cur?null:n[2],faltas:0},nota_etapa_4:{nota:cur?null:n[3],faltas:0},media_disciplina:cur?null:md,nota_avaliacao_final:{nota:null,faltas:0},media_final_disciplina:cur?null:md}})}}})();
 
