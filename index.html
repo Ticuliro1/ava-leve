@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
 /* configurações: aplicadas antes de desenhar a página, para não piscar */
-const CFG_DEF={theme:'auto',acc:'violeta',custom:'#8c6dff',size:100,font:'nunito',bg:'cor',contrast:false,motion:false,space:false,focus:false,start:'inicio'};
+const CFG_DEF={theme:'auto',acc:'violeta',custom:'#8c6dff',size:100,font:'nunito',bg:'cor',aula:60,contrast:false,motion:false,space:false,focus:false,start:'inicio'};
 const ACCS={violeta:['#8c6dff','#5a3de6','Violeta'],azul:['#5b9dff','#2b5ce6','Azul'],turquesa:['#2ec4c4','#0e7f88','Turquesa'],verde:['#3fcf8e','#12804f','Verde'],rosa:['#ff6fb8','#c92c78','Rosa'],laranja:['#ffa24d','#c4520a','Laranja'],vermelho:['#ff6b6b','#c92f3e','Vermelho'],grafite:['#8a92a6','#454c5e','Grafite']};
 const FONTS={nunito:[null,'Nunito,ui-rounded,system-ui,sans-serif','Nunito','Arredondada (padrão)'],atkinson:['Atkinson+Hyperlegible:wght@400;700','"Atkinson Hyperlegible",system-ui,sans-serif','Atkinson Hyperlegible','Feita para baixa visão'],lexend:['Lexend:wght@400;600;700;800;900','Lexend,system-ui,sans-serif','Lexend','Leitura mais fluida'],sistema:[null,'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif','Do aparelho','A mesma do seu sistema']};
 function getCfg(){try{const v=JSON.parse(localStorage.getItem('avaleve.cfg')||'{}');return{...CFG_DEF,...(v&&typeof v==='object'?v:{})}}catch(e){return{...CFG_DEF}}}
@@ -323,6 +323,13 @@ body.incourse .dock{display:none}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;z-index:9;max-width:min(92vw,520px);font-size:15px;font-weight:700;display:flex;align-items:center;gap:14px}
 .toast button{border:0;background:none;color:light-dark(color-mix(in srgb,var(--v1) 55%,#fff),var(--v2));font-weight:900;font-size:15px;cursor:pointer;min-height:36px;padding:0 4px;white-space:nowrap}
 @media(max-width:600px){.hero .ht{max-width:64%}.tiles{gap:12px}.tile{min-height:196px;padding:14px}.tile h3{font-size:16px}.stat{padding:14px 6px}.mod{flex-wrap:wrap}.mod .mb{flex:1 1 150px}.ma{margin-left:70px;align-self:auto}.chero .ci{max-width:78%}}
+/* faltas */
+.fl{margin-top:8px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:12px;background:var(--surf2)}.fl b{font-weight:900}
+.fl.lv-ok{color:light-dark(#0b7d5c,#4fe0b3)}.fl.lv-warn{color:light-dark(#b35d00,#ffc070)}.fl.lv-bad{color:light-dark(#d23848,#ff8a94)}
+.flh{padding:16px;margin-bottom:10px}.flsum{font-weight:800;margin-bottom:6px}
+.flr{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;align-items:center;gap:10px;padding:7px 0;font-size:14px}.flr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flr .bar{height:8px;border-radius:9px;background:var(--surf2);overflow:hidden}.flr .bar i{display:block;height:100%;border-radius:9px;background:#22c39a}.flr .bar i.lv-warn{background:#ff9f2e}.flr .bar i.lv-bad{background:#ff5f6d}
+.flr b{font-size:13px;white-space:nowrap;text-align:right}.flr b.lv-ok{color:light-dark(#0b7d5c,#4fe0b3)}.flr b.lv-warn{color:light-dark(#b35d00,#ffc070)}.flr b.lv-bad{color:light-dark(#d23848,#ff8a94)}
 /* leitor de PDF */
 .rd{display:inline-block;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#22c39a 22%,transparent);color:light-dark(#0b7d5c,#4fe0b3);vertical-align:1px;white-space:nowrap}
 .rd.on{background:color-mix(in srgb,var(--v1) 20%,transparent);color:var(--vt)}
@@ -672,6 +679,7 @@ function drawCfg(){const c=CFG,rad=(n,v,l,ex='')=>`<label><input type="radio" na
   <h3>Acessibilidade</h3>
   <div>${sw('contrast','Alto contraste','Textos mais escuros e bordas visíveis')}${sw('space','Mais espaço no texto','Aumenta o espaço entre letras, palavras e linhas')}${sw('motion','Reduzir animações','Desliga movimentos e transições')}${sw('focus','Destacar o foco do teclado','Contorno grosso em quem está selecionado com Tab')}</div>
   <h3>Geral</h3>
+  <span class="lab" id="cl-au">Duração de cada aula (para o limite de faltas)</span><div class="opts" role="radiogroup" aria-labelledby="cl-au">${rad('aula',60,'60 minutos')}${rad('aula',50,'50 minutos')}</div>
   <label for="cf-start">Abrir o app em</label><select id="cf-start" name="start" class="sel cfgsel">${[['inicio','Início'],['prazos','Prazos'],['arquivos','Arquivos'],['notas','Notas']].map(([v,l])=>`<option value="${v}"${c.start===v?' selected':''}>${l}</option>`).join('')}</select>
   <div class="sha"><button type="button" class="btn ghost" data-act="cfgreset">Restaurar padrão</button><button type="button" class="btn" data-act="cfgclose">Pronto</button></div>`}
 function openCfg(){CFG=getCfg();drawCfg();$('#cfgd').showModal()}
@@ -679,7 +687,7 @@ function cfgInput(e){const t=e.target,n=t.name;if(!n)return;
   if(n==='custom'){CFG.custom=t.value;CFG.acc='custom';saveCfg();if(e.type==='change'){drawCfg();$('#cfgf [name=custom]').focus()}else{const l=t.closest('.cust');l.classList.add('on');l.querySelector('span').style.background=t.value;$('#cfgf').querySelectorAll('[name=acc]').forEach(r=>r.checked=false)}return}
   else if(t.type==='checkbox')CFG[n]=t.checked;
   else if(n==='size'){CFG.size=+t.value;t.setAttribute('aria-valuetext',t.value+'%');$('#cfgf output').textContent=t.value+'%';saveCfg();return}
-  else CFG[n]=t.value;
+  else CFG[n]=n==='aula'?+t.value:t.value;
   saveCfg();if(n==='acc'){drawCfg();const x=$(`#cfgf [name=acc][value="${t.value}"]`);if(x)x.focus()}}
 $('#cfgf').addEventListener('input',cfgInput);
 $('#cfgf').addEventListener('change',e=>{if(e.target.name==='custom')cfgInput(e)});
@@ -714,6 +722,11 @@ function dueCard(e,tools){const d=new Date(e.timesort*1000),soon=e.timesort-Date
   <div class="db"><b>${esc(plain(e.activityname||e.name))}</b><small>${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)} · <span style="color:var(--vt);font-weight:800">enviar</span></small></div><span class="chev">${ic('up')}</span></button>`;
   return `<a class="due card" href="${esc(avaUrl(e.url))}" target="_blank" rel="noopener"><div class="dt${soon?' soon':''}"><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></div>
   <div class="db"><b>${esc(plain(e.activityname||e.name))}</b><small>${esc(e.course?plain(e.course.fullname):'')} · ${fmtT(e.timesort)} · ${rel(e.timesort)}</small></div><span class="chev">${ic('chev')}</span></a>`}
+function flHome(){const per=S.suap.periods&&S.suap.periods[0],raw=per&&S.suap.bol[pkey(per)];if(!Array.isArray(raw))return'';
+  const l=normBol(raw).filter(isCur).map(x=>({x,F:faltas(x),fr:num(x.percentual_carga_horaria_frequentada)})).filter(o=>o.F).map(o=>({...o,c:flCls(o.F,o.fr)})).sort((a,b)=>(b.c==='lv-bad')-(a.c==='lv-bad')||(b.c==='lv-warn')-(a.c==='lv-warn')||b.F.used-a.F.used);if(!l.length)return'';
+  const risk=l.filter(o=>o.c!=='lv-ok').length;
+  return `<div class="sh"><h2>Faltas</h2><a href="#notas" data-gt2="suap">Ver boletim</a></div><div class="flh card">${risk?`<p class="flsum">${risk} disciplina${risk>1?"s pedem":" pede"} atenção com as faltas.</p>`:'<p class="flsum">Tudo tranquilo com as faltas.</p>'}
+   ${l.slice(0,4).map(({x,F,c,fr})=>`<div class="flr"><span>${esc(dName(x).name)}${fr!=null&&fr<75?' <small class="mute">· freq. '+Math.round(fr)+'%</small>':''}</span><div class="bar"><i class="${c}" style="width:${Math.min(100,F.used*100)}%"></i></div><b class="${c}">${F.left<0?'acima':F.left+' sobrando'}</b></div>`).join('')}</div>`}
 async function viewHome(){
   V.innerHTML=skel(4);await ensureBase();loadSuapAv();
   const ev=upcoming(),now=Date.now()/1000,wk=ev.filter(e=>e.timesort<now+7*86400).length;
@@ -730,6 +743,7 @@ async function viewHome(){
     <button type="button" class="ib" data-act="search" aria-label="Buscar disciplina" title="Buscar">${ic('search')}</button><button type="button" class="ib" data-act="cfg" aria-label="Configurações" title="Configurações">${ic('gear')}</button><button type="button" class="ib" data-act="out" aria-label="Sair" title="Sair">${ic('out')}</button></header>
    <div class="sbox"${homeF.sbox||homeF.q?'':' hidden'}><input type="search" id="q" placeholder="Buscar disciplina" value="${esc(homeF.q)}" aria-label="Buscar disciplina"></div>
    <div class="tg">${hero}<div class="col">${cont}<div class="stats">${st('book','#9b7bff','#5a3de6','Disciplinas',S.courses.length)}${st('cal','#ff9a7a','#ff4f6d','Prazos 7 dias',wk)}${st('prog','#36d6b4','#10997f','Progresso',avg==null?'–':avg+'%')}</div></div></div>
+   ${flHome()}
    <div class="sh"><h2>Minhas disciplinas</h2><button type="button" class="chip${homeF.fav?' on':''}" data-act="fav" aria-pressed="${homeF.fav}">Favoritas</button>
     <select class="sel" id="sort" aria-label="Ordenar"><option value="recentes">Recentes</option><option value="az">A–Z</option><option value="prog">Menor progresso</option></select></div>
    <div class="tiles" id="cg"></div>
@@ -929,7 +943,7 @@ function renderSit(){
   const G=$('#gv');if(!G||gTab!=='sit')return;
   const M=getMeta(),m=M/100,bl=SIT.bl||[],sc=bl.length?bscale(bl):100,used=new Set(),rows=[];
   const ct=new Map(S.courses.map((c,i)=>[c.id,cStat(SIT.its[i],m)]));
-  bl.forEach(x=>{const n=dName(x),c=S.courses.find(c=>!used.has(c.id)&&sameC(c.fullname,n.name));if(c)used.add(c.id);rows.push({name:n.name,su:sStat(x,m,sc),av:c?ct.get(c.id):null,c})});
+  bl.forEach(x=>{const n=dName(x),c=S.courses.find(c=>!used.has(c.id)&&sameC(c.fullname,n.name));if(c)used.add(c.id);rows.push({name:n.name,su:sStat(x,m,sc),av:c?ct.get(c.id):null,c,raw:x})});
   S.courses.filter(c=>!used.has(c.id)).forEach(c=>rows.push({name:c.fullname,av:ct.get(c.id),c}));
   rows.forEach(r=>{r.pl=planOf(r,m);r.p=r.pl&&r.pl.main?r.pl:r.su&&(r.su.kn||!r.av)?r.su:r.av||r.su;r.j=judge(r.p,m);if(r.su&&r.su.f!=null&&r.su.f<75){r.lowf=true;r.j.s+=2;if(r.j.k!=='s-bad')r.j={k:'s-warn',l:'Frequência baixa',s:r.j.s}}});
   rows.sort((a,b)=>b.j.s-a.j.s);
@@ -981,7 +995,7 @@ function sitCard(r,m,sc,i,ev){const p=r.p,isS=!!(p&&p.su),isP=!!(p&&p.plan),pal=
    ${p&&p.cur!=null?`<div class="mbar"><i class="${p.cur<m?'low':''}" style="width:${Math.min(100,p.cur*100)}%"></i><u style="left:${m*100}%" title="Meta"></u></div><div class="mlab"><span>${isP?'Aproveitamento ':'Média atual '}${pv(p.cur)}</span><span>Meta ${pv(m)}</span></div>`:''}
    ${plan}
    ${pend&&!isP?`<small style="display:block;margin-top:12px;font-weight:800">No AVA, para manter a meta:</small>${pend}`:''}
-   ${r.su&&r.su.f!=null?`<div class="fq"><small>Frequência</small><div class="bar"><i class="${r.su.f<75?'low':''}" style="width:${Math.min(100,r.su.f)}%"></i></div><b>${Math.round(r.su.f)}%</b>${r.lowf?'<small style="color:var(--acc)">abaixo de 75%</small>':''}</div>`:''}
+   ${r.su&&r.su.f!=null?`<div class="fq"><small>Frequência</small><div class="bar"><i class="${r.su.f<75?'low':''}" style="width:${Math.min(100,r.su.f)}%"></i></div><b>${Math.round(r.su.f)}%</b>${r.lowf?'<small style="color:var(--acc)">abaixo de 75%</small>':''}</div>`:''}${(()=>{const F=r.raw&&isCur(r.raw)&&faltas(r.raw);return F?`<p class="fl ${flCls(F,r.su&&r.su.f)}">${flTxt(F,r.su&&r.su.f)}</p>`:''})()}
    ${up.length?`<div class="nxt">${up.map(e=>`<span style="--c:${colOf(e)}">${esc(nm(e))} · ${new Date(e.timesort*1000).getDate()} ${MES[new Date(e.timesort*1000).getMonth()]}</span>`).join('')}</div>`:''}</div>`}
 async function drawAvaGrades(){
   const G=$('#gv');G.innerHTML='<div class="skel"></div>';
@@ -1041,6 +1055,11 @@ const num=v=>{if(v==null||v==='')return null;const n=typeof v==='number'?v:parse
 const fmtN=v=>{const n=num(v);return n==null?'–':n.toLocaleString('pt-BR',{maximumFractionDigits:1})};
 const etapa=x=>x==null?null:typeof x==='object'?x.nota:x;
 const media=x=>num(x.media_final_disciplina)??num(x.media_disciplina);
+/* faltas: o limite é 25% da carga horária. A carga horária vem em horas; com aulas de 50 min, cada hora tem 1,2 aula. */
+function faltas(x){const ch=num(x.carga_horaria);if(!(ch>0))return null;const al=Math.round(ch*60/(+CFG.aula===50?50:60)),lim=Math.floor(al*.25),f=num(x.numero_faltas)||0;return{al,lim,f,left:lim-f,used:lim?f/lim:1}}
+const isCur=x=>!/aprov|reprov|retido|dispens|cancel|tranc|transf/i.test(x.situacao||'');
+const flTxt=(F,fr)=>F.left>0&&fr!=null&&fr<75?`Pelo total do período ainda cabem <b>${F.left}</b> falta${F.left>1?'s':''} (limite ${F.lim}), mas a frequência de hoje está abaixo de 75%: evite faltar.`:F.left<0?`Passou do limite de faltas (${F.lim})`:F.left===0?`Sem faltas sobrando (limite ${F.lim})`:`Pode faltar mais <b>${F.left}</b> aula${F.left>1?'s':''} (limite ${F.lim})`;
+const flCls=(F,fr)=>F.left<0||F.used>=.8?'lv-bad':fr!=null&&fr<75?'lv-warn':F.used>=.5?'lv-warn':'lv-ok';
 const sitCls=t=>/aprov/i.test(t)?'s-ok':/reprov|retido/i.test(t)?'s-bad':/curs|matric/i.test(t)?'s-cur':'';
 function suapForm(){return `<form id="sf" class="card sform"><div style="display:flex;gap:14px;align-items:center"><div class="mini art">${mascot()}</div><div><h2>Conecte o SUAP</h2><small>Veja o boletim de todos os períodos: notas por etapa, médias, faltas e situação.</small></div></div>
   <label for="su">Matrícula</label><input id="su" type="text" autocomplete="username" required>
@@ -1077,7 +1096,7 @@ function loadSuapAv(){if(!S.suap.tok&&S.demo)S.suap.tok={demo:1};if(!S.suap.tok|
     const seen=new Set(),l=out.filter(a=>!seen.has(a.id)&&seen.add(a.id));
     const by={};l.forEach(a=>{(by[a.disc]=by[a.disc]||[]).push(a)});
     Object.values(by).forEach(g=>{if(S.suap.x10||g.some(a=>a.vale>100))g.forEach(a=>{if(a.vale!=null)a.vale/=10;if(a.nota!=null)a.nota/=10})});
-    return l})().then(l=>{avP=null;if(S.suap.tok!==tk)return[];S.suap.av=l;if(l.length)refresh();return l},()=>{avP=null;if(S.suap.tok===tk)S.suap.av=[];return[]});
+    return l})().then(l=>{avP=null;if(S.suap.tok!==tk)return[];S.suap.av=l;refresh();return l},()=>{avP=null;if(S.suap.tok===tk)S.suap.av=[];return[]});
   return avP}
 async function drawSuap(){
   const G=$('#gv');if(!G||gTab!=='suap')return;
@@ -1107,7 +1126,8 @@ function bolBlock(list){
     const naf=num(etapa(x.nota_avaliacao_final));const f=num(x.percentual_carga_horaria_frequentada);
     return `<div class="sd card"><div class="sdh"><div class="ring">${ring(m==null?null:Math.min(1,m/scale),p.a,p.b)}<b>${fmtN(m)}</b></div><div class="db"><b>${esc(name)}</b><small>${esc([code,x.carga_horaria?x.carga_horaria+' h':''].filter(Boolean).join(' · '))}</small></div>${sit?`<span class="st ${sitCls(sit)}">${esc(sit)}</span>`:''}</div>
      ${ets||naf!=null?`<div class="et">${ets}${naf!=null?`<div class="naf"><small>Final</small><b>${fmtN(naf)}</b></div>`:''}</div>`:''}
-     <div class="fq"><small>Frequência</small><div class="bar"><i class="${f!=null&&f<75?'low':''}" style="width:${f==null?0:Math.min(100,f)}%"></i></div><b>${f==null?'–':Math.round(f)+'%'}</b><small>${esc(x.numero_faltas??0)} falta${x.numero_faltas==1?'':'s'}</small></div></div>`}).join('')}</div>`;
+     <div class="fq"><small>Frequência</small><div class="bar"><i class="${f!=null&&f<75?'low':''}" style="width:${f==null?0:Math.min(100,f)}%"></i></div><b>${f==null?'–':Math.round(f)+'%'}</b><small>${esc(x.numero_faltas??0)} falta${x.numero_faltas==1?'':'s'}</small></div>${(()=>{const F=isCur(x)&&faltas(x);return F?`<p class="fl ${flCls(F,f)}">${flTxt(F,f)}</p>`:''})()}</div>`}).join('')}</div>
+   ${list.some(x=>isCur(x)&&faltas(x))?`<p class="note">O limite de faltas é uma estimativa: 25% da carga horária, contando aulas de ${+CFG.aula===50?50:60} minutos. Dá para mudar a duração da aula nas Configurações.</p>`:''}`;
 }
 async function drawBol(){
   const B=$('#sbol');if(!B)return;const sel=S.suap.sel;B.innerHTML='<div class="skel"></div>';
@@ -1211,6 +1231,7 @@ V.addEventListener('change',e=>{if(e.target.id==='sort'){homeF.sort=e.target.val
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-day],[data-ev]');if(!t)return;const act=t.dataset.act;
   if(act==='cfg'){openCfg();return}if(act==='cfgclose'){$('#cfgd').close();return}if(act==='cfgreset'){CFG={...CFG_DEF};saveCfg();drawCfg();toast('Configurações restauradas.');return}
   if(!$('#login').hidden)return;
+  if(t.dataset.gt2)gTab=t.dataset.gt2;
   if(due.moving&&!t.closest('dialog')&&e.target.closest('.cd[data-day],.wd[data-day]')){moveTo(due.moving,e.target.closest('[data-day]').dataset.day);return}
   if(t.dataset.pdf){openPdf(t.dataset.pdf,t.dataset.pn,+t.dataset.pri||0);return}
   if(act==='pvclose'){closePdf();return}
@@ -1315,7 +1336,7 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
     const m=/boletim\/(\d+)\/(\d+)/.exec(path),k=+m[1]*2+(+m[2]),cur=k===2026*2+2;
     const D={4054:['Cálculo Diferencial e Integral I','Algoritmos e Programação','Química Geral','Física I','Inglês Instrumental','Metodologia Científica'],4052:['Cálculo II','Estruturas de Dados','Álgebra Linear','Física II','Circuitos Elétricos'],4053:['Cálculo III','Programação Orientada a Objetos','Probabilidade e Estatística','Sistemas Digitais','Física III'],4051:['Fundamentos de Matemática','Introdução à Engenharia','Desenho Técnico','Português Instrumental','Ética e Cidadania']}[k]||[];
     return D.map((d,i)=>{const r=j=>Math.round(55+((k*7+i*13+j*29)%45))-(cur&&i===2?30:0),n=[r(1),r(2),r(3),r(4)],md=Math.round((n[0]+n[1]+n[2]+n[3])/4);
-      return{codigo_diario:String(9000+i),disciplina:'ENG.'+(100+i)+' - '+d,carga_horaria:60+(i%2)*30,numero_faltas:(i*3+k)%11,percentual_carga_horaria_frequentada:100-((i*3+k)%11)*3,situacao:cur?'Cursando':md>=60?'Aprovado':'Reprovado',quantidade_avaliacoes:4,
+      return{codigo_diario:String(9000+i),disciplina:'ENG.'+(100+i)+' - '+d,carga_horaria:60+(i%2)*30,numero_faltas:cur&&i===2?12:(i*3+k)%11,percentual_carga_horaria_frequentada:cur&&i===2?78:100-((i*3+k)%11)*3,situacao:cur?'Cursando':md>=60?'Aprovado':'Reprovado',quantidade_avaliacoes:4,
         nota_etapa_1:{nota:n[0],faltas:1},nota_etapa_2:{nota:n[1],faltas:0},nota_etapa_3:{nota:cur?null:n[2],faltas:0},nota_etapa_4:{nota:cur?null:n[3],faltas:0},media_disciplina:cur?null:md,nota_avaliacao_final:{nota:null,faltas:0},media_final_disciplina:cur?null:md}})}}})();
 
 /* ---------- início ---------- */
