@@ -242,7 +242,8 @@ input[type=range]{width:100%;accent-color:var(--v2);height:30px;margin:0}
 .mbar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .mlab{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute)}
 .pend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.pend li{display:flex;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--surf2);font-size:13px}.pend li b{white-space:nowrap}
+.pend li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:var(--surf2);font-size:13px;min-width:0}.pend li b{white-space:nowrap;flex:none;text-align:right;line-height:1.2}
+.pend li>span,.pend .plb>span{flex:1;min-width:0;overflow-wrap:anywhere}.pend li b small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
 .nxt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pend li.pl{padding:0}.pend .plb{flex:1;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px;min-height:40px}
 .pend li>span small,.pend .plb small{color:var(--mute);font-weight:700}.pend li.gd b{color:light-dark(#0b7d5c,#4fe0b3)}
@@ -801,9 +802,9 @@ function sitCard(r,m,sc,i,ev){const p=r.p,isS=!!(p&&p.su),isP=!!(p&&p.plan),pal=
   else if(p&&p.fin!=null)need=`Na avaliação final, mire em pelo menos <b>${pv(Math.min(1,p.fin))}</b> (estimativa pela média entre a sua média e a final).`;
   else if(p&&p.cur!=null)need=p.cur>=m?'Meta alcançada.':'Abaixo da meta e sem avaliações restantes.';
   else need='Ainda não há notas lançadas.';
-  const av=r.av,pend=av&&av.need!=null&&av.pend.length?`<ul class="pend">${av.pend.slice(0,4).map(x=>`<li><span>${esc(x.name)}</span><b>${av.need<=0?'qualquer nota':av.need>1?'máx. '+fmtN(x.max):'mire em '+fmtN(Math.ceil(av.need*(x.max-x.min)*10)/10+x.min)+' / '+fmtN(x.max)}</b></li>`).join('')}</ul>`:'';
+  const av=r.av,pend=av&&av.need!=null&&av.pend.length?`<ul class="pend">${av.pend.slice(0,4).map(x=>`<li><span>${esc(x.name)}</span><b>${av.need<=0?'qualquer nota':av.need>1?'<small>máx.</small>'+fmtN(x.max):'<small>mire em</small>'+fmtN(Math.ceil(av.need*(x.max-x.min)*10)/10+x.min)+' / '+fmtN(x.max)}</b></li>`).join('')}</ul>`:'';
   const fN=p&&p.need!=null?p.need:null,dl=e=>e.date?` <small>· ${pd(e.date).getDate()} ${MES[pd(e.date).getMonth()]}</small>`:'';
-  const aim=e=>e.nota!=null?`tirou ${fmtN(e.nota)} / ${fmtN(e.vale)}`:fN==null?`vale ${fmtN(e.vale)}`:fN<=0?'qualquer nota':fN>1?'máx. '+fmtN(e.vale):'mire em '+fmtN(Math.ceil(fN*e.vale*10)/10)+' / '+fmtN(e.vale);
+  const lb=(l,v)=>`<small>${l}</small>${v}`,aim=e=>e.nota!=null?lb('tirou',`${fmtN(e.nota)} / ${fmtN(e.vale)}`):fN==null?lb('vale',fmtN(e.vale)):fN<=0?'qualquer nota':fN>1?lb('máx.',fmtN(e.vale)):lb('mire em',fmtN(Math.ceil(fN*e.vale*10)/10)+' / '+fmtN(e.vale));
   const li=e=>{const inn=`<span>${esc(e.name)}${e.suap?'<i class="sut">SUAP</i>':''}${dl(e)}</span><b>${aim(e)}</b>`;return `<li class="${e.nota!=null?'gd ':''}${e.own?'pl':''}">${e.own?`<button type="button" class="plb" data-ev="${esc(e.id)}" title="Editar ou lançar a nota">${inn}</button>`:inn}</li>`};
   const plan=pl?`<div class="plh"><small>${isP?'Avaliações com valor':'Próximas avaliações'}</small>${r.c?`<button type="button" class="chip" data-add="" data-addc="${r.c.id}">${ic('plus').replace('<svg','<svg width="14" height="14"')} Avaliação</button>`:''}</div><ul class="pend">${pl.it.map(li).join('')}</ul>
     ${isP&&p.assumed?`<p class="note" style="margin-top:8px">Os ${pt(p.E)} pontos vêm da nota do SUAP. Lance a nota de cada avaliação para um cálculo exato.</p>`:''}${isP&&p.T<p.Tot?`<p class="note" style="margin-top:8px">As avaliações cadastradas somam ${pt(p.T)} de ${pt(p.Tot)} pontos. O resto conta com a mesma meta.</p>`:''}`
