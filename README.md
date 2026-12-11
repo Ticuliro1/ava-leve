@@ -15,6 +15,7 @@ Um painel mais limpo para o AVA (Moodle) do IFMG Campus Bambuí — `https://ead
 - **Notas › Situação:** você define uma meta (padrão 60/100) e o app mostra, por disciplina, a média atual, quanto precisa tirar nas próximas etapas (SUAP) ou atividades sem nota (AVA), quais disciplinas pedem mais foco, alerta de frequência abaixo de 75% e a comparação da sua média com a da turma. Com o valor de cada avaliação (lançado por você ou vindo do SUAP), calcula quantos pontos faltam e quanto mirar em cada prova.
 - **Notas › Boletim (SUAP):** conecta ao SUAP (suap.ifmg.edu.br) e mostra o boletim de cada período ou de todos: notas por etapa (N1–N4), avaliação final, média, situação, faltas e frequência.
 - **Notas › Atividades (AVA):** a nota de cada atividade, com peso, posição na turma, comentário do professor e a média da turma (quando o professor libera a média no relatório de notas).
+- **Configurações** (engrenagem no topo de cada tela e na tela de entrada): tema automático, claro ou escuro; cor principal (8 opções ou qualquer cor); fundo com degradê ou liso; tamanho do texto de 85% a 150%; fonte (Nunito, Atkinson Hyperlegible, Lexend ou a do aparelho); alto contraste; mais espaço entre letras e linhas; reduzir animações; foco do teclado reforçado; e a tela que abre primeiro. Fica salvo neste aparelho.
 - **Demonstração:** botão “Ver demonstração” com dados de exemplo.
 
 ## Como se conecta
