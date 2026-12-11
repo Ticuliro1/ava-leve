@@ -375,6 +375,12 @@ body.incourse .dock{display:none}
 .hdn span{font-size:11px;padding:2px 8px;border-radius:8px;color:#fff;background:linear-gradient(135deg,var(--v1),var(--v2))}.hno{display:block;padding:10px 0 8px}
 .hta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hta .btn{min-height:46px;padding:0 16px;font-size:15px}
 .slg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 12px}.slg label{margin:0!important;display:flex!important;flex-direction:column;gap:4px;color:var(--ink)!important}.slg input{min-height:46px}
+.pteach{display:grid;gap:12px}.ptc{display:flex;gap:14px;align-items:flex-start;padding:16px}
+.pav{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;background:linear-gradient(135deg,var(--a),var(--b))}
+.ptb{flex:1;min-width:0}.ptb>b{display:block;font-size:17px;font-weight:900;line-height:1.25}.ptb>small{display:block;font-size:13px}.pem{margin-top:8px;overflow-wrap:anywhere}
+.pta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pta .btn{min-height:42px;padding:0 14px;font-size:14px;gap:8px}
+.ppd{margin-top:18px}.pst{list-style:none;margin:10px 0 0;padding:4px 14px}.pst li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.pst li:last-child{border-bottom:0}
+.pst li>span:not(.pav){flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}.pst .pav{width:36px;height:36px;border-radius:12px;font-size:13px}
 .fl{margin-top:8px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:12px;background:var(--surf2)}.fl b{font-weight:900}
 .fl.lv-ok{color:light-dark(#0b7d5c,#4fe0b3)}.fl.lv-warn{color:light-dark(#b35d00,#ffc070)}.fl.lv-bad{color:light-dark(#d23848,#ff8a94)}
 .flh{padding:16px;margin-bottom:10px}.flsum{font-weight:800;margin-bottom:6px}
@@ -1034,11 +1040,33 @@ async function viewCourse(id){
    <div class="bar3"><a class="ib" href="#inicio" aria-label="Voltar ao início">${ic('back')}</a><b>Disciplina</b><button type="button" class="ib" data-act="toggle" aria-label="Expandir ou recolher tudo" title="Expandir ou recolher">${ic('list')}</button></div>
    <div class="chero" style="${cv(p)}"><div class="art float">${shape((id+1)%3,p.s1,p.s2)}</div><div class="ci"><div class="badge big">${esc(abbr(c.fullname))}</div><h1>${esc(c.fullname)}</h1>
     <div class="cm">${pg==null?'':`<span class="pill">${pg}% concluído</span>`}<span class="pill">${nAct} atividade${nAct===1?'':'s'}</span></div></div></div>
+   <div id="ppl"></div>
    <div class="csearch"><input type="search" id="cq" placeholder="Buscar nesta disciplina" aria-label="Buscar nesta disciplina"></div>
    ${body||'<div class="empty" style="margin-top:20px">Esta disciplina ainda não tem conteúdo visível.</div>'}</div>
    <div class="cta"><a class="btn" href="${esc(avaUrl(S.site+'/course/view.php?id='+id))}" target="_blank" rel="noopener">Abrir no AVA ${ic('ext').replace('<svg','<svg width="20" height="20"')}</a></div>`;
+  drawPeople(id);
 }
 
+/* ---------- participantes: professores com contato e colegas ---------- */
+const isTeach=u=>(u.roles||[]).some(r=>/teacher|tutor|professor|manager|coordenador/i.test((r.shortname||'')+' '+(r.name||'')));
+function people(id){S.ppl=S.ppl||{};if(!S.ppl[id])S.ppl[id]=ws('core_enrol_get_enrolled_users',{courseid:id,'options[0][name]':'userfields','options[0][value]':'id,fullname,email,roles,lastcourseaccess'})
+  .then(r=>(Array.isArray(r)?r:[]).map(u=>({id:u.id,name:plain(u.fullname||''),email:typeof u.email==='string'&&/^[^\s@<>"]+@[^\s@<>"]+$/.test(u.email)?u.email:'',roles:u.roles||[],last:u.lastcourseaccess||0})).filter(u=>u.name)).catch(e=>{delete S.ppl[id];throw e});return S.ppl[id]}
+const roleOf=u=>{const r=(u.roles||[]).map(x=>(x.shortname||'')+' '+(x.name||'')).join(' ');return/editingteacher|professor/i.test(r)?'Professor':/manager|coordenador/i.test(r)?'Coordenação':'Tutor ou monitor'};
+const ini=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).filter((_,i,a)=>i===0||i===a.length-1).join('').toUpperCase();
+const msgUrl=u=>avaUrl(S.site+'/message/index.php?id='+encodeURIComponent(u.id));
+async function drawPeople(id){const el=$('#ppl');if(!el)return;el.innerHTML='<div class="skel" style="height:90px;margin-top:20px"></div>';let l;
+  try{l=await people(id)}catch(e){if($('#ppl')&&curC===id)$('#ppl').innerHTML='';return}
+  const E=$('#ppl');if(!E||curC!==id)return;const me=S.user&&S.user.userid,tc=l.filter(isTeach),st=l.filter(u=>!isTeach(u)&&u.id!==me).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+  if(!l.length){E.innerHTML='';return}
+  const pal=i=>PAL[i%PAL.length],av=(u,i)=>'<span class="pav" style="--a:'+pal(i).a+';--b:'+pal(i).b+'" aria-hidden="true">'+esc(ini(u.name))+'</span>';
+  E.innerHTML='<div class="sh" style="margin-top:24px"><h2>'+(tc.length>1?'Professores e tutores':'Professor')+'</h2></div>'+
+    (tc.length?'<div class="pteach">'+tc.map((u,i)=>'<div class="card ptc">'+av(u,i)+'<div class="ptb"><b>'+esc(u.name)+'</b><small>'+roleOf(u)+' · '+(u.last?'entrou na disciplina '+rel(u.last):'ainda não entrou na disciplina')+'</small><div class="pta">'+
+      (u.email?'<a class="btn ghost sm" href="mailto:'+esc(u.email)+'">'+ic('url').replace('<svg','<svg width="18" height="18"')+' E-mail</a><button type="button" class="btn ghost sm" data-copy="'+esc(u.email)+'" aria-label="Copiar o e-mail de '+esc(u.name)+'">Copiar</button>':'')+
+      '<a class="btn ghost sm" href="'+esc(msgUrl(u))+'" target="_blank" rel="noopener">'+ic('forum').replace('<svg','<svg width="18" height="18"')+' Mensagem no AVA</a></div>'+(u.email?'<small class="pem">'+esc(u.email)+'</small>':'')+'</div></div>').join('')+'</div>'
+      :'<div class="empty">O AVA não mostra quem é o professor desta disciplina.</div>')+
+    (st.length?'<details class="sec ppd"><summary><h2>Colegas</h2><small>'+st.length+' pessoa'+(st.length>1?'s':'')+'</small><span class="chev">'+ic('chev')+'</span></summary>'+
+      (st.length>8?'<input type="search" id="pq" placeholder="Buscar colega" aria-label="Buscar colega" style="margin-top:10px">':'')+
+      '<ul class="pst card">'+st.slice(0,400).map((u,i)=>'<li data-pn="'+esc(normN(u.name))+'">'+av(u,i+tc.length)+'<span>'+esc(u.name)+'</span><a class="ib sm" href="'+esc(msgUrl(u))+'" target="_blank" rel="noopener" aria-label="Mandar mensagem para '+esc(u.name)+' no AVA" title="Mensagem no AVA">'+ic('forum')+'</a></li>').join('')+'</ul></details>':'')}
 /* ---------- arquivos ---------- */
 let fileF={q:'',t:'',lim:120};
 async function viewFiles(){
@@ -1490,12 +1518,14 @@ V.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q'){homeF.q=t.value;drawCourses()}
   if(t.id==='meta'){$('#mo').textContent=t.value;try{localStorage.setItem('avaleve.meta',t.value)}catch(x){}clearTimeout(SIT.t);SIT.t=setTimeout(()=>{const y=scrollY;renderSit();scrollTo(0,y);const r=$('#meta');if(r)r.focus()},180)}
   if(t.closest('#cuf'))cursoInput(e);
+  if(t.id==='pq'){const q=normN(t.value);V.querySelectorAll('.pst li').forEach(li=>li.hidden=!!q&&!li.dataset.pn.includes(q))}
   if(t.id==='fq'){fileF.q=t.value;fileF.lim=120;drawFiles()}
   if(t.id==='cq'){const q=t.value.trim().toLowerCase();V.querySelectorAll('details.sec').forEach(d=>{let any=false;d.querySelectorAll('[data-s]').forEach(li=>{const ok=!q||li.dataset.s.includes(q);li.hidden=!ok;any=any||ok});d.hidden=!!q&&!any;if(q&&any)d.open=true})}});
 V.addEventListener('change',e=>{if(e.target.dataset.pl){planToggle(e.target.dataset.pl,e.target.checked);return}if(e.target.id==='sort'){homeF.sort=e.target.value;drawCourses()}if(e.target.closest('#cuf'))cursoInput(e)});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-day],[data-ev]');if(!t)return;const act=t.dataset.act;
   if(t.dataset.plan)due.toSec='plano';if(t.dataset.sec)due.toSec=t.dataset.sec;
   if(t.dataset.hed){openHor('man',t.dataset.hed);return}
+  if(t.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(t.dataset.copy).then(()=>toast('E-mail copiado.'),()=>toast(t.dataset.copy));return}
   if(act==='cfg'){openCfg();return}if(act==='install'){doInstall();return}if(act==='noinst'){try{localStorage.setItem('avaleve.noinst','1')}catch(e){}t.closest('.inst').remove();return}if(act==='cfgclose'){$('#cfgd').close();return}if(act==='cfgreset'){CFG={...CFG_DEF};saveCfg();drawCfg();toast('Configurações restauradas.');return}
   if(!$('#login').hidden)return;
   if(t.dataset.gt2)gTab=t.dataset.gt2;
@@ -1581,6 +1611,10 @@ const DEMO=(()=>{const now=Math.floor(Date.now()/1000),D=86400;
     case'core_enrol_get_users_courses':return C.map(([id,fullname,shortname,progress,d])=>({id,fullname,shortname,progress,lastaccess:now-d*D/2}));
     case'core_calendar_get_action_events_by_timesort':return{events:ev.map(([cid,name,m,d],i)=>({id:i,name,activityname:name,modulename:m,instance:cid*100+(m==='assign'?2:1),timesort:Math.round(now+d*D),url:'#',course:{id:cid,fullname:C.find(c=>c[0]===cid)[1]}}))};
     case'core_course_get_contents':return contents(+p.courseid);
+    case'core_enrol_get_enrolled_users':{const cid=+p.courseid,TN=['Ana Paula Ribeiro','Carlos Eduardo Lima','Mariana Costa','Roberto Alves','Fernanda Souza','Paulo Henrique Dias'],FN=['Beatriz','Lucas','Gabriel','Júlia','Rafael','Larissa','Mateus','Camila','Pedro','Isabela','Thiago','Letícia','Felipe','Amanda','Bruno','Natália','Diego','Sofia','Gustavo','Clara'],LN=['Silva','Santos','Oliveira','Pereira','Rodrigues','Martins','Gomes','Barbosa','Rocha','Carvalho'];
+      const t=TN[cid%TN.length],ts=[{id:900+cid,fullname:'Prof. '+t,email:t.split(' ')[0].toLowerCase()+'.'+t.split(' ').pop().toLowerCase()+'@exemplo.edu.br',roles:[{shortname:'editingteacher'}],lastcourseaccess:now-(cid%4)*D}];
+      if(cid===101)ts.push({id:950,fullname:'Monitor Tiago Fernandes',roles:[{shortname:'teacher'}],lastcourseaccess:now-3*D});
+      return[...ts,{id:1,fullname:'Estudante Exemplo',roles:[{shortname:'student'}]},...Array.from({length:14+cid%9},(_,i)=>({id:2000+cid*50+i,fullname:FN[(i*7+cid)%FN.length]+' '+LN[(i*3+cid)%LN.length],roles:[{shortname:'student'}],lastcourseaccess:now-i*D}))]}
     case'gradereport_overview_get_course_grades':return{grades:C.map(([id],i)=>({courseid:id,grade:['7,8','9,1','6,4','-','9,6','8,0'][i]}))};
     case'gradereport_user_get_grade_items':{const cid=+p.courseid,base={101:6.6,102:8.3,103:4.7,104:6.2,105:9.2,106:7.4}[cid],done={101:3,102:4,103:3,104:2,105:4,106:1}[cid];
       const IT=[['Tarefa 1','assign',.15],['Questionário 1','quiz',.15],['Prova 1','quiz',.3],['Tarefa 2','assign',.1],['Prova 2','quiz',.3]];let got=0,wd=0,ag=0;
